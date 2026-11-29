@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.12.0
+version: 1.13.0
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -24,6 +24,10 @@ includes personal/private context, confirm before writing it into the repo.
 ## Triggers
 
 - "bookmark this" / "add to my bookmarks/library/BlackCat" → bookmark workflow
+- "save this to [the] website/site" with links and no HTML file means the
+  **public BlackCat library**, not a LAN artifact: one inbox entry per post via
+  the bookmark workflow. The sites hub is only for a page/artifact explicitly
+  asked for on the LAN; building that first and being redirected wastes a build.
 - "add this to my website" / "put this on the site" **with an HTML file** →
   live artifact page (static page + library entry), see router below
 - "add this tool to my website" **with a URL to someone else's interactive

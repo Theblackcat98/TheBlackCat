@@ -103,7 +103,10 @@ private notes — BlackCat is public.
     string from your Notes (`curl -s <url> | grep -c 'frame-capture'`) and for
     the rendered `<title>`. A page can be 200 and still be the previous build,
     a bare shell, or emptied by a front-matter key Hugo ate — the status code
-    cannot tell those apart.
+    cannot tell those apart. The renderer emits **unquoted** `href=https://…`
+    attributes, so `grep 'href="'` reports zero links on a good page; count
+    links from the DOM (`document.querySelectorAll('.prose a.ext').length`) or
+    a regex that allows unquoted values, and compare with the source count.
 11. **Report**: file path, GitHub blob URL, CI status.
 
 ## Pitfalls
@@ -130,6 +133,11 @@ private notes — BlackCat is public.
   and one `curl -o /dev/null -w '%{http_code}'` loop over every URL, then write
   the notes once. A bare numbered list saved without those lines is a link Nik
   has to re-open to judge.
+- "Put those extracted links directly in the site" is one flat catalog, not
+  dozens of bookmarks: a `contenttype: reference` page under the broadest
+  library domain, `status: filed` when he says "directly", grouped by source
+  post with one verified link per line and a short provenance note. Keep the
+  annotated inbox entries as the commentary layer.
 - Lint before committing: `scripts/lint_content.py <files>` needs PyYAML — if
   system `python3` lacks it, run it with a Python that has it (on this host,
   the Hermes venv python: `~/.hermes/hermes-agent/venv/bin/python`). CI

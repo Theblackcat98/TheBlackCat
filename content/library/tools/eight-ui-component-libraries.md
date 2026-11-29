@@ -12,9 +12,11 @@ tags:
   - svg
   - react
   - open-source
-status: inbox
+status: filed
 created: 2026-11-29
 updated: 2026-11-29
+related:
+  - /library/tools/x-post-link-catalog
 ---
 
 ## Why I saved this

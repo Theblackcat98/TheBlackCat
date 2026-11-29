@@ -1,7 +1,7 @@
 ---
-title: "18 open-source animation repos for AI coding agents"
+title: "Open-source animation repos for AI coding agents"
 contenttype: bookmark
-description: "Wasim's listicle of animation libraries and engines that an AI coding agent can drive — Remotion skills, Motion Canvas, Motion, anime.js, Manim, Lottie, Konva, three.js, Godot, Blender and more."
+description: "Two X roundups of open-source animation libraries and engines an AI coding agent can drive — Remotion, Motion Canvas, Motion, anime.js, GSAP, Manim, Lottie, Konva, three.js, Godot, Blender — with stars, licence and last-push facts read from GitHub."
 source: "https://x.com/WasimShips/status/2126356476700610837"
 topics:
   - design
@@ -14,9 +14,13 @@ tags:
   - agents
   - open-source
   - video
-status: inbox
+status: filed
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
+related:
+  - /library/tools/x-post-link-catalog
+  - /library/programming/twelve-free-open-source-motion-effects-repos
+  - /library/ai/open-3d-skills
 ---
 
 ## Why I saved this
@@ -108,3 +112,38 @@ repo, not from the post.
 Facts (stars, language, license, last push) read from the GitHub API on
 2026-11-28. Star counts move; the licenses and the two stale-looking entries
 (TweenJS 2023, lottie-web 2025) are the parts worth remembering.
+
+## The same list, one day later
+
+[@kaijucode](https://x.com/kaijucode/status/2126729741788954740) posted an
+eighteen-repo version of the same idea on 2026-11-28. Thirteen of its eighteen
+overlap with the list above; the five it adds, with facts read from GitHub on
+2026-11-29:
+
+- [remotion-dev/remotion](https://github.com/remotion-dev/remotion) — ★76.6k,
+  TypeScript. The Remotion framework itself (entry 1 above is its skills pack):
+  programmatic video in React. **Custom Remotion License** — free for
+  individuals, non-profits and companies up to three employees; larger
+  for-profits need a company licence.
+- [greensock/GSAP](https://github.com/greensock/GSAP) — ★31.5k, JavaScript. The
+  long-standing tween/timeline engine for DOM, SVG and canvas. **No LICENSE file
+  at the repo root**; GSAP documents a "No Charge" licence with Club plugins
+  sold separately.
+- [pmndrs/react-spring](https://github.com/pmndrs/react-spring) — ★29.4k,
+  TypeScript, MIT. Spring-physics animation for React — the state-driven
+  alternative to a timeline.
+- [theatre-js/theatre](https://github.com/theatre-js/theatre) — ★13.2k,
+  TypeScript, Apache-2.0. Motion-design editor for the web, with a sequencer an
+  agent can drive. Last push 2024-08 — the stalest repo in either list.
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) — ★92.7k,
+  TypeScript, Apache-2.0. "Write HTML, render MP4": an open-source AI video
+  editor aimed at Claude Code and Codex. The highest-starred entry across both
+  posts.
+
+Its other thirteen — motion-canvas, motion, anime, manim, lottie-web, two.js,
+konva, three.js, Babylon, godot, blender, Proton, remotion-dev/skills — are the
+same repos already described above, with the same licence caveats (Konva is MIT
+despite GitHub reporting `NOASSERTION`; Blender is GPL per its `COPYING`;
+remotion-dev/skills carries no root licence file). Its overlap note points at
+[12 free open-source repos for motion effects](/library/programming/twelve-free-open-source-motion-effects-repos)
+and [Open 3D Skills](/library/ai/open-3d-skills), both already in this library.

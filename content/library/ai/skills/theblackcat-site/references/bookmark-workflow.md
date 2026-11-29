@@ -6,7 +6,14 @@ private notes — BlackCat is public.
 
 ## Steps
 
-1. **Sync**: `git -C ~/hermes/repos/Theblackcat98/TheBlackCat pull --ff-only`
+1. **Sync, then check the branch**: `git -C ~/hermes/repos/Theblackcat98/TheBlackCat
+   pull --ff-only`, then `git -C ~/... rev-parse --abbrev-ref HEAD`. On `main`,
+   proceed. On anything else (another session parks the clone on a `pr/*`
+   branch) your commit still belongs on `main`: commit as usual, push with
+   `git push origin HEAD:main`, then put their branch back with
+   `git reset --keep <their-old-tip>`. Never `rebase origin/main` with their
+   branch checked out — it replays only your commits and drops their unpushed
+   tip commit.
 2. **Dedupe by URL**:
    `grep -rl '<url>' ~/hermes/repos/Theblackcat98/TheBlackCat/content --include='*.md'`
    Found → update that file's `updated:` + enrich Notes. Done.
@@ -19,6 +26,15 @@ private notes — BlackCat is public.
    README for what it does. Before publishing a surprising star count, cross-
    check it against the repo page (the HTML embeds `stargazerCount`) — the repo
    is public. On failure: URL-derived title + note "page fetch failed".
+   **License is not what `gh api .license.spdx_id` says.** `NOASSERTION`/`other`
+   also comes back for plain files GitHub cannot fingerprint (an MIT `LICENSE`
+   carrying a lineage notice, Blender's `COPYING`), so read the file before you
+   state a license: `gh api repos/<o>/<r> --jq .default_branch`, then
+   `curl -s https://raw.githubusercontent.com/<o>/<r>/<branch>/LICENSE` (also try
+   `COPYING`, `LICENSE.md`). A raw URL that hardcodes `/main/` 404s on a
+   `master`-default repo — that is the wrong branch, not a missing license; and a
+   repo with genuinely no `LICENSE` at all is a stated caveat (read it, do not
+   vendor it), not a detail to leave out.
    **Client-routed galleries and SPA demo sites return only the shell to
    `web_extract`** — a root-page extract yields the headline tagline and
    nothing about what is actually inside, which makes a useless bookmark (the
@@ -104,6 +120,16 @@ private notes — BlackCat is public.
 - A route list scraped from served HTML is a subset, not an inventory —
   client-rendered grids and paid/sponsor pages are invisible to it, so a
   route-only bookmark under-describes the site.
+- **A listicle post is N links behind one URL.** Still one inbox entry, but
+  `## Notes` becomes an enumerated list with one verified line per item — what it
+  does, stars, language, license, last push — read from each repo rather than
+  from the post, plus the caveats the post omits (no `LICENSE` at the root, a
+  last push years old, a package superseded by its successor). Batch the facts:
+  one `gh api repos/<o>/<r> --jq '"\(.full_name) | ★\(.stargazers_count) |
+  \(.language) | \(.license.spdx_id) | \(.pushed_at) | \(.description)"'` loop
+  and one `curl -o /dev/null -w '%{http_code}'` loop over every URL, then write
+  the notes once. A bare numbered list saved without those lines is a link Nik
+  has to re-open to judge.
 - Lint before committing: `scripts/lint_content.py <files>` needs PyYAML — if
   system `python3` lacks it, run it with a Python that has it (on this host,
   the Hermes venv python: `~/.hermes/hermes-agent/venv/bin/python`). CI

@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.11.0
+version: 1.12.0
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -108,6 +108,16 @@ includes personal/private context, confirm before writing it into the repo.
    origin/main` — plain `rebase` refuses on the dirty tree another session left
    behind, and `git stash`/`checkout` would disturb that session's work. Then
    re-gate on CI for the NEW `headSha` (rule 7).
+   **Check the branch before you commit**: `git rev-parse --abbrev-ref HEAD`. A
+   clone directory is not necessarily on `main` — another session can park it on
+   a `pr/*` branch, and committing there files your bookmark under their branch.
+   Safe move when it is not `main`: commit anyway, push with
+   `git push origin HEAD:main` (a fast-forward when your commit's parent is
+   `origin/main`), then restore their ref with `git reset --keep <their-old-tip>`
+   — `--keep` moves the branch back to their tip while preserving their
+   uncommitted edits. **Never `rebase origin/main` with their branch checked
+   out**: the rebase replays only YOUR commits and silently drops their unpushed
+   tip commit.
 12. **Long verification loops need a visible pulse.** After several minutes of
    tool calls with nothing said (hugo builds, lychee sweeps, CI waits), send one
    line: what is verified, what is left. Silence reads as a stall and Nik will
@@ -237,6 +247,12 @@ current, full version. So:
     else echo "MISSING: $f"; fi
   done
   ```
+
+  A drift report is true only as of your `pull`: the remote can refresh the
+  mirror between your pull and your push, so your refresh then rebases to an
+  empty commit (every file already identical to `origin/main`). `git rebase
+  --skip` it — the bundle is current — and re-run the md5 loop to confirm rather
+  than reconstructing a changelog line for a refresh upstream already shipped.
 
   Two traps, both hit for real: the glob `references/*.md` expands against the
   **current** directory, so running the loop from the repo reports a bogus

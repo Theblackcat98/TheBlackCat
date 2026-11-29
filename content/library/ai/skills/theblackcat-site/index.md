@@ -14,7 +14,7 @@ tags:
   - hugo
 status: filed
 created: 2026-09-05
-updated: 2026-11-15
+updated: 2026-11-29
 ---
 
 # TheBlackCat Site Skill
@@ -75,6 +75,8 @@ so the links below point at the repo copies. The gist is inline here.
 | [scripts/package_artifact.py](https://github.com/Theblackcat98/TheBlackCat/blob/main/content/library/ai/skills/theblackcat-site/scripts/package_artifact.py) | Packages a self-contained Three.js artifact for Showcase: injects the chrome block and repoints it at the vendored library; refuses to run twice on an already-packaged file |
 
 ## Notes
+
+**2026-11-29 (v1.12.0):** `SKILL.md` and `bookmark-workflow.md` now handle the case where another agent has parked the clone on a `pr/*` branch with uncommitted edits — check the branch before committing, commit as usual, push `HEAD:main`, then restore their ref with `git reset --keep` rather than rebasing their branch. The bookmark workflow also warns that `license.spdx_id` alone is not a license claim: read `LICENSE`/`COPYING` from the default branch before stating one.
 
 **2026-11-15 (v1.11.0):** `local-preview.md` gained § “When the defect is in a hand-written static page” — serve the worktree root (not the page folder) so relative hrefs resolve, treat `toolkit/registry.json` 404s as expected before Hugo renders, scroll before a `fullPage` screenshot or lazy images read as broken, assert by clicking every anchor, and read hover colour off the hovered locator rather than `$eval`'s first match. `static-tool-pages.md` gained the YAML quoting trap (an unquoted `short:`/`desc:` with a colon-space kills the whole registry), the 640x400 card-image section (16:10 `object-fit: cover` slices a 2:1 source; mirror the edge rows, pick the frame by ink-coverage measurement, strip the toolkit bar when capturing, and never trust a capture you have not checked for a 404), and now points at the skill-shipped `scripts/package_artifact.py` instead of the out-of-repo packager. `SKILL.md` reports failures in Nik's shape (cause once, fix, proof, stop).
 

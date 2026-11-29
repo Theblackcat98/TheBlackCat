@@ -51,9 +51,9 @@ Source posts:
 
 ### Scrolltide (amananimates) (3)
 
-- [http://scrolltide.co](http://scrolltide.co)
-- [http://scrolltide.co/components](http://scrolltide.co/components)
-- [http://scrolltide.co/shaders](http://scrolltide.co/shaders)
+- [https://www.scrolltide.co](https://www.scrolltide.co)
+- [https://www.scrolltide.co/components](https://www.scrolltide.co/components)
+- [https://www.scrolltide.co/shaders](https://www.scrolltide.co/shaders)
 
 ### 6 animated icons (DevDsgn) (6)
 
@@ -66,23 +66,23 @@ Source posts:
 
 ### 18 animation repos (kaijucode) (18)
 
-- [http://github.com/remotion-dev/remotion](http://github.com/remotion-dev/remotion)
-- [http://github.com/motion-canvas/motion-canvas](http://github.com/motion-canvas/motion-canvas)
-- [http://github.com/greensock/GSAP](http://github.com/greensock/GSAP)
-- [http://github.com/motiondivision/motion](http://github.com/motiondivision/motion)
-- [http://github.com/juliangarnier/anime](http://github.com/juliangarnier/anime)
-- [http://github.com/ManimCommunity/manim](http://github.com/ManimCommunity/manim)
-- [http://github.com/theatre-js/theatre](http://github.com/theatre-js/theatre)
-- [http://github.com/pmndrs/react-spring](http://github.com/pmndrs/react-spring)
-- [http://github.com/airbnb/lottie-web](http://github.com/airbnb/lottie-web)
-- [http://github.com/jonobr1/two.js](http://github.com/jonobr1/two.js)
-- [http://github.com/heygen-com/hyperframes](http://github.com/heygen-com/hyperframes)
-- [http://github.com/konvajs/konva](http://github.com/konvajs/konva)
-- [http://github.com/mrdoob/three.js](http://github.com/mrdoob/three.js)
-- [http://github.com/BabylonJS/Babylon.js](http://github.com/BabylonJS/Babylon.js)
-- [http://github.com/blender/blender](http://github.com/blender/blender)
-- [http://github.com/godotengine/godot](http://github.com/godotengine/godot)
-- [http://github.com/drawcall/Proton](http://github.com/drawcall/Proton)
-- [http://github.com/remotion-dev/skills](http://github.com/remotion-dev/skills)
+- [https://github.com/remotion-dev/remotion](https://github.com/remotion-dev/remotion)
+- [https://github.com/motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas)
+- [https://github.com/greensock/GSAP](https://github.com/greensock/GSAP)
+- [https://github.com/motiondivision/motion](https://github.com/motiondivision/motion)
+- [https://github.com/juliangarnier/anime](https://github.com/juliangarnier/anime)
+- [https://github.com/ManimCommunity/manim](https://github.com/ManimCommunity/manim)
+- [https://github.com/theatre-js/theatre](https://github.com/theatre-js/theatre)
+- [https://github.com/pmndrs/react-spring](https://github.com/pmndrs/react-spring)
+- [https://github.com/airbnb/lottie-web](https://github.com/airbnb/lottie-web)
+- [https://github.com/jonobr1/two.js](https://github.com/jonobr1/two.js)
+- [https://github.com/heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- [https://github.com/konvajs/konva](https://github.com/konvajs/konva)
+- [https://github.com/mrdoob/three.js](https://github.com/mrdoob/three.js)
+- [https://github.com/BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js)
+- [https://github.com/blender/blender](https://github.com/blender/blender)
+- [https://github.com/godotengine/godot](https://github.com/godotengine/godot)
+- [https://github.com/drawcall/Proton](https://github.com/drawcall/Proton)
+- [https://github.com/remotion-dev/skills](https://github.com/remotion-dev/skills)
 
-Checked 2026-11-29: all 36 URLs returned HTTP 200 except `www.flaticon.com/animated-icons`, which answers 403 to automated reads behind a bot wall. The `http://github.com` and `http://scrolltide.co` targets from the posts are normalised here to HTTPS/canonical URLs.
+Checked 2026-11-29: all 36 URLs returned HTTP 200 except `www.flaticon.com/animated-icons`, which answers 403 to automated reads behind a bot wall. The `http://github.com` and `https://www.scrolltide.co` targets from the posts are normalised here to HTTPS/canonical URLs.

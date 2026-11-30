@@ -47,9 +47,15 @@
         .gutter .foldable:hover { color: var(--acc); }
         .code-wrap { position: relative; flex: 1; min-width: 0; }
         .code-wrap pre, .code-wrap textarea { margin: 0; padding: 12px 14px; font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.55; tab-size: 2; }
-        .code-wrap pre { position: absolute; inset: 0; overflow: hidden; pointer-events: none; white-space: pre; }
+        .code-wrap pre { position: absolute; inset: 0; overflow: hidden; pointer-events: none; white-space: pre; scrollbar-gutter: stable; }
         .code-wrap pre.wrap, .code-wrap textarea.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
-        .code-wrap textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; border: 0; background: transparent; color: transparent; caret-color: var(--ink); white-space: pre; overflow: auto; overscroll-behavior: contain; }
+        .code-wrap textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; border: 0; background: transparent; color: transparent; caret-color: var(--ink); white-space: pre; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+        /* toolkit.css forces textareas to 16px at <=700px (input zoom guard).
+           The highlight layer and gutter must follow, or all three layers get
+           different line heights and scroll ranges and drift apart on phones. */
+        @media (max-width: 700px) {
+            .gutter, .code-wrap pre, .code-wrap textarea { font-size: 16px; }
+        }
         .code-wrap textarea:focus { outline: none; }
         .code-wrap textarea::selection { background: light-dark(rgba(154, 71, 7, 0.22), rgba(235, 167, 79, 0.28)); }
         .tok-tag { color: light-dark(#0550ae, #79c0ff); }
@@ -291,6 +297,7 @@
             }
             gutter.innerHTML = nums;
             paintGutter(src, shown, foldRanges);
+            measureGutterRows();
             ta.readOnly = folded;
             foldNote.classList.toggle('on', folded);
             document.getElementById('btn-expand').disabled = !folded;
@@ -318,6 +325,55 @@
                     divs[i].textContent = label;
                     srcLine++;
                 }
+            }
+        }
+
+        // With word wrap on, a logical line can take several visual rows.
+        // The gutter gets one div per logical line, so each div must be as
+        // tall as its line's wrapped rows — otherwise the gutter's total
+        // height is shorter than the text's, its scroll clamps early, and
+        // the numbers freeze while the text keeps scrolling. Rows are
+        // measured from the rendered highlight layer itself (distinct
+        // rect tops per line range), so font size, width and tabs are
+        // already accounted for.
+        function measureGutterRows() {
+            var divs = gutter.children;
+            var i;
+            for (i = 0; i < divs.length; i++) divs[i].style.height = '';
+            if (!ta.classList.contains('wrap') || !divs.length || divs.length > 8000) return;
+            var lh = parseFloat(getComputedStyle(hl).lineHeight);
+            if (!lh) return;
+            var text = hlCode.textContent;
+            var nodes = [];
+            var walker = document.createTreeWalker(hlCode, NodeFilter.SHOW_TEXT);
+            var off = 0, nd;
+            while ((nd = walker.nextNode())) { nodes.push({ node: nd, start: off }); off += nd.data.length; }
+            if (!nodes.length) return;
+            function locate(pos) {
+                for (var k = nodes.length - 1; k >= 0; k--) {
+                    if (pos >= nodes[k].start) return [nodes[k].node, pos - nodes[k].start];
+                }
+                return [nodes[0].node, 0];
+            }
+            var range = document.createRange();
+            var lineStart = 0;
+            for (i = 0; i < divs.length; i++) {
+                var nl = text.indexOf('\n', lineStart);
+                var lineEnd = nl === -1 ? text.length : nl;
+                if (lineEnd > lineStart) {
+                    var a = locate(lineStart), b = locate(lineEnd);
+                    range.setStart(a[0], a[1]);
+                    range.setEnd(b[0], b[1]);
+                    var rects = range.getClientRects();
+                    var tops = {};
+                    var rows = 0;
+                    for (var r = 0; r < rects.length; r++) {
+                        var t = Math.round(rects[r].top);
+                        if (!tops[t]) { tops[t] = 1; rows++; }
+                    }
+                    if (rows > 1) divs[i].style.height = (rows * lh) + 'px';
+                }
+                lineStart = lineEnd + 1;
             }
         }
 
@@ -520,6 +576,12 @@
             hl.classList.toggle('wrap', on);
             ta.classList.toggle('wrap', on);
             ta.setAttribute('wrap', on ? 'soft' : 'off');
+            render();
+        });
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(scheduleRender, 150);
         });
 
         function readFile(f) {

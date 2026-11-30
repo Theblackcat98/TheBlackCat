@@ -48,6 +48,12 @@
         .code-wrap { position: relative; flex: 1; min-width: 0; }
         .code-wrap pre, .code-wrap textarea { margin: 0; padding: 12px 14px; font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.55; tab-size: 2; }
         .code-wrap pre { position: absolute; inset: 0; overflow: hidden; pointer-events: none; white-space: pre; scrollbar-gutter: stable; }
+        /* The UA stylesheet gives <code> generic monospace, overriding the
+           font inherited from <pre>. Without this the highlight text renders
+           in a different font from the gutter and textarea: same line-height,
+           but different glyph metrics, so line numbers sit off their rows
+           (worst on Android, whose generic monospace differs most). */
+        .code-wrap pre code { font: inherit; }
         .code-wrap pre.wrap, .code-wrap textarea.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
         .code-wrap textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; border: 0; background: transparent; color: transparent; caret-color: var(--ink); white-space: pre; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
         /* toolkit.css forces textareas to 16px at <=700px (input zoom guard).
@@ -675,6 +681,14 @@
         ta.classList.add('wrap');
         render();
         schedulePreview();
+        // The first render can run before the webfont arrives; gutter row
+        // heights measured against the fallback font's wrap points are
+        // stale the moment the real font swaps in, and nothing re-measures.
+        // Re-render once fonts (and any other late layout) have settled.
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () { scheduleRender(); });
+        }
+        window.addEventListener('load', scheduleRender);
     })();
     </script>
 </body>

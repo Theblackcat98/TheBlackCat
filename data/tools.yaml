@@ -205,7 +205,7 @@ tools:
     related: [jwt-decoder, number-base]
     added: "2026-09-15"
 
-  # ── Web & publishing (4) ───────────────────────────────────────────────────
+  # ── Web & publishing (5) ───────────────────────────────────────────────────
   - id: meta-generator
     name: Web Metadata & PWA Studio
     url: meta-generator/
@@ -253,6 +253,18 @@ tools:
     tags: [markdown, hugo, preview, writing, frontmatter, tables]
     related: [data-format-workbench, meta-generator]
     added: "2026-10-30"
+
+  - id: html-viewer
+    name: HTML Viewer
+    url: html-viewer/
+    writeup: library/tools/html-viewer/
+    category: web-publishing
+    kind: app
+    short: Edit HTML with live preview, syntax highlighting, formatting and folding.
+    desc: A browser-only HTML viewer and editor — type or paste code, import a file, or start from the sample, and watch the sandboxed preview update as you type. Syntax highlighting, a one-click formatter, element folding from the line numbers, full-page preview and highlighted-code views, word wrap, and export back to a file. Nothing is sent to a server.
+    tags: [html, preview, editor, formatting, web]
+    related: [markdown-previewer, meta-generator]
+    added: "2026-11-30"
 
   # ── Developer utilities (6) ────────────────────────────────────────────────
   - id: jwt-decoder

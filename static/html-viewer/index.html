@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>HTML Viewer</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: "Outfit", system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: var(--bg); color: var(--ink); max-width: 1240px; margin: 0 auto; padding: 2rem 1.25rem; }
+        h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 0.5rem; }
+        :focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+        p { color: var(--mut); }
+        p strong, label { color: var(--ink); }
+        .toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 1rem 0 0.75rem; }
+        .btn { font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--panel2); color: var(--ink); border: 1px solid var(--line2); border-radius: 999px; padding: 0.38rem 0.85rem; cursor: pointer; }
+        .btn:hover { border-color: var(--acc); }
+        .btn:disabled { opacity: 0.45; cursor: default; }
+        .chk { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.88rem; font-weight: 600; color: var(--ink); cursor: pointer; margin-left: 0.25rem; }
+        .chk input { accent-color: var(--acc); width: 1rem; height: 1rem; }
+        .fold-note { display: none; font-size: 0.85rem; color: var(--mut); border: 1px dashed var(--line2); border-radius: 9px; padding: 0.3rem 0.7rem; }
+        .fold-note.on { display: inline-block; }
+        .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: stretch; }
+        @media (max-width: 860px) { .panes { grid-template-columns: 1fr; } }
+        .pane { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; min-height: 420px; }
+        .pane-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut); }
+        .pane-head .status { letter-spacing: 0; text-transform: none; font-weight: 500; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--faint); }
+        .editor { display: flex; flex: 1; min-height: 0; background: var(--panel2); }
+        .gutter { flex: 0 0 auto; overflow: hidden; padding: 12px 0; text-align: right; font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.55; color: var(--faint); user-select: none; border-right: 1px solid var(--line); min-width: 3.2rem; }
+        .gutter div { padding: 0 0.55rem 0 0.4rem; white-space: nowrap; }
+        .gutter .foldable { cursor: pointer; color: var(--mut); }
+        .gutter .foldable:hover { color: var(--acc); }
+        .code-wrap { position: relative; flex: 1; min-width: 0; }
+        .code-wrap pre, .code-wrap textarea { margin: 0; padding: 12px 14px; font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.55; tab-size: 2; }
+        .code-wrap pre { position: absolute; inset: 0; overflow: hidden; pointer-events: none; white-space: pre; }
+        .code-wrap pre.wrap, .code-wrap textarea.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .code-wrap textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; border: 0; background: transparent; color: transparent; caret-color: var(--ink); white-space: pre; overflow: auto; }
+        .code-wrap textarea:focus { outline: none; }
+        .code-wrap textarea::selection { background: light-dark(rgba(154, 71, 7, 0.22), rgba(235, 167, 79, 0.28)); }
+        .tok-tag { color: light-dark(#0550ae, #79c0ff); }
+        .tok-attr { color: light-dark(#953800, #ffa657); }
+        .tok-str { color: light-dark(#0a7d33, #a5d6a7); }
+        .tok-com { color: light-dark(#6a737d, #8b949e); font-style: italic; }
+        .tok-doc { color: light-dark(#8250df, #d2a8ff); }
+        iframe.preview { flex: 1; width: 100%; border: 0; background: #fff; min-height: 0; }
+        .drop-hint { outline: 2px dashed var(--acc); outline-offset: -6px; }
+    </style>
+
+<meta name="description" content="Edit HTML with syntax highlighting, formatting and a live preview — entirely in your browser, nothing is sent to a server.">
+<link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/html-viewer/">
+<meta property="og:title" content="HTML Viewer · The BlackCat">
+<meta property="og:description" content="Edit HTML with syntax highlighting, formatting and a live preview — entirely in your browser, nothing is sent to a server.">
+<meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/html-viewer/">
+<meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/html-viewer-light.webp">
+<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "HTML Viewer", "description": "Edit HTML with syntax highlighting, formatting and a live preview — entirely in your browser, nothing is sent to a server.", "url": "https://theblackcat98.github.io/TheBlackCat/html-viewer/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/html-viewer-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
+<script src="../toolkit/toolkit.js?v=1" defer data-tool="html-viewer"></script>
+</head>
+<body>
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+    <h1>HTML Viewer</h1>
+    <p>Write or paste HTML and watch it render as you type. <strong>Client-side only:</strong> your code never leaves the browser, and the preview runs in a sandboxed frame.</p>
+
+    <div class="toolbar">
+        <button class="btn" id="btn-full-preview" type="button">Preview (full page)</button>
+        <button class="btn" id="btn-full-highlight" type="button">Highlight (full page)</button>
+        <button class="btn" id="btn-format" type="button">Format</button>
+        <button class="btn" id="btn-expand" type="button">Expand all</button>
+        <button class="btn" id="btn-collapse" type="button">Collapse all</button>
+        <button class="btn" id="btn-sample" type="button">Sample</button>
+        <button class="btn" id="btn-clear" type="button">Clear</button>
+        <button class="btn" id="btn-import" type="button">Import from file</button>
+        <button class="btn" id="btn-export" type="button">Export to file</button>
+        <label class="chk"><input type="checkbox" id="chk-wrap" checked> Word wrap</label>
+        <span class="fold-note" id="fold-note">Folded view — expand to edit</span>
+        <input type="file" id="file-input" accept=".html,.htm,.txt,text/html" hidden>
+    </div>
+
+    <div class="panes">
+        <section class="pane" id="editor-pane">
+            <div class="pane-head"><span>HTML</span><span class="status" id="status">Cursor at row 1, col 1</span></div>
+            <div class="editor">
+                <div class="gutter" id="gutter"></div>
+                <div class="code-wrap">
+                    <pre id="hl" aria-hidden="true"><code id="hl-code"></code></pre>
+                    <textarea id="code" spellcheck="false" placeholder="Put your HTML text here" aria-label="HTML code editor"></textarea>
+                </div>
+            </div>
+        </section>
+        <section class="pane">
+            <div class="pane-head"><span>Live HTML Preview</span><span class="status" id="preview-status"></span></div>
+            <iframe class="preview" id="preview" title="Live HTML preview" sandbox="allow-scripts"></iframe>
+        </section>
+    </div>
+
+    <script>
+    (function () {
+        'use strict';
+        var ta = document.getElementById('code');
+        var hl = document.getElementById('hl');
+        var hlCode = document.getElementById('hl-code');
+        var gutter = document.getElementById('gutter');
+        var status = document.getElementById('status');
+        var preview = document.getElementById('preview');
+        var previewStatus = document.getElementById('preview-status');
+        var foldNote = document.getElementById('fold-note');
+        var fileInput = document.getElementById('file-input');
+        var LS_KEY = 'html-viewer-draft';
+        var fileName = 'document.html';
+        var folds = {}; // startLine (1-based, in source) -> true
+        var foldRanges = {}; // startLine -> endLine
+
+        var VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, param: 1, source: 1, track: 1, wbr: 1 };
+        var RAW = { script: 1, style: 1, pre: 1, textarea: 1, title: 1 };
+        var BLOCK = { html: 1, head: 1, body: 1, div: 1, section: 1, article: 1, header: 1, footer: 1, nav: 1, main: 1, aside: 1, ul: 1, ol: 1, li: 1, dl: 1, dt: 1, dd: 1, table: 1, thead: 1, tbody: 1, tfoot: 1, tr: 1, td: 1, th: 1, form: 1, fieldset: 1, legend: 1, figure: 1, figcaption: 1, blockquote: 1, h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, p: 1, hr: 1, details: 1, summary: 1, select: 1, option: 1, button: 1, video: 1, audio: 1, canvas: 1, svg: 1, iframe: 1 };
+
+        var SAMPLE = [
+            '<!DOCTYPE html>',
+            '<html lang="en">',
+            '<head>',
+            '<meta charset="utf-8">',
+            '<title>Sample page</title>',
+            '<style>',
+            '  body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }',
+            '  .card { border: 1px solid #ccc; border-radius: 10px; padding: 1rem; max-width: 26rem; }',
+            '  .card h2 { margin-top: 0; }',
+            '<\/style>',
+            '</head>',
+            '<body>',
+            '<div class="card">',
+            '  <h2>A small card</h2>',
+            '  <p>Edit the HTML on the left and this preview updates as you type. Try the <strong>Format</strong> button, or fold an element from the line numbers.</p>',
+            '  <ul>',
+            '    <li>Live preview</li>',
+            '    <li>Syntax highlighting</li>',
+            '    <li>Nothing leaves your browser</li>',
+            '  </ul>',
+            '  <table>',
+            '    <tr><th>Element</th><th>Count</th></tr>',
+            '    <tr><td>div</td><td>1</td></tr>',
+            '    <tr><td>li</td><td>3</td></tr>',
+            '  </table>',
+            '</div>',
+            '</body>',
+            '</html>'
+        ].join('\n');
+
+        function esc(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // ---------- Syntax highlighting ----------
+        function highlight(src) {
+            var out = '';
+            var re = /(<!--[\s\S]*?-->)|(<!doctype[^>]*>)|(<\/?[a-zA-Z][^>]*?>)|([^<]+)/gi;
+            var m;
+            while ((m = re.exec(src)) !== null) {
+                if (m[1]) { out += '<span class="tok-com">' + esc(m[1]) + '</span>'; }
+                else if (m[2]) { out += '<span class="tok-doc">' + esc(m[2]) + '</span>'; }
+                else if (m[3]) {
+                    var et = esc(m[3]);
+                    var tm = et.match(/^(&lt;\/?)([a-zA-Z][\w-]*)([\s\S]*)(&gt;)$/);
+                    if (tm) {
+                        var attrs = tm[3].replace(/([\w-]+)="([^"]*)"|([\w-]+)='([^']*)'|([\w-]+)=([^\s>]+)|([\w-]+)/g,
+                            function (mm, a1, v1, a2, v2, a3, v3, a4) {
+                                if (a1) return '<span class="tok-attr">' + a1 + '</span>=<span class="tok-str">"' + v1 + '"</span>';
+                                if (a2) return '<span class="tok-attr">' + a2 + "</span>=<span class=\"tok-str\">'" + v2 + "'</span>";
+                                if (a3) return '<span class="tok-attr">' + a3 + '</span>=<span class="tok-str">' + v3 + '</span>';
+                                return '<span class="tok-attr">' + a4 + '</span>';
+                            });
+                        out += '<span class="tok-tag">' + tm[1] + tm[2] + '</span>' + attrs + '<span class="tok-tag">' + tm[4] + '</span>';
+                    } else {
+                        out += '<span class="tok-tag">' + et + '</span>';
+                    }
+                } else if (m[4]) { out += esc(m[4]); }
+            }
+            return out;
+        }
+
+        // ---------- Folding ----------
+        function computeFoldRanges(src) {
+            var ranges = {};
+            var stack = [];
+            var lines = src.split('\n');
+            var rawUntil = null;
+            for (var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                var ln = i + 1;
+                if (rawUntil) {
+                    if (new RegExp('</' + rawUntil + '\\s*>', 'i').test(line)) {
+                        var topR = stack.pop();
+                        if (topR && topR.name === rawUntil && ln > topR.line) ranges[topR.line] = ln;
+                        rawUntil = null;
+                    }
+                    continue;
+                }
+                var re = /<!--[\s\S]*?-->|<\/?([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
+                var m;
+                while ((m = re.exec(line)) !== null) {
+                    if (!m[1]) continue; // comment
+                    var name = m[1].toLowerCase();
+                    var isClose = m[0].charAt(1) === '/';
+                    var selfClose = /\/\s*>$/.test(m[0]) || VOID[name];
+                    if (isClose) {
+                        for (var j = stack.length - 1; j >= 0; j--) {
+                            if (stack[j].name === name) {
+                                if (ln > stack[j].line) ranges[stack[j].line] = ln;
+                                stack.length = j;
+                                break;
+                            }
+                        }
+                    } else if (!selfClose) {
+                        if (RAW[name]) {
+                            // Raw-text element: skip to its close tag, unless it
+                            // closes again on this same line (<title>T</title>).
+                            var rest = line.slice(re.lastIndex);
+                            if (new RegExp('</' + name + '\\s*>', 'i').test(rest)) continue;
+                            stack.push({ name: name, line: ln });
+                            rawUntil = name;
+                            break;
+                        }
+                        stack.push({ name: name, line: ln });
+                    }
+                }
+            }
+            return ranges;
+        }
+
+        function displayText(src) {
+            if (!Object.keys(folds).length) return src;
+            var lines = src.split('\n');
+            var out = [];
+            var nameRe = /<([a-zA-Z][\w-]*)/;
+            for (var i = 0; i < lines.length; i++) {
+                var ln = i + 1;
+                if (folds[ln] && foldRanges[ln]) {
+                    var mm = lines[i].match(nameRe);
+                    out.push(lines[i].replace(/\s+$/, '') + ' \u2026 </' + (mm ? mm[1].toLowerCase() : '') + '>');
+                    i = foldRanges[ln] - 1;
+                } else {
+                    out.push(lines[i]);
+                }
+            }
+            return out.join('\n');
+        }
+
+        // ---------- Rendering ----------
+        function render() {
+            var src = ta.value;
+            foldRanges = computeFoldRanges(src);
+            var folded = Object.keys(folds).length > 0;
+            var shown = folded ? displayText(src) : src;
+            hlCode.innerHTML = highlight(shown) + '\n';
+            var lineCount = shown.split('\n').length;
+            var nums = '';
+            for (var i = 1; i <= lineCount; i++) {
+                nums += '<div data-line="' + i + '"></div>';
+            }
+            gutter.innerHTML = nums;
+            paintGutter(src, shown);
+            ta.readOnly = folded;
+            foldNote.classList.toggle('on', folded);
+            document.getElementById('btn-expand').disabled = !folded;
+            syncScroll();
+            updateStatus();
+        }
+
+        function paintGutter(src, shown) {
+            foldRanges = computeFoldRanges(src);
+            var shownLines = shown.split('\n');
+            var srcLine = 1;
+            var divs = gutter.children;
+            for (var i = 0; i < shownLines.length && i < divs.length; i++) {
+                var label = String(srcLine);
+                if (folds[srcLine] && foldRanges[srcLine]) {
+                    divs[i].textContent = label + ' \u25B8';
+                    divs[i].className = 'foldable';
+                    divs[i].title = 'Expand this element';
+                    srcLine = foldRanges[srcLine] + 1;
+                } else if (foldRanges[srcLine]) {
+                    divs[i].textContent = label + ' \u25BE';
+                    divs[i].className = 'foldable';
+                    divs[i].title = 'Collapse this element';
+                    srcLine++;
+                } else {
+                    divs[i].textContent = label;
+                    srcLine++;
+                }
+            }
+        }
+
+        function syncScroll() {
+            hl.scrollTop = ta.scrollTop;
+            hl.scrollLeft = ta.scrollLeft;
+            gutter.scrollTop = ta.scrollTop;
+        }
+
+        function updateStatus() {
+            var pos = ta.selectionStart || 0;
+            var before = ta.value.slice(0, pos);
+            var row = before.split('\n').length;
+            var col = pos - before.lastIndexOf('\n');
+            status.textContent = 'Cursor at row ' + row + ', col ' + col;
+        }
+
+        var previewTimer = null;
+        function schedulePreview() {
+            clearTimeout(previewTimer);
+            previewTimer = setTimeout(function () {
+                preview.srcdoc = ta.value;
+                var n = ta.value.length;
+                previewStatus.textContent = n ? n.toLocaleString() + ' chars' : '';
+            }, 220);
+        }
+
+        var saveTimer = null;
+        function scheduleSave() {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(function () {
+                try { localStorage.setItem(LS_KEY, ta.value); } catch (e) {}
+            }, 400);
+        }
+
+        function onEdit() {
+            folds = {};
+            render();
+            schedulePreview();
+            scheduleSave();
+        }
+
+        // ---------- Formatter ----------
+        function tokenize(src) {
+            var tokens = [];
+            var re = /(<!--[\s\S]*?-->)|(<!doctype[^>]*>)|(<(script|style|pre|textarea|title)\b(?:"[^"]*"|'[^']*'|[^>"'])*>)([\s\S]*?)(<\/\4\s*>)|(<\/?[a-zA-Z][\w-]*(?:"[^"]*"|'[^']*'|[^>"'])*\/?>)|([^<]+)/gi;
+            var m;
+            while ((m = re.exec(src)) !== null) {
+                if (m[1]) tokens.push({ t: 'comment', raw: m[1] });
+                else if (m[2]) tokens.push({ t: 'doctype', raw: m[2] });
+                else if (m[3]) tokens.push({ t: 'raw', raw: m[0], name: m[4].toLowerCase() });
+                else if (m[7]) {
+                    var rawTag = m[7];
+                    var nm = rawTag.match(/^<\/?([a-zA-Z][\w-]*)/)[1].toLowerCase();
+                    var isClose = rawTag.charAt(1) === '/';
+                    var selfClose = /\/\s*>$/.test(rawTag) || VOID[nm];
+                    tokens.push({ t: isClose ? 'close' : 'open', raw: rawTag.replace(/\s+/g, ' '), name: nm, selfClose: selfClose });
+                } else if (m[8] !== undefined) {
+                    tokens.push({ t: 'text', raw: m[8] });
+                }
+            }
+            return tokens;
+        }
+
+        function formatHTML(src) {
+            var tokens = tokenize(src);
+            var lines = [];
+            var depth = 0;
+            var buf = null;
+            var lastOpen = null; // {name, index} of the most recent block open line
+            function indent() { var s = ''; for (var i = 0; i < depth; i++) s += '  '; return s; }
+            function flush() { if (buf !== null && buf.trim() !== '') lines.push(indent() + buf.trim()); buf = null; }
+            function appendInline(piece) {
+                if (buf === null) buf = '';
+                if (buf && !/\s$/.test(buf) && !/^\s/.test(piece) && !/>$/.test(buf) && !/^</.test(piece)) buf += ' ';
+                buf += piece.replace(/\s+/g, ' ');
+            }
+            tokens.forEach(function (tok) {
+                if (tok.t === 'doctype') { flush(); lines.push(indent() + tok.raw); lastOpen = null; }
+                else if (tok.t === 'comment') { appendInline(tok.raw); }
+                else if (tok.t === 'raw') {
+                    flush();
+                    var rawLines = tok.raw.split('\n');
+                    rawLines.forEach(function (rl, idx) { lines.push(idx === 0 ? indent() + rl.replace(/\s+$/, '') : rl.replace(/\s+$/, '')); });
+                    lastOpen = null;
+                }
+                else if (tok.t === 'text') {
+                    if (tok.raw.trim() === '') { if (buf !== null) buf += ' '; }
+                    else appendInline(tok.raw);
+                }
+                else if (tok.t === 'open') {
+                    if (BLOCK[tok.name]) {
+                        flush();
+                        lines.push(indent() + tok.raw);
+                        if (!tok.selfClose) { lastOpen = { name: tok.name, index: lines.length - 1 }; depth++; }
+                        else lastOpen = null;
+                    } else {
+                        appendInline(tok.raw);
+                    }
+                }
+                else if (tok.t === 'close') {
+                    if (BLOCK[tok.name]) {
+                        var inner = (buf === null ? '' : buf.trim());
+                        buf = null;
+                        if (lastOpen && lastOpen.name === tok.name && lastOpen.index === lines.length - 1) {
+                            // Element holds only inline content: keep it on one line.
+                            depth = Math.max(0, depth - 1);
+                            lines[lastOpen.index] = indent() + lines[lastOpen.index].trim() + inner + tok.raw;
+                        } else {
+                            if (inner !== '') lines.push(indent() + inner);
+                            depth = Math.max(0, depth - 1);
+                            lines.push(indent() + tok.raw);
+                        }
+                        lastOpen = null;
+                    } else {
+                        appendInline(tok.raw);
+                    }
+                }
+            });
+            flush();
+            return lines.join('\n');
+        }
+
+        // ---------- Full-page outputs ----------
+        function openFull(html, title) {
+            var blob = new Blob([html], { type: 'text/html' });
+            var url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+            setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        }
+
+        document.getElementById('btn-full-preview').addEventListener('click', function () {
+            openFull(ta.value, 'Preview');
+        });
+        document.getElementById('btn-full-highlight').addEventListener('click', function () {
+            var page = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Highlighted HTML</title>' +
+                '<style>body{font-family:ui-monospace,monospace;font-size:13px;line-height:1.55;padding:1.5rem;background:#fff;color:#111}' +
+                'pre{white-space:pre-wrap;overflow-wrap:anywhere}' +
+                '.tok-tag{color:#0550ae}.tok-attr{color:#953800}.tok-str{color:#0a7d33}.tok-com{color:#6a737d;font-style:italic}.tok-doc{color:#8250df}' +
+                '@media (prefers-color-scheme: dark){body{background:#15120f;color:#eee}.tok-tag{color:#79c0ff}.tok-attr{color:#ffa657}.tok-str{color:#a5d6a7}.tok-com{color:#8b949e}.tok-doc{color:#d2a8ff}}<\/style></head>' +
+                '<body><pre>' + highlight(ta.value) + '</pre></body></html>';
+            openFull(page, 'Highlight');
+        });
+
+        // ---------- Toolbar actions ----------
+        document.getElementById('btn-format').addEventListener('click', function () {
+            if (ta.readOnly) return;
+            ta.value = formatHTML(ta.value);
+            onEdit();
+            ta.focus();
+        });
+        document.getElementById('btn-collapse').addEventListener('click', function () {
+            foldRanges = computeFoldRanges(ta.value);
+            folds = {};
+            Object.keys(foldRanges).forEach(function (k) { folds[k] = true; });
+            render();
+        });
+        document.getElementById('btn-expand').addEventListener('click', function () {
+            folds = {};
+            render();
+            ta.focus();
+        });
+        document.getElementById('btn-sample').addEventListener('click', function () {
+            ta.value = SAMPLE;
+            fileName = 'document.html';
+            onEdit();
+            ta.focus();
+        });
+        document.getElementById('btn-clear').addEventListener('click', function () {
+            ta.value = '';
+            onEdit();
+            ta.focus();
+        });
+        document.getElementById('btn-import').addEventListener('click', function () { fileInput.click(); });
+        fileInput.addEventListener('change', function () {
+            var f = fileInput.files && fileInput.files[0];
+            if (f) readFile(f);
+            fileInput.value = '';
+        });
+        document.getElementById('btn-export').addEventListener('click', function () {
+            var blob = new Blob([ta.value], { type: 'text/html' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = fileName || 'document.html';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        });
+        document.getElementById('chk-wrap').addEventListener('change', function (ev) {
+            var on = ev.target.checked;
+            hl.classList.toggle('wrap', on);
+            ta.classList.toggle('wrap', on);
+            ta.setAttribute('wrap', on ? 'soft' : 'off');
+        });
+
+        function readFile(f) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                ta.value = String(reader.result || '');
+                fileName = f.name || 'document.html';
+                onEdit();
+            };
+            reader.readAsText(f);
+        }
+
+        var pane = document.getElementById('editor-pane');
+        pane.addEventListener('dragover', function (ev) { ev.preventDefault(); pane.classList.add('drop-hint'); });
+        pane.addEventListener('dragleave', function () { pane.classList.remove('drop-hint'); });
+        pane.addEventListener('drop', function (ev) {
+            ev.preventDefault();
+            pane.classList.remove('drop-hint');
+            var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+            if (f) readFile(f);
+        });
+
+        gutter.addEventListener('click', function (ev) {
+            var div = ev.target;
+            if (!div || !div.dataset || !div.dataset.line) return;
+            // Map display line -> source line by walking the same fold logic
+            var srcLines = ta.value.split('\n');
+            var srcLine = 1;
+            var dispLine = 1;
+            var target = parseInt(div.dataset.line, 10);
+            foldRanges = computeFoldRanges(ta.value);
+            while (dispLine < target && srcLine <= srcLines.length) {
+                if (folds[srcLine] && foldRanges[srcLine]) srcLine = foldRanges[srcLine] + 1;
+                else srcLine++;
+                dispLine++;
+            }
+            if (foldRanges[srcLine]) {
+                if (folds[srcLine]) delete folds[srcLine];
+                else folds[srcLine] = true;
+                render();
+            }
+        });
+
+        ta.addEventListener('input', onEdit);
+        ta.addEventListener('scroll', syncScroll);
+        ta.addEventListener('keyup', updateStatus);
+        ta.addEventListener('click', updateStatus);
+        ta.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Tab' && !ta.readOnly) {
+                ev.preventDefault();
+                var s = ta.selectionStart, e = ta.selectionEnd;
+                ta.setRangeText('  ', s, e, 'end');
+                onEdit();
+            }
+        });
+
+        // ---------- Init ----------
+        var saved = null;
+        try { saved = localStorage.getItem(LS_KEY); } catch (e) {}
+        ta.value = saved !== null && saved !== '' ? saved : SAMPLE;
+        document.getElementById('chk-wrap').checked = true;
+        hl.classList.add('wrap');
+        ta.classList.add('wrap');
+        render();
+        schedulePreview();
+    })();
+    </script>
+</body>
+</html>

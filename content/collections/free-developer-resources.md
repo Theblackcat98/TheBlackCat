@@ -16,6 +16,7 @@ created: 2026-11-30
 updated: 2026-11-30
 collect:
   items:
+    - /library/programming/clone-wars
     - /library/programming/public-apis
     - /library/programming/awesome-selfhosted
     - /library/programming/free-for-dev

@@ -16,6 +16,12 @@ created: 2026-11-30
 updated: 2026-11-30
 collect:
   items:
+    - /library/ai/hermes-antigravity-oauth
+    - /library/ai/openhuman
+    - /library/ai/ultracontext
+    - /library/ai/hyperresearch
+    - /library/ai/slim-github-mcp
+    - /library/ai/browsercode
     - /library/ai/serena
     - /library/ai/atlas
     - /library/ai/nodeterm

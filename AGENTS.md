@@ -260,7 +260,7 @@ The linter needs only Python and PyYAML, so it works on small machines that cann
 **Add a collection**: `collections/<slug>.md` with `contenttype: collection` and a `collect:` block. Point at canonical items; never copy their content.
 
 **Add a tool**:
-1. Create `static/<id>/index.html` loading `<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">` and `<script src="../toolkit/toolkit.js?v=1" defer data-tool="<id>"></script>` in `<head>`, plus a plain `<a class="back" href="../tools/">← All tools</a>` fallback in `<body>`.
+1. Create `static/<id>/index.html` loading `<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">` and `<script src="../toolkit/toolkit.js?v=2" defer data-tool="<id>"></script>` in `<head>`, plus a plain `<a class="back" href="../tools/">← All tools</a>` fallback in `<body>`. Build it on the shared tool shell (`<main class="tk-page">` opening with `<header class="tk-head">`) and the `.tk-*` components and `window.TK` helpers described in `docs/DESIGN.md` ("Workshop"); `static/jwt-decoder/` is the reference.
 2. Create its write-up at `content/library/tools/<id>.md` with `contenttype: reference` and `tool: <id>`.
 3. Add the tool entry to `data/tools.yaml` under the appropriate category (`color-design`, `text-data`, `web-publishing`, `developer-utilities`, `images-media`, `exhibits`, or `showcase`). `showcase` is not a tools-hub category: those entries are filtered out of `/tools/` and appear on `/showcase/` instead (see "Showcase" below).
 4. Run `python3 scripts/shoot_tools.py <id>` to generate light/dark thumbnails in `static/toolkit/thumbs/`, and run `make check` (`python3 scripts/check_tools.py`).

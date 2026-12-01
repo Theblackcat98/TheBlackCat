@@ -92,8 +92,8 @@ each room keeps the geometry it is good at.
 - **Shared toolkit (`static/toolkit/toolkit.css` + `toolkit.js`):** every hosted
   tool includes two lines in `<head>`:
   ```html
-  <link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-  <script src="../toolkit/toolkit.js?v=1" defer data-tool="<id>"></script>
+  <link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+  <script src="../toolkit/toolkit.js?v=2" defer data-tool="<id>"></script>
   ```
   `toolkit.css` defines the workshop palette tokens (`--bg`/`--paper`,
   `--surface`/`--paper-2`, `--surface-2`, `--ink`, `--muted`, `--line`,
@@ -102,10 +102,54 @@ each room keeps the geometry it is good at.
   switcher, and bottom related-tools strip. Exhibits (`data-exhibit` on
   `<html>`) keep their own art direction and receive only the bar, switcher, and
   related strip.
+- **Tool shell (v2, Nov 2026):** every tool opens the same way, so moving
+  between tools never means relearning a layout:
+  ```html
+  <body class="tk-body">
+  <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+  <main class="tk-page">            <!-- 1180px; --narrow 900px, --wide 1440px -->
+    <header class="tk-head">
+      <div class="tk-head__text">
+        <h1 class="tk-head__title">Tool name</h1>
+        <p class="tk-head__lede">One or two sentences: what you put in, what you get out.</p>
+      </div>
+      <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+    </header>
+    …panels…
+  </main>
+  ```
+  Older tools keep their own internals and line up with the header by adding
+  `tk-frame` (and `tk-frame--wide`) to their main container. `make tools`
+  fails a non-exhibit tool without `class="tk-head"`; the one exemption is
+  `mermaid-viewer`, a full-height editor with its own app bar.
+- **Components (`.tk-*` in `toolkit.css`):** `tk-panel` (+ `__head`,
+  `tk-label`), `tk-field` with `tk-input` / `tk-select` / `tk-textarea` /
+  `tk-check` / `tk-range` / `tk-color`, `tk-btn` (`--primary`, `--ghost`,
+  `--sm`, `--icon`), `tk-seg` (the one style for modes and tabs), `tk-chip`
+  (toggles and presets), `tk-out` (code output), `tk-stats`/`tk-stat`,
+  `tk-badge` and `tk-msg` (`--ok`/`--warn`/`--err`), `tk-drop`, `tk-empty`,
+  `tk-table`, `tk-details`, `tk-mark` (highlights), and layout helpers
+  (`tk-split`, `tk-cols`, `tk-stack`, `tk-row`, `tk-sticky`). A zero-specificity
+  layer also gives every tool amber `accent-color`, focus rings, selection,
+  placeholder colour and a styled file picker.
+- **Behaviour (`window.TK` in `toolkit.js`):** `TK.toast()`, `TK.copy(text, btn)`,
+  `TK.download(name, data)`, `TK.store.get/set` (per-tool localStorage),
+  `TK.seg()` (segmented tabs with arrow keys and panels), `TK.drop()` (click,
+  drag and paste files), `TK.key(combo, label, fn)` (listed in the `?`
+  shortcuts sheet) and `data-tk-copy="#id"` buttons. Every clipboard write and
+  download in any tool shows the same toast. `toolkit.js` is deferred, so
+  start-up code that calls `TK` runs on `DOMContentLoaded`.
+- **UX rules for tools:** live results (no "Render" buttons); a sample or
+  starter on an empty first screen; the output next to the controls (sticky
+  side panel on wide screens) rather than at the bottom of a long page;
+  long lists of optional settings collapse; state autosaves when it is not
+  sensitive (never tokens or secrets); one accent, so status colours come
+  from the `--ok`/`--warn`/`--danger` tokens.
 - **How to add a tool:**
-  1. Create `static/<id>/index.html` loading `../toolkit/toolkit.css?v=1` and
-     `../toolkit/toolkit.js?v=1` (`data-tool="<id>"`), with a plain
-     `<a class="back" href="../tools/">← All tools</a>` fallback.
+  1. Create `static/<id>/index.html` loading `../toolkit/toolkit.css?v=2` and
+     `../toolkit/toolkit.js?v=2` (`data-tool="<id>"`), with a plain
+     `<a class="back" href="../tools/">← All tools</a>` fallback, built on the
+     tool shell and components above (copy `jwt-decoder` as a starting point).
   2. Add its write-up at `content/library/tools/<id>.md` with `tool: <id>` in
      front matter.
   3. Add the entry to `data/tools.yaml` under one of the six categories.

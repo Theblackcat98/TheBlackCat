@@ -16,6 +16,8 @@ created: 2026-11-30
 updated: 2026-11-30
 collect:
   items:
+    - /library/ai/ponytail
+    - /library/ai/shepherdr
     - /library/ai/hermes-antigravity-oauth
     - /library/ai/openhuman
     - /library/ai/ultracontext

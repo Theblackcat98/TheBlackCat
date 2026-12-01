@@ -114,19 +114,25 @@ kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/image-compressor/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/image-compressor-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Studio", "description": "Compress, convert and crop images to WebP, AVIF, JPEG or PNG with a quality slider, an aspect-ratio calculator, interactive crop, before/after comparison and EXIF/GPS stripping, entirely in the browser.", "url": "https://theblackcat98.github.io/TheBlackCat/image-compressor/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/image-compressor-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="image-compressor"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="image-compressor"></script>
 </head>
 <body>
-<header class="site">
-  <div class="top"><h1>Image Studio</h1><a class="back" href="../tools/">&larr; All tools</a></div>
-  <p>Shrink photos and graphics, crop them to any aspect ratio, convert between WebP, AVIF, JPEG and PNG, and drop location and camera metadata. Your images are processed on this device and never uploaded.</p>
-</header>
-<main class="wrap">
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Image Studio</h1>
+      <p class="tk-head__lede">Shrink photos and graphics, crop to any aspect ratio, convert between WebP, AVIF, JPEG and PNG, and strip location and camera metadata. Images are processed on this device and never uploaded.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+</div>
+<main class="wrap tk-frame tk-frame--flush-top">
 
 <section class="card" aria-labelledby="h-in">
   <h2 id="h-in">Images</h2>
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose images">
+  <div class="drop" id="drop" tabindex="0" role="button">
     <b>Drop images here</b>, paste from the clipboard, or click to choose<br><span class="lock">JPEG, PNG, WebP, AVIF, GIF (first frame), BMP</span>
   </div>
   <input type="file" id="file" accept="image/*" multiple hidden>

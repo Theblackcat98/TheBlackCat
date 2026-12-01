@@ -319,17 +319,29 @@
   </style>
 
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Web Metadata & PWA Studio", "description": "Generate HTML meta tags, preview social cards, and build favicons, app icons and a Web Manifest — all in the browser.", "url": "https://theblackcat98.github.io/TheBlackCat/meta-generator/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/meta-generator-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="meta-generator"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="meta-generator"></script>
+<style data-tk-v2>
+body { max-width: none !important; margin: 0 !important; padding: 0 !important; font-family: var(--tk-sans); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; } body > .tk-foot { margin-top: auto; } .tabs.tk-seg { margin-bottom: 1rem; } .panel h2, .panel h3 { font-family: var(--tk-sans); }
+</style>
+<style data-tk-v2>
+#f-themecolor { height: 2.5rem; padding: 3px; cursor: pointer; }
+</style>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-  <header>
-    <h1>Web Metadata &amp; PWA Studio</h1>
-    <p>Build your HTML head block, preview how your links unfurl on social platforms, and generate the full favicon &amp; app-icon set with a PWA manifest. Live validating previews, local storage, client-side only.</p>
+<main class="tk-page">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Web Metadata &amp; PWA Studio</h1>
+      <p class="tk-head__lede">Build your HTML head block, preview how a link unfurls on social platforms, and generate the full favicon and app-icon set with a PWA manifest.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally · autosaved</span></div>
   </header>
 
-  <div class="tabs" role="tablist" aria-label="Studio sections">
+
+
+  <div class="tabs tk-seg" role="tablist" aria-label="Studio sections">
     <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-meta" id="tab-btn-meta">Meta tags</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="tab-social" id="tab-btn-social">Social preview</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="tab-icons" id="tab-btn-icons">Icons &amp; manifest</button>
@@ -430,7 +442,7 @@
 
         <div class="output-wrap">
           <button class="copy-btn" id="copy-html" aria-label="Copy HTML Head block">Copy HTML</button>
-          <pre id="out-html">&lt;!-- HTML Head --&gt;</pre>
+          <pre id="out-html" tabindex="0" aria-label="Generated HTML">&lt;!-- HTML Head --&gt;</pre>
         </div>
       </div>
     </div>
@@ -582,7 +594,8 @@
     </div>
   </div>
 
-  <script>
+  </main>
+<script>
     const d = document;
     const get = id => d.getElementById(id);
 

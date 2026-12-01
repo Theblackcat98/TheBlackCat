@@ -89,15 +89,35 @@ kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/shadow-shape/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/shadow-shape-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shadow & Shape Generator", "description": "Layered box-shadows, border-radius and blob shapes, and glass effects, with copy-ready CSS.", "url": "https://theblackcat98.github.io/TheBlackCat/shadow-shape/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/shadow-shape-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="shadow-shape"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="shadow-shape"></script>
+<style data-tk-v2>
+details.layer { padding: 0; gap: 0; }
+details.layer > summary { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; cursor: pointer; list-style: none; font-size: .84rem; }
+details.layer > summary::-webkit-details-marker { display: none; }
+details.layer > summary::after { content: ""; margin-left: .25rem; width: .4rem; height: .4rem; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+details.layer[open] > summary::after { transform: rotate(45deg); }
+details.layer[open] > summary { border-bottom: 1px solid var(--line); }
+details.layer > :not(summary) { margin: .5rem .7rem; }
+details.layer > :last-child { margin-bottom: .75rem; }
+details.layer .dot { width: .9rem; height: .9rem; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); flex: none; }
+details.layer .sum { margin-left: auto; font: 400 .74rem/1 var(--mono-font); color: var(--muted); }
+.cols { align-items: start; }
+@media (min-width: 760px) { .pv-card { position: sticky; top: calc(var(--tk-bar-h) + 1rem); } }
+</style>
 </head>
 <body>
-<header class="site">
-  <div class="top"><h1>Shadow & Shape Generator</h1><a class="back" href="../tools/">&larr; All tools</a></div>
-  <p>Build layered box-shadows, organic border-radius shapes, clip-path polygons and frosted-glass panels, watch the result live, and copy the CSS. Nothing leaves your browser.</p>
-</header>
-<main class="wrap">
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Shadow &amp; Shape</h1>
+      <p class="tk-head__lede">Layer soft box-shadows, sculpt organic border-radius blobs and clip-path shapes, or build a frosted-glass panel. Watch it live and copy the CSS.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+</div>
+<main class="wrap tk-frame tk-frame--flush-top">
 
 <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
   <section class="card" aria-labelledby="h-ctl">
@@ -140,7 +160,7 @@ kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:
     </div>
   </section>
 
-  <section class="card" aria-labelledby="h-pv">
+  <section class="card pv-card" aria-labelledby="h-pv">
     <h2 id="h-pv">Preview</h2>
     <div class="stage" id="stage"><div class="pv" id="pv" role="img" aria-label="Preview of the generated CSS"></div></div>
   </section>
@@ -206,14 +226,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.copy[data
   /* ---------- shadow ---------- */
   const SL = [['x', 'X offset', -100, 100], ['y', 'Y offset', -100, 100], ['blur', 'Blur', 0, 200], ['spread', 'Spread', -100, 100], ['alpha', 'Opacity %', 0, 100]];
   function shadowCss() { return S.layers.map(l => (l.inset ? 'inset ' : '') + l.x + 'px ' + l.y + 'px ' + l.blur + 'px ' + l.spread + 'px ' + rgba(l.color, l.alpha / 100)).join(',\n    '); }
+  const openL = new Set([0]);
+  const layerSum = (l) => (l.inset ? 'inset ' : '') + l.x + ' ' + l.y + ' ' + l.blur + ' ' + l.spread + ' · ' + l.alpha + '%';
   function renderLayers() {
     $('#sh-layers').innerHTML = S.layers.map((l, i) =>
-      '<div class="layer" data-i="' + i + '"><div class="row center"><strong style="font-size:.8125rem">Layer ' + (i + 1) + '</strong>' +
+      '<details class="layer" data-i="' + i + '"' + (openL.has(i) ? ' open' : '') + '><summary><span class="dot" style="background:' + l.color + '"></span><strong>Layer ' + (i + 1) + '</strong><span class="sum">' + layerSum(l) + '</span></summary>' +
+      '<div class="row center">' +
       '<input type="color" data-k="color" value="' + l.color + '" aria-label="Layer ' + (i + 1) + ' color">' +
       '<label class="chk"><input type="checkbox" data-k="inset"' + (l.inset ? ' checked' : '') + '> inset</label><span style="margin-left:auto"></span>' +
       '<button class="sm" data-rm aria-label="Remove layer ' + (i + 1) + '"' + (S.layers.length < 2 ? ' disabled' : '') + '>Remove</button></div>' +
-      SL.map(([k, n, a, b]) => '<div class="sl"><label for="l' + i + k + '">' + n + '</label><input id="l' + i + k + '" type="range" data-k="' + k + '" min="' + a + '" max="' + b + '" step="' + (k === 'alpha' ? 0.5 : 1) + '" value="' + l[k] + '"><span>' + l[k] + '</span></div>').join('') + '</div>').join('');
+      SL.map(([k, n, a, b]) => '<div class="sl"><label for="l' + i + k + '">' + n + '</label><input id="l' + i + k + '" type="range" data-k="' + k + '" min="' + a + '" max="' + b + '" step="' + (k === 'alpha' ? 0.5 : 1) + '" value="' + l[k] + '"><span>' + l[k] + '</span></div>').join('') + '</details>').join('');
   }
+  $('#sh-layers').addEventListener('toggle', e => { const d = e.target.closest('.layer'); if (!d) return; d.open ? openL.add(+d.dataset.i) : openL.delete(+d.dataset.i); }, true);
   $('#sh-presets').innerHTML = Object.keys(PRES).map(n => '<button class="sm" data-p="' + n + '">' + n + '</button>').join('');
   $('#sh-presets').addEventListener('click', e => {
     const b = e.target.closest('[data-p]'); if (!b) return; const p = PRES[b.dataset.p];
@@ -222,10 +246,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.copy[data
   $('#sh-layers').addEventListener('input', e => {
     const row = e.target.closest('.layer'); if (!row) return; const l = S.layers[+row.dataset.i], k = e.target.dataset.k; if (!k) return;
     l[k] = e.target.type === 'checkbox' ? e.target.checked : (e.target.type === 'range' ? parseFloat(e.target.value) : e.target.value);
-    if (e.target.type === 'range') e.target.nextElementSibling.textContent = l[k]; draw();
+    if (e.target.type === 'range') e.target.nextElementSibling.textContent = l[k]; row.querySelector('.sum').textContent = layerSum(l); row.querySelector('.dot').style.background = l.color; draw();
   });
   $('#sh-layers').addEventListener('click', e => { if (e.target.closest('[data-rm]') && S.layers.length > 1) { S.layers.splice(+e.target.closest('.layer').dataset.i, 1); renderLayers(); draw(); } });
-  $('#sh-add').addEventListener('click', () => { if (S.layers.length >= 8) { toast('Eight layers is plenty'); return; } S.layers.push(L(0, 8, 16, 0, 0, 15)); renderLayers(); draw(); });
+  $('#sh-add').addEventListener('click', () => { if (S.layers.length >= 8) { toast('Eight layers is plenty'); return; } S.layers.push(L(0, 8, 16, 0, 0, 15)); openL.clear(); openL.add(S.layers.length - 1); renderLayers(); draw(); });
   ['#sh-box', '#sh-bg', '#sh-rad'].forEach(id => $(id).addEventListener('input', () => { S.box = $('#sh-box').value; S.bg = $('#sh-bg').value; S.rad = +$('#sh-rad').value; draw(); }));
 
   /* ---------- shape ---------- */

@@ -111,19 +111,42 @@
 
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/csp-builder/">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "CSP Builder", "description": "A directive-by-directive Content-Security-Policy builder with live safety warnings, common presets, and a parser mode to explain existing policies.", "url": "https://theblackcat98.github.io/TheBlackCat/csp-builder/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/csp-builder-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="csp-builder"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="csp-builder"></script>
+<style data-tk-v2>
+.csp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem); gap: 1.25rem; align-items: start; }
+.csp-left { min-width: 0; display: grid; gap: .75rem; }
+.csp-grid > .output-section { margin-top: 0; border-top: 0; padding: 1rem 1.1rem; position: sticky; top: calc(var(--tk-bar-h) + 1rem); background: var(--tk-paper-2); border: 1px solid var(--tk-rule); border-radius: 14px; max-height: calc(100vh - var(--tk-bar-h) - 2rem); overflow: auto; }
+.csp-grid > .output-section h2 { margin: 0 0 .75rem; font: 600 .7rem/1.3 var(--tk-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--tk-ink-3); }
+#directives-container { display: grid; gap: .6rem; }
+details.directive-card { padding: 0; margin: 0 !important; }
+details.directive-card > summary { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .15rem 1rem; padding: .8rem 1rem; margin: 0; cursor: pointer; list-style: none; }
+details.directive-card > summary::-webkit-details-marker { display: none; }
+details.directive-card > summary .directive-desc { grid-column: 1 / -1; margin: 0; font-size: .86rem; }
+details.directive-card > summary .directive-name { font-size: 1rem; }
+details.directive-card > summary .directive-name::before { content: "▸"; display: inline-block; width: 1rem; color: var(--tk-ink-3); transition: transform .15s; }
+details.directive-card[open] > summary .directive-name::before { transform: rotate(90deg); }
+.dir-count { font: 500 .72rem/1 var(--tk-mono); color: var(--tk-ink-3); }
+details.directive-card[open] > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+details.directive-card[open] > :last-child { margin-bottom: 1rem; }
+.toolbar { margin-bottom: 1rem; }
+.csp-grid .output-tabs { gap: 4px; }
+.csp-grid .tab-btn { padding: 6px 10px; font-size: .82rem; }
+@media (max-width: 900px) { .csp-grid { grid-template-columns: 1fr; } .csp-grid > .output-section { position: static; max-height: none; } }
+</style>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-  <div class="page">
-    <!-- Header -->
-    <header class="intro">
-      <div>
-        <h1>CSP Builder</h1>
-        <p>A directive-by-directive builder with presets, warnings, and a parser mode. Paste an existing policy to explain it, or build a new one from scratch.</p>
-      </div>
-    </header>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">CSP Builder</h1>
+      <p class="tk-head__lede">Build a Content-Security-Policy one directive at a time with presets and live warnings, or paste an existing policy to have it explained. Export as a meta tag, HTTP header, Nginx or Apache line.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+</div>
+  <div class="page tk-frame tk-frame--flush-top">
 
     <!-- Toolbar (Presets, Themes, Modes) -->
     <div class="toolbar">
@@ -143,7 +166,8 @@
     </div>
 
     <!-- Main Content -->
-    <main>
+    <main class="csp-grid">
+      <div class="csp-left">
       <!-- Builder Mode Area -->
       <section id="builder-mode" class="mode-section active">
         <!-- Directives will be dynamically generated here -->
@@ -162,6 +186,7 @@
         </div>
       </section>
 
+      </div>
       <!-- Output Area -->
       <section class="output-section">
         <h2>Policy Output</h2>
@@ -260,12 +285,13 @@
       localStorage.setItem('csp-builder-state', JSON.stringify(state));
     }
 
+    const cspOpen = new Set(); let cspTouched = false;
     function buildUI() {
       const container = $('#directives-container');
       container.innerHTML = '';
 
       DIRECTIVES.forEach(dir => {
-        const card = document.createElement('div');
+        const card = document.createElement('details');
         card.className = 'directive-card';
         card.dataset.id = dir.id;
 
@@ -281,10 +307,11 @@
         ).join('');
 
         card.innerHTML = `
-          <div class="directive-header">
+          <summary class="directive-header">
             <h3 class="directive-name">${dir.id}</h3>
-            <p class="directive-desc">${dir.desc}</p>
-          </div>
+            <span class="dir-count">${vals.length ? vals.length + (vals.length === 1 ? ' source' : ' sources') : 'not set'}</span>
+            <p class="directive-desc">${escapeHtml(dir.desc)}</p>
+          </summary>
           <div class="chips" data-dir="${dir.id}">${chipsHtml}</div>
           <div class="source-input-row">
             <input type="text" class="src-input" placeholder="e.g., https://api.example.com" data-dir="${dir.id}" aria-label="Add source for ${dir.id}">
@@ -292,6 +319,9 @@
           </div>
           <div class="source-list" id="list-${dir.id}">${listHtml}</div>
         `;
+        card.open = cspOpen.has(dir.id) || (!cspTouched && (vals.length > 0 || dir.id === 'default-src'));
+        card.addEventListener('toggle', () => { cspTouched = true; card.open ? cspOpen.add(dir.id) : cspOpen.delete(dir.id); });
+        if (card.open) cspOpen.add(dir.id);
         container.appendChild(card);
       });
 

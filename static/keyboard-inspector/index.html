@@ -91,15 +91,21 @@ kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/keyboard-inspector/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/keyboard-inspector-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Keyboard Inspector", "description": "Press any key to see key, code, keyCode and modifiers, with a ready-to-paste event handler.", "url": "https://theblackcat98.github.io/TheBlackCat/keyboard-inspector/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/keyboard-inspector-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="keyboard-inspector"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="keyboard-inspector"></script>
 </head>
 <body>
-<header class="site">
-  <div class="top"><h1>Keyboard Event Inspector</h1><a class="back" href="../tools/">&larr; All tools</a></div>
-  <p>Click the capture area and press keys to see exactly what the browser reports: key, code, legacy keyCode, location, modifiers and lock state. Nothing leaves your browser.</p>
-</header>
-<main class="wrap">
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Keyboard Inspector</h1>
+      <p class="tk-head__lede">Press any key to see exactly what the browser reports: key, code, legacy keyCode, location, modifiers and lock state, plus a ready-made handler snippet.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+</div>
+<main class="wrap tk-frame tk-frame--flush-top">
 
 <section class="card" aria-labelledby="h-cap">
   <h2 id="h-cap">Capture</h2>
@@ -223,7 +229,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.copy[data
   pad.addEventListener('keyup', handle);
   $('#k-copy').addEventListener('click', () => { if (last) copyText(JSON.stringify(last, null, 2), 'Event JSON'); else toast('Press a key first'); });
   $('#k-clear').addEventListener('click', () => { body.innerHTML = ''; log = []; });
-  kv.innerHTML = '<div><span class="k">Waiting</span><span class="v">Press a key in the capture area</span></div>';
+  kv.innerHTML = '<div><span class="k">Waiting</span><span class="v">Press any key</span></div>';
   snip.textContent = '// Press a key to generate a handler.';
   mods.innerHTML = '<span class="pill">Ctrl</span><span class="pill">Shift</span><span class="pill">Alt</span><span class="pill">Meta</span>';
 })();

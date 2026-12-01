@@ -93,15 +93,21 @@ kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/easing-playground/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/easing-playground-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Easing & Animation Playground", "description": "Edit cubic-bezier curves or springs, preview them live, and copy transition or keyframe CSS.", "url": "https://theblackcat98.github.io/TheBlackCat/easing-playground/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/easing-playground-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="easing-playground"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="easing-playground"></script>
 </head>
 <body>
-<header class="site">
-  <div class="top"><h1>Easing & Animation Playground</h1><a class="back" href="../tools/">&larr; All tools</a></div>
-  <p>Drag the curve handles (or type the numbers), compare the motion against a linear baseline, and copy a ready-to-use easing, transition or keyframe animation.</p>
-</header>
-<main class="wrap">
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Easing Playground</h1>
+      <p class="tk-head__lede">Drag the curve handles or type the numbers, compare the motion against a linear baseline, and copy a ready-to-use easing, transition or keyframe animation.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+</div>
+<main class="wrap tk-frame tk-frame--flush-top">
 
 <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
   <section class="card" aria-labelledby="h-curve">
@@ -235,7 +241,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.copy[data
       line(X(0), Y(0), X(x1), Y(y1), 'var(--muted)', 1.5); line(X(1), Y(1), X(x2), Y(y2), 'var(--muted)', 1.5);
       el('path', { d: 'M' + X(0) + ' ' + Y(0) + ' C' + X(x1) + ' ' + Y(y1) + ' ' + X(x2) + ' ' + Y(y2) + ' ' + X(1) + ' ' + Y(1), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3, 'stroke-linecap': 'round' });
       [[0, 'Control point 1'], [1, 'Control point 2']].forEach(([i, lab]) => {
-        const h = el('circle', { class: 'hd', cx: X(st.p[i * 2]), cy: Y(st.p[i * 2 + 1]), r: 9, fill: i ? '#c0392b' : '#8b5cf6', tabindex: 0, role: 'slider', 'aria-label': lab + ' (use the number fields for exact values)', 'data-i': i });
+        const h = el('circle', { class: 'hd', cx: X(st.p[i * 2]), cy: Y(st.p[i * 2 + 1]), r: 9, style: 'fill:' + (i ? 'var(--tk-ink-2)' : 'var(--tk-accent)') + ';stroke:var(--tk-paper-2);stroke-width:2', tabindex: 0, role: 'slider', 'aria-label': lab + ' (use the number fields for exact values)', 'aria-valuemin': 0, 'aria-valuemax': 1, 'aria-valuenow': st.p[i * 2], 'aria-valuetext': 'x ' + st.p[i * 2] + ', y ' + st.p[i * 2 + 1], 'data-i': i });
       });
     } else {
       const s = spring(); let d = '';

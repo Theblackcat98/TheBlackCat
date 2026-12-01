@@ -364,12 +364,45 @@
     <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/color-token-workshop/" />
     <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/color-token-workshop-light.webp" />
     <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Color Token Workshop", "description": "OKLCH palette builder with WCAG 2.1 and APCA contrast checks, auto-fix suggestions, light and dark palettes, and CSS/JSON export.", "url": "https://theblackcat98.github.io/TheBlackCat/color-token-workshop/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/color-token-workshop-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-    <link rel="stylesheet" href="../toolkit/toolkit.css?v=1" />
-    <script src="../toolkit/toolkit.js?v=1" defer data-tool="color-token-workshop"></script>
-  </head>
+    <link rel="stylesheet" href="../toolkit/toolkit.css?v=2" />
+    <script src="../toolkit/toolkit.js?v=2" defer data-tool="color-token-workshop"></script>
+  <style data-tk-v2>
+:root{
+  --chrome-bg:var(--tk-paper);
+  --chrome-panel:var(--tk-paper-2);
+  --chrome-panel2:light-dark(#ffffff,#201c17);
+  --chrome-ink:var(--tk-ink);
+  --chrome-mut:var(--tk-ink-3);
+  --chrome-faint:var(--tk-ink-3);
+  --chrome-line:var(--tk-rule);
+  --chrome-line2:var(--tk-rule-2);
+  --chrome-acc:var(--tk-accent);
+  --chrome-acc-strong:var(--tk-accent-2);
+  --chrome-acc-ink:var(--tk-accent-ink);
+  --chrome-good:var(--ok);
+  --chrome-warn:var(--warn);
+  --chrome-bad:var(--danger);
+  --chrome-chip:var(--tk-paper-3);
+}
+
+.ctw-bar { position: sticky; top: var(--tk-bar-h); z-index: 40; padding-top: .5rem; padding-bottom: .5rem; background: color-mix(in srgb, var(--tk-paper) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.ctw-bar .topbar { position: static; border: 1px solid var(--tk-rule); border-radius: 12px; box-shadow: var(--shadow-sm); }
+.ctw-bar .topbar .wordmark { display: none; }
+.layout { padding-top: .75rem !important; }
+</style>
+</head>
   <body>
     <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-    <header class="topbar">
+    <div class="tk-page tk-page--head tk-page--wide">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Color Token Workshop</h1>
+      <p class="tk-head__lede">Start from one brand hue and build matching light and dark palettes in OKLCH, check every pair against WCAG 2.1 and APCA contrast, fix failures in a click, and export CSS or JSON tokens.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally · autosaved</span></div>
+  </header>
+</div>
+<div class="tk-frame tk-frame--wide ctw-bar"><header class="topbar">
       <div class="wordmark">
         <span class="swatches" aria-hidden="true"><span style="background:#b3402a"></span><span style="background:#2a7ab3"></span><span style="background:#3f9e57"></span><span style="background:#e0a83e"></span></span>
         Color Token Workshop
@@ -393,11 +426,11 @@
         </button>
         <button class="mini-mode" id="miniMode" title="Tap to switch the palette you are editing">LIGHT PALETTE</button>
       </div>
-    </header>
+    </header></div>
 
     <nav class="stepper" id="stepper" aria-label="Workshop steps"></nav>
 
-    <div class="layout">
+    <div class="layout tk-frame tk-frame--wide">
       <!-- ===== left: guided editor ===== -->
       <section class="card" aria-label="Token editor">
         <div class="card-head">
@@ -1666,7 +1699,7 @@
     $("auditDark").addEventListener("click", () => { auditView = "dark"; renderAudit(); });
     $("prevStepBtn").addEventListener("click", () => gotoStep(-1));
     $("nextStepBtn").addEventListener("click", () => gotoStep(1));
-    function setTopbarVar() { const tb = document.querySelector(".topbar"); if (tb) document.documentElement.style.setProperty("--topbar-h", tb.offsetHeight + "px"); }
+    function setTopbarVar() { const tb = document.querySelector(".ctw-bar") || document.querySelector(".topbar"); if (tb) document.documentElement.style.setProperty("--topbar-h", (tb.offsetHeight + (document.querySelector(".tk-bar")?.offsetHeight || 0)) + "px"); }
     window.addEventListener("resize", setTopbarVar);
     $("resetBtn").addEventListener("click", () => {
       pushUndo();

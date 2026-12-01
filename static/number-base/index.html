@@ -92,15 +92,21 @@ kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/number-base/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/number-base-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Number Base & Bitwise", "description": "Convert between binary, octal, decimal and hex at 8 to 64 bits, try bitwise operations, and work out chmod and umask values.", "url": "https://theblackcat98.github.io/TheBlackCat/number-base/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/number-base-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="number-base"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="number-base"></script>
 </head>
 <body>
-<header class="site">
-  <div class="top"><h1>Number Base & Bitwise Converter</h1><a class="back" href="../tools/">&larr; All tools</a></div>
-  <p>Convert integers between bases at a fixed bit width, flip individual bits, try bitwise operations and shifts, and translate chmod and umask values. Everything runs in your browser.</p>
-</header>
-<main class="wrap">
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Number Base &amp; Bitwise</h1>
+      <p class="tk-head__lede">Convert integers between bases at a fixed bit width, flip individual bits, try bitwise operations and shifts, and translate chmod and umask values.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+</div>
+<main class="wrap tk-frame tk-frame--flush-top">
 
 <section class="card" aria-labelledby="h-conv">
   <h2 id="h-conv">Convert</h2>
@@ -292,7 +298,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.copy[data
       html += '<div class="bytegrp" role="group" aria-label="Byte ' + byte + '">';
       for (let b = 7; b >= 0; b--) {
         const i = byte * 8 + b, on = (cur >> BigInt(i)) & 1n;
-        html += '<button class="bit" data-i="' + i + '" aria-pressed="' + (on === 1n) + '" aria-label="Bit ' + i + '"><span>' + on + '</span><small>' + i + '</small></button>';
+        html += '<button class="bit" data-i="' + i + '" aria-pressed="' + (on === 1n) + '" title="Bit ' + i + '"><span><span class="sr-only">Bit ' + i + ' is </span>' + on + '</span><small aria-hidden="true">' + i + '</small></button>';
       }
       html += '</div>';
     }

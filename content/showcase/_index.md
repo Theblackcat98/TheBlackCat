@@ -6,6 +6,6 @@ description: "Art and visual artifacts: cutaway axonometrics of buildings and ma
 
 Tools are things that run. This is the other half of the workshop: artifacts built to be **looked at**. Each one is a single self-contained file — no framework, no network call, no plugin — so a piece that opens on this page opens identically on its own.
 
-Everything here is drawn as a cutaway axonometric on a drafting sheet: ink-and-wash surfaces, one light direction, and the structure opened up rather than hidden. Drag to orbit, scroll to zoom, double-click to reset the view.
+Two kinds of piece live here. The **axonometric studies** are cutaway drawings on a drafting sheet — ink-and-wash surfaces, one light direction, the structure opened up rather than hidden; drag to orbit, scroll to zoom, double-click to reset the view. The **procedural pieces** are code-driven: canvases running on their own clock, figures that never hold still long enough for a screenshot to do them justice.
 
 Each card opens the piece full-bleed with a write-up underneath: what it is, what was drawn, and how it is built.

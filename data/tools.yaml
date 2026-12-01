@@ -463,7 +463,19 @@ tools:
     related: [hermes-harness-flow, anatomy]
     added: "2026-10-31"
 
-  # ── Showcase (13) ──────────────────────────────────────────────────────────
+  # ── Showcase (14) ──────────────────────────────────────────────────────────
+  - id: loader-atlas
+    name: Loader Atlas
+    url: loader-atlas/
+    writeup: showcase/loader-atlas/
+    category: showcase
+    kind: exhibit
+    short: "89 loading loops on canvas — irises, gears, knots, jellyfish, a black hole — with filters, search and an ember palette."
+    desc: "Eighty-nine procedural loading animations drawn with the Canvas 2D API, merged from six earlier galleries with the duplicates collapsed: an aperture iris, a zero-slip planetary gear train, a tumbling trefoil knot, a ferrofluid chasing a moving magnet, a 4D tesseract, a Gargantua-style black hole and a real-time metaball field, behind category chips, name search, a click-to-inspect modal and an Ember Wave palette swap."
+    tags: [javascript, creative-coding, motion-graphics, animation]
+    related: [hoogbouw, anatomy-threejs]
+    added: "2026-12-01"
+
   - id: anatomy-threejs
     name: Anatomy in Three.js
     url: anatomy-threejs/

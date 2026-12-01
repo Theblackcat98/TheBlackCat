@@ -1,418 +1,447 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Convert between binary, octal, decimal and hex at 8 to 64 bits, flip bits, run bitwise operations, and work out chmod and umask permissions, all in the browser.">
+<title>Number Base & Bitwise Converter · The BlackCat</title>
+<meta name="description" content="Type into binary, octal, decimal or hex at 8 to 64 bits and watch the rest update, paint bits, read the same bits as a float, bytes or text, evaluate bitwise expressions, and work out chmod and umask permissions, all in the browser.">
 <link rel="icon" href="data:,">
-<title>Number Base & Bitwise Converter</title>
-<style>
-
-
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--ui-font);font-size:15px;line-height:1.45;background:var(--bg);color:var(--ink)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-[hidden]{display:none!important}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-a{color:var(--accent-strong)}
-header.site{padding:1rem 1.25rem;background:var(--surface);border-bottom:1px solid var(--line)}
-header.site .top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-header.site h1{margin:0;font-size:1.35rem;font-weight:600;line-height:1.2}
-header.site .back{font-size:.8125rem;color:var(--muted);text-decoration:none}
-header.site .back:hover{color:var(--accent-strong);text-decoration:underline}
-header.site p{margin:.35rem 0 0;color:var(--muted);max-width:60rem}
-main.wrap{max-width:1180px;margin:0 auto;padding:1rem 1.25rem 3rem;display:grid;gap:1rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:1rem}
-.card>h2,.lbl{margin:0 0 .6rem;font-size:.6875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.lbl{display:block;margin:0 0 .25rem}
-.cols{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
-.row.center{align-items:center}
-.field{display:flex;flex-direction:column;gap:.15rem;min-width:0}
-.field.grow{flex:1 1 180px}
-input[type=text],input[type=number],input[type=search],input[type=url],input[type=date],select,textarea{
-  font:inherit;font-size:.875rem;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2);border-radius:9px;padding:.4rem .6rem;min-width:0;width:100%}
-input[type=number]{font-family:var(--mono-font);font-size:.8125rem}
-textarea{font-family:var(--mono-font);font-size:.8125rem;line-height:1.5;resize:vertical;tab-size:2}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
-input[type=color]{width:2.4rem;height:2rem;padding:0;border:1px solid var(--line-2);border-radius:8px;background:none;cursor:pointer}
-input[type=range]{width:100%;accent-color:var(--accent)}
-input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:1rem;height:1rem;margin:0}
-label.chk{display:inline-flex;gap:.4rem;align-items:center;font-size:.875rem;cursor:pointer}
-button,.btn{font:inherit;font-size:.875rem;padding:.4rem .85rem;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;line-height:1.2}
-button:hover,.btn:hover{border-color:var(--accent)}
-button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-button.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.sm{padding:.2rem .6rem;font-size:.75rem}
-.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--surface-2)}
-.seg button{border:0;border-radius:0;background:transparent;padding:.35rem .8rem}
-.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.out{position:relative;margin:0;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.75rem 3.6rem .75rem .85rem;font-family:var(--mono-font);font-size:.8125rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:26rem}
-.out>button.copy{position:absolute;top:.4rem;right:.4rem}
-.note{font-size:.8125rem;color:var(--muted);margin:.5rem 0 0}
-.msg{border-radius:9px;padding:.5rem .75rem;font-size:.8125rem;border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn)}
-.msg.bad{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger)}
-.msg:empty{display:none}
-.pill{display:inline-block;font-size:.6875rem;font-weight:600;padding:.1rem .5rem;border-radius:999px;background:var(--chip);color:var(--muted);border:1px solid var(--line)}
-.pill.ok{color:var(--ok)} .pill.bad{color:var(--danger)}
-table.t{width:100%;border-collapse:collapse;font-size:.8125rem}
-table.t th,table.t td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-table.t th{font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-table.t td.m,.mono{font-family:var(--mono-font)}
-.scroll{overflow:auto}
-.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.45rem .9rem;border-radius:999px;font-size:.8125rem;opacity:0;pointer-events:none;transition:opacity .15s;z-index:50}
-.toast.show{opacity:1}
-.drop{border:2px dashed var(--line-2);border-radius:12px;padding:1.4rem;text-align:center;color:var(--muted);background:var(--surface-2);cursor:pointer}
-.drop.over,.drop:hover{border-color:var(--accent);color:var(--ink)}
-kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:.05rem .4rem}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation-duration:.001ms!important;animation-iteration-count:1!important}}
-
-
-.bits{display:flex;flex-wrap:wrap;gap:.9rem .6rem}
-.bytegrp{display:flex;gap:.2rem}
-.bit{min-width:1.9rem;padding:.25rem 0;border-radius:7px;font-family:var(--mono-font);font-size:.8125rem;line-height:1.1;flex-direction:column;justify-content:center;gap:.1rem}
-.bit small{font-size:.5625rem;color:var(--muted);font-weight:400}
-.bit[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.bit[aria-pressed=true] small{color:var(--accent-ink)}
-.opgrid{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-family:var(--mono-font);font-size:.8125rem;align-items:center}
-.opgrid .k{color:var(--muted);font-family:var(--ui-font);font-size:.75rem}
-.opgrid .res{font-weight:600}
-.perm{display:grid;grid-template-columns:auto repeat(3,auto);gap:.4rem 1.2rem;align-items:center;justify-items:start}
-.perm .h{font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-.big{font-family:var(--mono-font);font-size:1.4rem;font-weight:600}
-
-</style>
-
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/number-base/">
 <meta property="og:title" content="Number Base & Bitwise · The BlackCat">
-<meta property="og:description" content="Convert between binary, octal, decimal and hex at 8 to 64 bits, try bitwise operations, and work out chmod and umask values.">
+<meta property="og:description" content="Edit any base and the rest follow, paint bits, read them as float or bytes, evaluate bitwise expressions, and work out chmod and umask.">
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/number-base/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/number-base-light.webp">
-<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Number Base & Bitwise", "description": "Convert between binary, octal, decimal and hex at 8 to 64 bits, try bitwise operations, and work out chmod and umask values.", "url": "https://theblackcat98.github.io/TheBlackCat/number-base/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/number-base-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Number Base & Bitwise", "description": "Edit any base and the rest follow, paint bits, read them as float or bytes, evaluate bitwise expressions, and work out chmod and umask.", "url": "https://theblackcat98.github.io/TheBlackCat/number-base/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/number-base-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
 <script src="../toolkit/toolkit.js?v=2" defer data-tool="number-base"></script>
+<style>
+  .bases { display: grid; gap: .5rem; }
+  .base { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: .6rem; align-items: center; }
+  .base > label, .base__custom label { font: 600 .7rem/1.3 var(--tk-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--tk-ink-3); }
+  .base .tk-input { font: 500 .95rem var(--tk-mono); letter-spacing: .02em; }
+  .base .tk-input[aria-invalid="true"] { border-color: var(--danger); }
+  .base__custom { display: inline-flex; align-items: center; gap: .3rem; }
+  .base__custom input { width: 3.2rem; padding: .2rem .35rem; text-align: center; }
+  @media (max-width: 34rem) { .base { grid-template-columns: minmax(0, 1fr) auto; } .base > label, .base > .base__custom { grid-column: 1 / -1; } }
+  #u-out dd { white-space: nowrap; }
+
+  /* Bits */
+  .bits { display: flex; flex-wrap: wrap; gap: .6rem .9rem; user-select: none; touch-action: none; }
+  .byte { display: grid; gap: .2rem; }
+  .byte__bits { display: flex; gap: 2px; }
+  .nib { display: flex; gap: 2px; }
+  .nib + .nib { margin-left: .3rem; }
+  .bit {
+    width: 1.65rem; height: 2.1rem; padding: 0;
+    display: grid; place-items: center; align-content: center;
+    border: 1px solid var(--tk-rule-2); border-radius: 6px;
+    background: var(--tk-paper-2); color: var(--tk-ink-2);
+    font: 600 .85rem/1 var(--tk-mono); cursor: pointer;
+  }
+  .bit small { font: 500 .52rem/1 var(--tk-mono); color: var(--tk-ink-3); margin-top: .12rem; }
+  .bit[aria-pressed="true"] { background: var(--tk-accent); border-color: var(--tk-accent); color: var(--tk-accent-ink); }
+  .bit[aria-pressed="true"] small { color: var(--tk-accent-ink); opacity: .8; }
+  .bit--sign { box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tk-ink) 25%, transparent); }
+  .byte__hex { display: flex; justify-content: space-around; font: 600 .7rem var(--tk-mono); color: var(--tk-ink-3); }
+  @media (max-width: 34rem) { .bit { width: 1.32rem; height: 1.9rem; font-size: .78rem; } .bit small { display: none; } }
+
+  /* Expression */
+  .expr { font: 500 1rem var(--tk-mono); }
+  .ops { display: flex; flex-wrap: wrap; gap: .3rem; }
+
+  /* chmod */
+  .perm { display: grid; grid-template-columns: 5.5rem repeat(3, minmax(0, 1fr)); gap: .3rem; align-items: center; }
+  .perm .h { font: 600 .68rem var(--tk-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--tk-ink-3); }
+  .perm .tk-chip { justify-content: center; }
+  .sym { font: 600 1.5rem/1 var(--tk-mono); letter-spacing: .06em; color: var(--tk-ink); }
+</style>
 </head>
-<body>
+<body class="tk-body">
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-<div class="tk-page tk-page--head">
+<main class="tk-page">
   <header class="tk-head">
     <div class="tk-head__text">
       <h1 class="tk-head__title">Number Base &amp; Bitwise</h1>
-      <p class="tk-head__lede">Convert integers between bases at a fixed bit width, flip individual bits, try bitwise operations and shifts, and translate chmod and umask values.</p>
+      <p class="tk-head__lede">Type into any base and the others follow. Paint bits by dragging across them, read the same bits as a float, bytes or text, evaluate bitwise expressions, and work out chmod and umask.</p>
     </div>
     <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
   </header>
-</div>
-<main class="wrap tk-frame tk-frame--flush-top">
 
-<section class="card" aria-labelledby="h-conv">
-  <h2 id="h-conv">Convert</h2>
-  <div class="row">
-    <div class="field grow"><label class="lbl" for="n-in">Value</label>
-      <input id="n-in" type="text" class="mono" autocomplete="off" spellcheck="false" placeholder="e.g. 255, ff, 11111111"></div>
-    <div class="field"><label class="lbl" for="n-base">Input base</label>
-      <select id="n-base">
-        <option value="2">Binary (2)</option><option value="8">Octal (8)</option>
-        <option value="10" selected>Decimal (10)</option><option value="16">Hex (16)</option>
-        <option value="custom">Other…</option>
-      </select></div>
-    <div class="field" id="n-cwrap" hidden><label class="lbl" for="n-custom">Base (2–36)</label>
-      <input id="n-custom" type="number" min="2" max="36" value="7" style="width:5rem"></div>
-    <div class="field"><label class="lbl" for="n-width">Bit width</label>
-      <select id="n-width"><option>8</option><option>16</option><option selected>32</option><option>64</option></select></div>
-  </div>
-  <div id="n-msg" class="msg" role="status" style="margin-top:.6rem"></div>
-  <div class="scroll" style="margin-top:.6rem"><table class="t" id="n-table"></table></div>
-  <div class="row center" style="margin-top:.6rem">
-    <label class="lbl" for="n-out" style="margin:0">Also show in base</label>
-    <input id="n-out" type="number" min="2" max="36" value="36" style="width:5rem">
-  </div>
-</section>
-
-<section class="card" aria-labelledby="h-bits">
-  <h2 id="h-bits">Bits</h2>
-  <div id="n-bits" class="bits"></div>
-  <p class="note">Click a bit to flip it. Bit 0 is the least significant.</p>
-</section>
-
-<section class="card" aria-labelledby="h-ops">
-  <h2 id="h-ops">Bitwise operations</h2>
-  <div class="row">
-    <div class="field grow"><label class="lbl" for="b-a">A</label><input id="b-a" type="text" class="mono" value="0xF0" autocomplete="off" spellcheck="false"></div>
-    <div class="field"><label class="lbl" for="b-op">Operation</label>
-      <select id="b-op">
-        <option value="and">A &amp; B (AND)</option><option value="or">A | B (OR)</option><option value="xor">A ^ B (XOR)</option>
-        <option value="not">~A (NOT)</option><option value="shl">A &lt;&lt; B</option>
-        <option value="sar">A &gt;&gt; B (arithmetic)</option><option value="shr">A &gt;&gt;&gt; B (logical)</option>
-        <option value="rol">Rotate left by B</option><option value="ror">Rotate right by B</option>
-      </select></div>
-    <div class="field grow"><label class="lbl" for="b-b">B</label><input id="b-b" type="text" class="mono" value="0x3C" autocomplete="off" spellcheck="false"></div>
-  </div>
-  <p class="note">Use <code>0x</code>, <code>0b</code> or <code>0o</code> prefixes, or plain decimal. Uses the bit width chosen above; negative values use two's complement.</p>
-  <div id="b-msg" class="msg" role="status" style="margin-top:.6rem"></div>
-  <div id="b-out" class="opgrid" style="margin-top:.6rem"></div>
-</section>
-
-<section class="card" aria-labelledby="h-chmod">
-  <h2 id="h-chmod">chmod and umask</h2>
-  <div class="cols">
-    <div>
-      <div class="perm" id="c-grid">
-        <span></span><span class="h">Owner</span><span class="h">Group</span><span class="h">Other</span>
-        <span class="h">Read</span>
-        <input type="checkbox" id="c-ur" aria-label="Owner read"><input type="checkbox" id="c-gr" aria-label="Group read"><input type="checkbox" id="c-or" aria-label="Other read">
-        <span class="h">Write</span>
-        <input type="checkbox" id="c-uw" aria-label="Owner write"><input type="checkbox" id="c-gw" aria-label="Group write"><input type="checkbox" id="c-ow" aria-label="Other write">
-        <span class="h">Execute</span>
-        <input type="checkbox" id="c-ux" aria-label="Owner execute"><input type="checkbox" id="c-gx" aria-label="Group execute"><input type="checkbox" id="c-ox" aria-label="Other execute">
+  <div class="tk-stack">
+    <section class="tk-panel" aria-labelledby="h-val">
+      <div class="tk-panel__head">
+        <h2 class="tk-label" id="h-val">Value</h2>
+        <div class="tk-seg tk-seg--sm" id="width" role="group" aria-label="Bit width">
+          <button type="button" data-value="8">8-bit</button>
+          <button type="button" data-value="16">16-bit</button>
+          <button type="button" data-value="32">32-bit</button>
+          <button type="button" data-value="64">64-bit</button>
+        </div>
       </div>
-      <div class="row center" style="margin-top:.8rem">
-        <label class="chk"><input type="checkbox" id="c-suid"> setuid</label>
-        <label class="chk"><input type="checkbox" id="c-sgid"> setgid</label>
-        <label class="chk"><input type="checkbox" id="c-sticky"> sticky</label>
+      <div class="bases" id="bases"></div>
+      <p class="tk-msg tk-msg--warn" id="msg" style="margin-top:.6rem"></p>
+    </section>
+
+    <section class="tk-panel" aria-labelledby="h-bits">
+      <div class="tk-panel__head">
+        <h2 class="tk-label" id="h-bits">Bits</h2>
+        <div class="ops" role="group" aria-label="Bit actions">
+          <button class="tk-btn tk-btn--sm" type="button" data-op="not" title="Invert every bit">NOT</button>
+          <button class="tk-btn tk-btn--sm" type="button" data-op="shl" title="Shift left by one">&lt;&lt; 1</button>
+          <button class="tk-btn tk-btn--sm" type="button" data-op="shr" title="Logical shift right by one">&gt;&gt; 1</button>
+          <button class="tk-btn tk-btn--sm" type="button" data-op="rol" title="Rotate left by one">Rotate ←</button>
+          <button class="tk-btn tk-btn--sm" type="button" data-op="ror" title="Rotate right by one">Rotate →</button>
+          <button class="tk-btn tk-btn--sm" type="button" data-op="swap" title="Reverse byte order (endianness)">Swap bytes</button>
+          <button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" data-op="clear">Clear</button>
+        </div>
       </div>
-      <div class="row center" style="margin-top:.8rem" id="c-presets"></div>
+      <div class="bits" id="bits" aria-label="Bits, most significant first. Click or drag to set."></div>
+      <div class="tk-stats" id="stats" style="--tk-stat-min: 8rem; margin-top:.9rem"></div>
+    </section>
+
+    <div class="tk-cols" style="--tk-col-min: 22rem">
+      <section class="tk-panel" aria-labelledby="h-as">
+        <div class="tk-panel__head"><h2 class="tk-label" id="h-as">The same bits as</h2></div>
+        <div class="tk-kv" id="as"></div>
+      </section>
+
+      <section class="tk-panel" aria-labelledby="h-expr">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-expr"><label for="expr">Expression</label></h2>
+          <button class="tk-btn tk-btn--sm" type="button" id="use">Use as value</button>
+        </div>
+        <input id="expr" class="tk-input expr" type="text" spellcheck="false" autocomplete="off" value="(0xF0 &amp; 0x3C) | 1 &lt;&lt; 7">
+        <div class="tk-chips" id="ex-chips" style="margin-top:.5rem"></div>
+        <div class="tk-kv" id="ex-out" style="margin-top:.6rem"></div>
+        <p class="tk-note" style="margin-top:.4rem">Operators: <code>~ * / % + - &lt;&lt; &gt;&gt; &gt;&gt;&gt; &amp; ^ |</code> with C precedence, and <code>x</code> for the current value. Numbers take <code>0x</code>, <code>0b</code> or <code>0o</code> prefixes. Results wrap at the bit width.</p>
+      </section>
     </div>
-    <div>
-      <div class="row center">
-        <div class="field"><label class="lbl" for="c-oct">Octal</label><input id="c-oct" type="text" class="mono big" maxlength="4" style="width:7rem" autocomplete="off" spellcheck="false"></div>
-        <div class="field grow"><span class="lbl">Symbolic</span><span class="big" id="c-sym"></span></div>
+
+    <section class="tk-panel" aria-labelledby="h-chmod">
+      <div class="tk-panel__head">
+        <h2 class="tk-label" id="h-chmod">chmod and umask</h2>
+        <div class="tk-chips" id="c-presets" role="group" aria-label="Common modes"></div>
       </div>
-      <div class="out" style="margin-top:.8rem"><span id="c-cmdtxt"></span><button class="copy sm" data-copy-from="c-cmdtxt">Copy</button></div>
-      <div id="c-warn" class="msg" style="margin-top:.6rem"></div>
-      <span class="lbl" style="margin-top:1.1rem">umask</span>
-      <div class="row center">
-        <div class="field"><label class="lbl" for="u-in">umask</label><input id="u-in" type="text" class="mono" value="022" maxlength="4" style="width:6rem" autocomplete="off" spellcheck="false"></div>
-        <div id="u-out" class="mono" style="font-size:.8125rem"></div>
+      <div class="tk-cols" style="--tk-col-min: 18rem">
+        <div class="tk-stack tk-stack--sm">
+          <div class="perm" id="perm" role="group" aria-label="Permission bits"></div>
+          <div class="tk-chips" id="special" role="group" aria-label="Special bits"></div>
+        </div>
+        <div class="tk-stack tk-stack--sm">
+          <div class="tk-row" style="align-items:flex-end">
+            <div class="tk-field"><label for="c-in">Mode (octal or rwx)</label><input id="c-in" class="tk-input tk-mono" style="width:9rem" maxlength="10" autocomplete="off" spellcheck="false"></div>
+            <div class="tk-field"><span class="tk-field__label">Symbolic</span><span class="sym" id="c-sym"></span></div>
+          </div>
+          <div class="tk-row"><code class="tk-out" id="c-cmd" style="min-height:0;flex:1 1 12rem;padding:.5rem .7rem"></code><button class="tk-btn tk-btn--sm" type="button" data-tk-copy="#c-cmd" data-tk-what="command">Copy</button></div>
+          <p class="tk-msg tk-msg--warn" id="c-warn"></p>
+          <div class="tk-row" style="align-items:flex-end">
+            <div class="tk-field"><label for="u-in">umask</label><input id="u-in" class="tk-input tk-mono" value="022" maxlength="4" style="width:6rem" autocomplete="off" spellcheck="false"></div>
+            <div class="tk-kv" id="u-out" style="flex:1 1 15rem"></div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
-</section>
-
-
 </main>
+
 <script>
-const TOOL="number-base";
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = TK.esc;
+  const DIG = "0123456789abcdefghijklmnopqrstuvwxyz";
 
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
-const store={
-  get(k,d){try{const v=localStorage.getItem('bc:'+TOOL+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-  set(k,v){try{localStorage.setItem('bc:'+TOOL+':'+k,JSON.stringify(v))}catch(e){}}
-};
-let _toastT;
-function toast(msg){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
-  t.textContent=msg;t.classList.add('show');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('show'),1400)}
-async function copyText(text,label){
-  try{await navigator.clipboard.writeText(text)}catch(e){
-    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy')}catch(_){}ta.remove()}
-  toast((label||'Copied')+' to clipboard')}
-function download(name,data,type){
-  const blob=data instanceof Blob?data:new Blob([data],{type:type||'text/plain'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
-document.addEventListener('click',e=>{const b=e.target.closest('button.copy[data-copy-from]');
-  if(b){const el=document.getElementById(b.dataset.copyFrom);if(el)copyText(el.value!==undefined&&el.tagName==='TEXTAREA'?el.value:el.textContent)}});
+  /* ---------- State ---------- */
+  const saved = TK.store.get("nb2", {});
+  let W = BigInt(saved.w || 32);
+  let cur = BigInt(saved.v ?? 255);
+  let customBase = saved.cb || 36;
+  const MASK = () => (1n << W) - 1n;
+  const norm = (v) => ((v % (1n << W)) + (1n << W)) & MASK();
+  const signed = (u) => u >= (1n << (W - 1n)) ? u - (1n << W) : u;
+  const save = () => TK.store.set("nb2", { w: Number(W), v: cur.toString(), cb: customBase, ex: $("expr").value });
 
-
-</script>
-<script>
-
-(() => {
-  const DIG = '0123456789abcdefghijklmnopqrstuvwxyz';
-  const els = {
-    inp: $('#n-in'), base: $('#n-base'), cwrap: $('#n-cwrap'), custom: $('#n-custom'), width: $('#n-width'),
-    msg: $('#n-msg'), table: $('#n-table'), bits: $('#n-bits'), out: $('#n-out')
-  };
-  let cur = 255n; // unsigned value, masked to width
-
-  const W = () => BigInt(els.width.value);
-  const MASK = () => (1n << W()) - 1n;
-  const inBase = () => els.base.value === 'custom' ? clamp(parseInt(els.custom.value, 10) || 10, 2, 36) : parseInt(els.base.value, 10);
-
-  function parseBase(str, base) {
-    let s = str.trim().replace(/[\s_,]/g, '').toLowerCase();
+  /* ---------- Parsing ---------- */
+  const parseBase = (str, base) => {
+    let s = str.trim().replace(/[\s_,']/g, "").toLowerCase();
     let neg = false;
-    if (s[0] === '-') { neg = true; s = s.slice(1); } else if (s[0] === '+') s = s.slice(1);
-    const pre = { 2: '0b', 8: '0o', 16: '0x' }[base];
-    if (pre && s.startsWith(pre)) s = s.slice(pre.length);
+    if (s[0] === "-") { neg = true; s = s.slice(1); } else if (s[0] === "+") s = s.slice(1);
+    const pre = { 2: "0b", 8: "0o", 16: "0x" }[base];
+    if (pre && s.startsWith(pre)) s = s.slice(2);
+    if (base === 8 && /^0[0-7]/.test(s)) s = s.replace(/^0+(?=.)/, "");
     if (!s) return null;
     let v = 0n; const B = BigInt(base);
     for (const ch of s) {
       const d = DIG.indexOf(ch);
-      if (d < 0 || d >= base) throw new Error('"' + ch + '" is not a base-' + base + ' digit');
+      if (d < 0 || d >= base) throw new Error(`“${ch}” isn't a base-${base} digit`);
       v = v * B + BigInt(d);
     }
     return neg ? -v : v;
-  }
-  function parseAny(str) {
-    const s = str.trim().replace(/[\s_,]/g, '').toLowerCase();
-    if (!s) return null;
-    const neg = s[0] === '-', t = neg ? s.slice(1) : s;
-    let v;
-    if (t.startsWith('0x')) v = parseBase(t.slice(2), 16);
-    else if (t.startsWith('0b')) v = parseBase(t.slice(2), 2);
-    else if (t.startsWith('0o')) v = parseBase(t.slice(2), 8);
-    else v = parseBase(t, 10);
-    if (v === null) throw new Error('Nothing after the prefix');
-    return neg ? -v : v;
-  }
-  const norm = v => v & MASK();
-  const signed = u => (u >= (1n << (W() - 1n))) ? u - (1n << W()) : u;
-  const group = (s, n) => s.replace(new RegExp('(?=(?:.{' + n + '})+$)', 'g'), ' ').trim();
-  const bin = u => group(u.toString(2).padStart(Number(W()), '0'), 4);
-  const hex = u => group(u.toString(16).toUpperCase().padStart(Number(W()) / 4, '0'), 2);
-  const fmtSigned = v => (v < 0n ? '-' : '') + (v < 0n ? -v : v).toString(10);
+  };
+  const group = (s, n, sep = " ") => s.replace(new RegExp(`(?=(?:.{${n}})+$)`, "g"), sep).trim();
 
-  function setFromInput() {
-    els.msg.textContent = ''; els.msg.classList.remove('bad');
+  /* ---------- Base rows ---------- */
+  const ROWS = [
+    { id: "bin", label: "Binary", base: 2, fmt: (u) => group(u.toString(2).padStart(Number(W), "0"), 4) },
+    { id: "oct", label: "Octal", base: 8, fmt: (u) => u.toString(8) },
+    { id: "dec", label: "Decimal", base: 10, fmt: (u) => u.toString(10) },
+    { id: "sdec", label: "Signed", base: 10, signed: true, fmt: (u) => signed(u).toString(10) },
+    { id: "hex", label: "Hex", base: 16, fmt: (u) => group(u.toString(16).toUpperCase().padStart(Number(W) / 4, "0"), 2) },
+    { id: "cust", label: "Base", base: 0, fmt: (u) => u.toString(customBase).toUpperCase() },
+  ];
+  $("bases").innerHTML = ROWS.map((r) => `
+    <div class="base">
+      ${r.id === "cust"
+        ? `<span class="base__custom"><label for="cb">Base</label><input id="cb" class="tk-input tk-mono" type="number" min="2" max="36" value="${customBase}"></span>`
+        : `<label for="b-${r.id}">${r.label}${r.signed ? " (two's compl.)" : ""}</label>`}
+      <input id="b-${r.id}" class="tk-input" data-row="${r.id}"${r.id === "cust" ? ' aria-label="Value in the chosen base"' : ""} spellcheck="false" autocomplete="off" inputmode="${r.base === 10 ? "numeric" : "text"}">
+      <button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" data-copy="${r.id}" aria-label="Copy ${r.label}">Copy</button>
+    </div>`).join("");
+  const rowById = Object.fromEntries(ROWS.map((r) => [r.id, r]));
+  $("bases").addEventListener("input", (e) => {
+    if (e.target.id === "cb") { customBase = Math.min(36, Math.max(2, +e.target.value || 36)); render(); return; }
+    const r = rowById[e.target.dataset.row]; if (!r) return;
     let v;
-    try { v = parseBase(els.inp.value, inBase()); }
-    catch (e) { els.msg.textContent = e.message; els.msg.classList.add('bad'); render(); return; }
-    if (v === null) { cur = 0n; render(); return; }
-    const w = W();
-    const lo = -(1n << (w - 1n)), hi = (1n << w) - 1n;
-    if (v < lo || v > hi) els.msg.textContent = 'Value does not fit in ' + w + ' bits; showing the low ' + w + ' bits.';
+    try { v = parseBase(e.target.value, r.base || customBase); }
+    catch (err) { e.target.setAttribute("aria-invalid", "true"); $("msg").textContent = err.message; return; }
+    e.target.removeAttribute("aria-invalid");
+    if (v === null) return;
+    const lo = -(1n << (W - 1n)), hi = (1n << W) - 1n;
+    $("msg").textContent = v < lo || v > hi ? `That doesn't fit in ${W} bits, so only the low ${W} bits are kept.` : "";
     cur = norm(v);
-    render();
-  }
+    render(e.target);
+  });
+  $("bases").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    TK.copy($("b-" + b.dataset.copy).value.replace(/ /g, ""), b, rowById[b.dataset.copy].label);
+  });
 
-  function row(label, val) {
-    return '<tr><th scope="row">' + label + '</th><td class="m">' + esc(val) + '</td><td><button class="sm" data-val="' + esc(val.replace(/ /g, '')) + '">Copy</button></td></tr>';
-  }
-  function render() {
-    const outBase = clamp(parseInt(els.out.value, 10) || 36, 2, 36);
-    els.table.innerHTML =
-      row('Binary', bin(cur)) + row('Octal', cur.toString(8)) + row('Decimal (unsigned)', cur.toString(10)) +
-      row('Decimal (signed, two’s complement)', fmtSigned(signed(cur))) + row('Hex', hex(cur)) +
-      row('Base ' + outBase, cur.toString(outBase).toUpperCase());
-    // bit grid
-    const w = Number(W()); let html = '';
+  /* ---------- Bits ---------- */
+  const renderBits = () => {
+    const w = Number(W); let html = "";
     for (let byte = w / 8 - 1; byte >= 0; byte--) {
-      html += '<div class="bytegrp" role="group" aria-label="Byte ' + byte + '">';
-      for (let b = 7; b >= 0; b--) {
-        const i = byte * 8 + b, on = (cur >> BigInt(i)) & 1n;
-        html += '<button class="bit" data-i="' + i + '" aria-pressed="' + (on === 1n) + '" title="Bit ' + i + '"><span><span class="sr-only">Bit ' + i + ' is </span>' + on + '</span><small aria-hidden="true">' + i + '</small></button>';
+      const nibs = [1, 0].map((n) => {
+        let s = "";
+        for (let b = 3; b >= 0; b--) {
+          const i = byte * 8 + n * 4 + b, on = (cur >> BigInt(i)) & 1n;
+          s += `<button type="button" class="bit${i === w - 1 ? " bit--sign" : ""}" data-i="${i}" aria-pressed="${on === 1n}" aria-label="Bit ${i}${i === w - 1 ? ", sign bit" : ""}">${on}<small>${i}</small></button>`;
+        }
+        return `<div class="nib">${s}</div>`;
+      }).join("");
+      const hx = ((cur >> BigInt(byte * 8)) & 0xFFn).toString(16).toUpperCase().padStart(2, "0");
+      html += `<div class="byte" role="group" aria-label="Byte ${byte}"><div class="byte__bits">${nibs}</div><div class="byte__hex" aria-hidden="true"><span>${hx[0]}</span><span>${hx[1]}</span></div></div>`;
+    }
+    $("bits").innerHTML = html;
+  };
+  // Drag painting: the first bit you press decides whether you're setting or clearing.
+  let paint = null;
+  const setBit = (i, on) => { const m = 1n << BigInt(i); cur = on ? cur | m : cur & ~m & MASK(); };
+  $("bits").addEventListener("pointerdown", (e) => {
+    const b = e.target.closest(".bit"); if (!b) return;
+    e.preventDefault();
+    paint = b.getAttribute("aria-pressed") !== "true";
+    setBit(+b.dataset.i, paint); render();
+    $("bits").setPointerCapture(e.pointerId);
+  });
+  $("bits").addEventListener("pointermove", (e) => {
+    if (paint === null) return;
+    const b = document.elementFromPoint(e.clientX, e.clientY)?.closest(".bit");
+    if (b && (b.getAttribute("aria-pressed") === "true") !== paint) { setBit(+b.dataset.i, paint); render(); }
+  });
+  const endPaint = () => { paint = null; };
+  $("bits").addEventListener("pointerup", endPaint); $("bits").addEventListener("pointercancel", endPaint);
+  $("bits").addEventListener("keydown", (e) => {
+    const b = e.target.closest(".bit"); if (!b || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault(); const i = +b.dataset.i; setBit(i, b.getAttribute("aria-pressed") !== "true"); render(); $("bits").querySelector(`[data-i="${i}"]`)?.focus();
+  });
+  document.querySelector(".ops").addEventListener("click", (e) => {
+    const op = e.target.closest("[data-op]")?.dataset.op; if (!op) return;
+    if (op === "not") cur = ~cur & MASK();
+    if (op === "shl") cur = (cur << 1n) & MASK();
+    if (op === "shr") cur = cur >> 1n;
+    if (op === "clear") cur = 0n;
+    if (op === "rol") cur = ((cur << 1n) | (cur >> (W - 1n))) & MASK();
+    if (op === "ror") cur = ((cur >> 1n) | ((cur & 1n) << (W - 1n))) & MASK();
+    if (op === "swap") { let r = 0n; for (let i = 0n; i < W / 8n; i++) r = (r << 8n) | ((cur >> (i * 8n)) & 0xFFn); cur = r; }
+    render();
+  });
+
+  /* ---------- Interpretations ---------- */
+  const bytesOf = (u) => Array.from({ length: Number(W) / 8 }, (_, i) => Number((u >> BigInt((Number(W) / 8 - 1 - i) * 8)) & 0xFFn));
+  const floatOf = (u) => {
+    const bytes = new Uint8Array(bytesOf(u));
+    const dv = new DataView(bytes.buffer);
+    if (W === 64n) return dv.getFloat64(0);
+    if (W === 32n) return dv.getFloat32(0);
+    if (W === 16n) { // IEEE 754 half
+      const h = dv.getUint16(0), s = h >> 15 ? -1 : 1, e = (h >> 10) & 31, f = h & 1023;
+      return e === 0 ? s * 2 ** -14 * (f / 1024) : e === 31 ? (f ? NaN : s * Infinity) : s * 2 ** (e - 15) * (1 + f / 1024);
+    }
+    return null;
+  };
+  const fmtFloat = (f) => Number.isNaN(f) ? "NaN" : !isFinite(f) ? (f > 0 ? "+∞" : "−∞") : (Math.abs(f) !== 0 && (Math.abs(f) < 1e-6 || Math.abs(f) >= 1e15) ? f.toExponential(9) : String(+f.toPrecision(W === 64n ? 17 : W === 32n ? 9 : 5)));
+  const charOf = (b) => b >= 32 && b < 127 ? String.fromCharCode(b) : "·";
+  const renderAs = () => {
+    const bytes = bytesOf(cur);
+    const hexb = (arr) => arr.map((b) => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+    const rows = [];
+    const f = floatOf(cur);
+    if (f !== null) rows.push([`float${W}`, fmtFloat(f)]);
+    rows.push(["Bytes (big-endian)", hexb(bytes)]);
+    if (W > 8n) rows.push(["Bytes (little-endian)", hexb([...bytes].reverse())]);
+    rows.push(["ASCII", bytes.map(charOf).join("")]);
+    if (cur < 0x110000n && cur > 0n && !(cur >= 0xD800n && cur <= 0xDFFFn)) rows.push(["Code point", `U+${cur.toString(16).toUpperCase().padStart(4, "0")} ${cur >= 32n ? String.fromCodePoint(Number(cur)) : ""}`]);
+    if (W >= 32n && cur > 0n && cur < 4102444800n) rows.push(["Unix time (s)", new Date(Number(cur) * 1000).toISOString().replace(".000Z", "Z")]);
+    $("as").innerHTML = rows.map(([k, v]) => `<span class="tk-kv__k">${esc(k)}</span><span class="tk-kv__v">${esc(v)}</span><button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" data-v="${esc(v)}" aria-label="Copy ${esc(k)}">Copy</button>`).join("");
+  };
+  $("as").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) TK.copy(b.dataset.v, b); });
+
+  const renderStats = () => {
+    const s = cur.toString(2), ones = [...s].filter((c) => c === "1").length;
+    const hi = cur ? s.length - 1 : null;
+    let tz = 0; if (cur) { while (!((cur >> BigInt(tz)) & 1n)) tz++; }
+    const pow2 = cur > 0n && (cur & (cur - 1n)) === 0n;
+    const stat = (l, v, h) => `<div class="tk-stat"><span class="tk-stat__label">${l}</span><span class="tk-stat__value">${v}</span>${h ? `<span class="tk-stat__hint">${h}</span>` : ""}</div>`;
+    $("stats").innerHTML =
+      stat("Set bits", ones, ones % 2 ? "odd parity" : "even parity") +
+      stat("Highest bit", hi ?? "–", hi != null ? `needs ${hi + 1} bit${hi ? "s" : ""}` : "") +
+      stat("Trailing zeros", cur ? tz : Number(W)) +
+      stat("Power of two", pow2 ? "Yes" : "No", pow2 ? `2^${hi}` : "") +
+      stat("Sign", signed(cur) < 0n ? "Negative" : "Positive", `bit ${W - 1n} is ${(cur >> (W - 1n)) & 1n}`);
+  };
+
+  /* ---------- Expression ---------- */
+  const evalExpr = (src) => {
+    const toks = [];
+    const re = /\s*(0x[0-9a-f_]+|0b[01_]+|0o[0-7_]+|\d[\d_]*|>>>|<<|>>|[~*/%+\-&^|()]|x)/iy;
+    let m, pos = 0;
+    while (pos < src.length) {
+      re.lastIndex = pos; m = re.exec(src);
+      if (!m) { if (/^\s*$/.test(src.slice(pos))) break; throw new Error(`Unexpected “${src.slice(pos).trim()[0]}” at ${pos + 1}`); }
+      toks.push(m[1].toLowerCase()); pos = re.lastIndex;
+    }
+    let i = 0;
+    const peek = () => toks[i], next = () => toks[i++];
+    const num = (t) => {
+      const s = t.replace(/_/g, "");
+      if (t === "x") return cur;
+      if (s.startsWith("0x")) return BigInt(s);
+      if (s.startsWith("0b")) return BigInt(s);
+      if (s.startsWith("0o")) return BigInt(s);
+      return BigInt(s);
+    };
+    const BP = { "|": 1, "^": 2, "&": 3, "<<": 4, ">>": 4, ">>>": 4, "+": 5, "-": 5, "*": 6, "/": 6, "%": 6 };
+    const prim = () => {
+      const t = next();
+      if (t === undefined) throw new Error("The expression ends too early");
+      if (t === "(") { const v = expr(0); if (next() !== ")") throw new Error("Missing )"); return v; }
+      if (t === "~") return ~prim();
+      if (t === "-") return -prim();
+      if (t === "+") return prim();
+      if (/^(0x|0b|0o|\d|x)/.test(t)) return num(t);
+      throw new Error(`Unexpected “${t}”`);
+    };
+    const expr = (min) => {
+      let l = prim();
+      while (peek() in BP && BP[peek()] > min) {
+        const op = next(), r = expr(BP[op]);
+        const sh = Number(norm(r) & 0xFFFFn);
+        switch (op) {
+          case "|": l = l | r; break; case "^": l = l ^ r; break; case "&": l = l & r; break;
+          case "<<": l = sh >= Number(W) ? 0n : norm(l) << BigInt(sh); break;
+          case ">>": l = signed(norm(l)) >> BigInt(Math.min(sh, Number(W))); break;
+          case ">>>": l = sh >= Number(W) ? 0n : norm(l) >> BigInt(sh); break;
+          case "+": l = l + r; break; case "-": l = l - r; break; case "*": l = l * r; break;
+          case "/": if (r === 0n) throw new Error("Division by zero"); l = l / r; break;
+          case "%": if (r === 0n) throw new Error("Division by zero"); l = l % r; break;
+        }
       }
-      html += '</div>';
+      return l;
+    };
+    if (!toks.length) return null;
+    const v = expr(0);
+    if (i < toks.length) throw new Error(`Unexpected “${toks[i]}”`);
+    return norm(v);
+  };
+  let exVal = null;
+  const renderExpr = () => {
+    const out = $("ex-out");
+    try {
+      exVal = evalExpr($("expr").value);
+      $("expr").removeAttribute("aria-invalid");
+      if (exVal === null) { out.innerHTML = ""; return; }
+      const rows = [["Hex", "0x" + exVal.toString(16).toUpperCase()], ["Decimal", `${exVal}${signed(exVal) < 0n ? ` (signed ${signed(exVal)})` : ""}`], ["Binary", group(exVal.toString(2).padStart(Math.min(Number(W), Math.max(8, Math.ceil(exVal.toString(2).length / 4) * 4)), "0"), 4)]];
+      out.innerHTML = rows.map(([k, v]) => `<span class="tk-kv__k">${k}</span><span class="tk-kv__v">${esc(v)}</span><span></span>`).join("");
+    } catch (err) {
+      exVal = null; $("expr").setAttribute("aria-invalid", "true");
+      out.innerHTML = `<span class="tk-kv__k">Error</span><span class="tk-kv__v" style="color:var(--danger)">${esc(err.message)}</span><span></span>`;
     }
-    els.bits.innerHTML = html;
-    runOps();
-    persist();
-  }
-  function writeInput() { els.inp.value = cur.toString(inBase()).toUpperCase(); setFromInput(); }
-  function persist() { store.set('s', { v: els.inp.value, b: els.base.value, c: els.custom.value, w: els.width.value, o: els.out.value }); }
+  };
+  $("expr").addEventListener("input", () => { renderExpr(); save(); });
+  $("use").addEventListener("click", () => { if (exVal === null) return TK.toast("Fix the expression first", { tone: "warn" }); cur = exVal; render(); TK.toast("Value updated"); });
+  const EXAMPLES = ["x & 0xFF", "x >> 8 & 0xFF", "x | 1 << 31", "x & ~(1 << 3)", "x ^ 0xFFFF", "(x << 4) >>> 4"];
+  $("ex-chips").innerHTML = EXAMPLES.map((x) => `<button type="button" class="tk-chip tk-chip--mono">${esc(x)}</button>`).join("");
+  $("ex-chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("expr").value = b.textContent; renderExpr(); save(); } });
+  if (saved.ex) $("expr").value = saved.ex;
 
-  els.inp.addEventListener('input', setFromInput);
-  els.custom.addEventListener('input', setFromInput);
-  els.out.addEventListener('input', render);
-  els.base.addEventListener('change', () => {
-    els.cwrap.hidden = els.base.value !== 'custom';
-    writeInput();
-  });
-  els.width.addEventListener('change', () => { cur = norm(cur); writeInput(); });
-  els.bits.addEventListener('click', e => {
-    const b = e.target.closest('.bit'); if (!b) return;
-    cur = cur ^ (1n << BigInt(b.dataset.i)); writeInput();
-  });
-  els.table.addEventListener('click', e => {
-    const b = e.target.closest('button[data-val]'); if (b) copyText(b.dataset.val);
-  });
+  /* ---------- Render ---------- */
+  const render = (skip) => {
+    ROWS.forEach((r) => { const el = $("b-" + r.id); if (el !== skip) { el.value = r.fmt(cur); el.removeAttribute("aria-invalid"); } });
+    if (!skip) $("msg").textContent = "";
+    renderBits(); renderAs(); renderStats(); renderExpr(); save();
+  };
+  TK.seg("#width", { value: String(W), emitInitial: false, onChange: (v) => { W = BigInt(v); cur = norm(cur); render(); } }).set(String(W), false);
 
-  /* ---- bitwise ops ---- */
-  const ba = $('#b-a'), bb = $('#b-b'), bop = $('#b-op'), bmsg = $('#b-msg'), bout = $('#b-out');
-  function runOps() {
-    bmsg.textContent = ''; bmsg.classList.remove('bad'); bout.innerHTML = '';
-    let a, b;
-    try { a = parseAny(ba.value); b = parseAny(bb.value); } catch (e) { bmsg.textContent = e.message; bmsg.classList.add('bad'); return; }
-    const op = bop.value, w = W(), M = MASK();
-    if (a === null || (b === null && op !== 'not')) { return; }
-    const ua = norm(a), ub = b === null ? 0n : norm(b);
-    const n = Number(ub & 0xFFFFn);
-    let r;
-    switch (op) {
-      case 'and': r = ua & ub; break;
-      case 'or': r = ua | ub; break;
-      case 'xor': r = ua ^ ub; break;
-      case 'not': r = ~ua & M; break;
-      case 'shl': r = n >= Number(w) ? 0n : (ua << BigInt(n)) & M; break;
-      case 'shr': r = n >= Number(w) ? 0n : ua >> BigInt(n); break;
-      case 'sar': r = norm(signed(ua) >> BigInt(Math.min(n, Number(w)))); break;
-      case 'rol': { const k = BigInt(n % Number(w)); r = ((ua << k) | (ua >> (w - k))) & M; break; }
-      case 'ror': { const k = BigInt(n % Number(w)); r = ((ua >> k) | (ua << (w - k))) & M; break; }
-    }
-    const line = (k, u, cls) => '<span class="k">' + k + '</span><span class="' + (cls || '') + '">' + bin(u) + '</span>';
-    let html = line('A', ua);
-    if (op !== 'not') html += line('B', ub);
-    html += line('Result', r, 'res');
-    html += '<span class="k">Hex</span><span>0x' + hex(r).replace(/ /g, '') + '</span>';
-    html += '<span class="k">Decimal</span><span>' + r.toString(10) + ' (signed ' + fmtSigned(signed(r)) + ')</span>';
-    bout.innerHTML = html;
-  }
-  [ba, bb, bop].forEach(el => el.addEventListener('input', () => { runOps(); persist(); }));
-
-  /* ---- chmod / umask ---- */
-  const cb = id => $('#' + id);
-  const P = ['ur', 'uw', 'ux', 'gr', 'gw', 'gx', 'or', 'ow', 'ox'];
-  const octInp = $('#c-oct'), symEl = $('#c-sym'), cmdEl = $('#c-cmdtxt'), cwarn = $('#c-warn');
-  function chmodFromBoxes(skipOct) {
-    const d = c => (cb('c-' + c + 'r').checked ? 4 : 0) + (cb('c-' + c + 'w').checked ? 2 : 0) + (cb('c-' + c + 'x').checked ? 1 : 0);
-    const sp = (cb('c-suid').checked ? 4 : 0) + (cb('c-sgid').checked ? 2 : 0) + (cb('c-sticky').checked ? 1 : 0);
-    const u = d('u'), g = d('g'), o = d('o');
-    const oct = (sp ? String(sp) : '') + u + '' + g + o;
-    const ch = (bits, i) => (bits & [4, 2, 1][i]) ? 'rwx'[i] : '-';
-    const triple = bits => [0, 1, 2].map(i => ch(bits, i)).join('');
-    let su = triple(u).split(''), sg = triple(g).split(''), so = triple(o).split('');
-    if (sp & 4) su[2] = (u & 1) ? 's' : 'S';
-    if (sp & 2) sg[2] = (g & 1) ? 's' : 'S';
-    if (sp & 1) so[2] = (o & 1) ? 't' : 'T';
-    if (!skipOct) octInp.value = oct;
-    symEl.textContent = su.join('') + sg.join('') + so.join('');
-    cmdEl.textContent = 'chmod ' + oct + ' file';
+  /* ---------- chmod ---------- */
+  const WHO = [["u", "Owner"], ["g", "Group"], ["o", "Other"]], WHAT = [["r", "Read", 4], ["w", "Write", 2], ["x", "Execute", 1]];
+  let mode = 0o755;
+  $("perm").innerHTML = `<span></span>${WHO.map(([, n]) => `<span class="h">${n}</span>`).join("")}` +
+    WHAT.map(([k, n, bit]) => `<span class="h">${n}</span>` + WHO.map(([w], wi) => `<button type="button" class="tk-chip" data-bit="${bit << ((2 - wi) * 3)}" aria-label="${WHO[wi][1]} ${n.toLowerCase()}">${k}</button>`).join("")).join("");
+  $("special").innerHTML = [["setuid", 0o4000], ["setgid", 0o2000], ["sticky", 0o1000]].map(([n, b]) => `<button type="button" class="tk-chip" data-bit="${b}">${n}</button>`).join("");
+  $("c-presets").innerHTML = ["644", "755", "600", "700", "400", "775", "1777"].map((p) => `<button type="button" class="tk-chip tk-chip--mono" data-p="${p}">${p}</button>`).join("");
+  const symbolic = (m) => {
+    const t = (d) => (d & 4 ? "r" : "-") + (d & 2 ? "w" : "-") + (d & 1 ? "x" : "-");
+    const s = [t((m >> 6) & 7), t((m >> 3) & 7), t(m & 7)].map((x) => x.split(""));
+    if (m & 0o4000) s[0][2] = m & 0o100 ? "s" : "S";
+    if (m & 0o2000) s[1][2] = m & 0o10 ? "s" : "S";
+    if (m & 0o1000) s[2][2] = m & 1 ? "t" : "T";
+    return s.map((x) => x.join("")).join("");
+  };
+  const renderMode = (fromInput) => {
+    document.querySelectorAll("#perm [data-bit], #special [data-bit]").forEach((b) => b.setAttribute("aria-pressed", String(!!(mode & +b.dataset.bit))));
+    const oct = (mode > 0o777 ? mode.toString(8).padStart(4, "0") : mode.toString(8).padStart(3, "0"));
+    if (!fromInput) $("c-in").value = oct;
+    $("c-sym").textContent = symbolic(mode);
+    $("c-cmd").textContent = `chmod ${oct} file`;
+    $("c-presets").querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", String(parseInt(b.dataset.p, 8) === mode)));
     const w = [];
-    if (o & 2) w.push('World-writable: any user on the system can modify this.');
-    if (sp & 4) w.push('setuid runs the file as its owner; be sure that is intended.');
-    if (oct === '777' || oct === '0777') w.push('777 is rarely the right answer; grant only what is needed.');
-    cwarn.textContent = w.join(' ');
-  }
-  function boxesFromOct() {
-    const s = octInp.value.trim();
-    if (!/^[0-7]{3,4}$/.test(s)) { octInp.setAttribute('aria-invalid', 'true'); return; }
-    octInp.removeAttribute('aria-invalid');
-    const p = s.padStart(4, '0').split('').map(Number);
-    cb('c-suid').checked = !!(p[0] & 4); cb('c-sgid').checked = !!(p[0] & 2); cb('c-sticky').checked = !!(p[0] & 1);
-    ['u', 'g', 'o'].forEach((c, i) => { const d = p[i + 1]; cb('c-' + c + 'r').checked = !!(d & 4); cb('c-' + c + 'w').checked = !!(d & 2); cb('c-' + c + 'x').checked = !!(d & 1); });
-    chmodFromBoxes(true);
-  }
-  $('#c-grid').addEventListener('change', () => chmodFromBoxes());
-  ['c-suid', 'c-sgid', 'c-sticky'].forEach(id => cb(id).addEventListener('change', () => chmodFromBoxes()));
-  octInp.addEventListener('input', boxesFromOct);
-  $('#c-presets').innerHTML = ['644', '755', '600', '700', '400', '777'].map(p => '<button class="sm" data-p="' + p + '">' + p + '</button>').join('');
-  $('#c-presets').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) { octInp.value = b.dataset.p; boxesFromOct(); } });
-  const uin = $('#u-in'), uout = $('#u-out');
-  function umask() {
-    const s = uin.value.trim();
-    if (!/^[0-7]{3,4}$/.test(s)) { uout.textContent = 'Enter 3 or 4 octal digits'; return; }
+    if (mode & 2) w.push("World-writable: any user on the system can change this.");
+    if (mode & 0o4000) w.push("setuid runs the file as its owner. Make sure that's intended.");
+    if ((mode & 0o777) === 0o777) w.push("777 is rarely right. Grant only what's needed.");
+    $("c-warn").textContent = w.join(" ");
+  };
+  document.querySelectorAll("#perm, #special").forEach((g) => g.addEventListener("click", (e) => { const b = e.target.closest("[data-bit]"); if (b) { mode ^= +b.dataset.bit; renderMode(); } }));
+  $("c-presets").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { mode = parseInt(b.dataset.p, 8); renderMode(); } });
+  $("c-in").addEventListener("input", (e) => {
+    const s = e.target.value.trim();
+    if (/^[0-7]{3,4}$/.test(s)) mode = parseInt(s, 8);
+    else if (/^[-r][-w][-xsS][-r][-w][-xsS][-r][-w][-xtT]$/.test(s)) {
+      mode = 0; [...s].forEach((c, i) => { const who = Math.floor(i / 3), pos = i % 3; if (c !== "-" && !(pos === 2 && /[ST]/.test(c))) mode |= [4, 2, 1][pos] << ((2 - who) * 3); });
+      if (/[sS]/.test(s[2])) mode |= 0o4000; if (/[sS]/.test(s[5])) mode |= 0o2000; if (/[tT]/.test(s[8])) mode |= 0o1000;
+    } else { e.target.setAttribute("aria-invalid", "true"); return; }
+    e.target.removeAttribute("aria-invalid"); renderMode(true);
+  });
+  const umask = () => {
+    const s = $("u-in").value.trim();
+    if (!/^[0-7]{3,4}$/.test(s)) { $("u-out").innerHTML = `<span class="tk-kv__k">umask</span><span class="tk-kv__v">Enter 3 or 4 octal digits</span><span></span>`; return; }
     const m = parseInt(s, 8);
-    uout.innerHTML = 'New files: <b>' + (0o666 & ~m).toString(8).padStart(3, '0') + '</b> &nbsp; New directories: <b>' + (0o777 & ~m).toString(8).padStart(3, '0') + '</b>';
-  }
-  uin.addEventListener('input', umask);
+    const f = 0o666 & ~m, d = 0o777 & ~m;
+    $("u-out").innerHTML = `<span class="tk-kv__k">New files</span><span class="tk-kv__v">${f.toString(8).padStart(3, "0")} · ${symbolic(f)}</span><span></span><span class="tk-kv__k">New dirs</span><span class="tk-kv__v">${d.toString(8).padStart(3, "0")} · ${symbolic(d)}</span><span></span>`;
+  };
+  $("u-in").addEventListener("input", umask);
 
-  /* ---- boot ---- */
-  const s = store.get('s', null);
-  if (s) { els.base.value = s.b || '10'; els.custom.value = s.c || '7'; els.width.value = s.w || '32'; els.out.value = s.o || '36'; els.inp.value = s.v || ''; }
-  if (!els.inp.value) els.inp.value = '255';
-  els.cwrap.hidden = els.base.value !== 'custom';
-  octInp.value = '755'; boxesFromOct(); umask();
-  setFromInput();
-})();
-
+  render(); renderMode(); umask();
+});
 </script>
 </body>
 </html>

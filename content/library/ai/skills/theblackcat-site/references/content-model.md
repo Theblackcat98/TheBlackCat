@@ -68,6 +68,22 @@ never duplicates), `reference` — placement rules in AGENTS.md.
     tag: agents
     topic: ai
   ```
+- **A collection of visual material has to show the visuals.** A palette or art
+  collection whose body only names the sets is a table of contents, not an
+  artefact, and the owner will say so. goldmark runs with `unsafe: true`, so the
+  body can carry raw HTML: one grid `<div
+  style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px">`
+  per set, one `<figure>` per item with the thing itself drawn as a
+  `linear-gradient` and the caption carrying the name plus its first→last value.
+  **125px is the number that matters**: it gives 5 columns in the ~707px article
+  column and 2 at 390px, and any wider leaves a ten-item set with a two-card
+  orphan row that reads as unfinished. Inline styles only — no CSS file, no
+  template, so no approval gate — colours from the data, text from `--ink` /
+  `--ink-3` so light and dark both hold. Stepped 50–900 ramps also need a
+  hairline seam per step (`repeating-linear-gradient` layered over the colour
+  gradient), or the near-paper first swatch vanishes into the background and the
+  bar stops reading as discrete blocks. Put the full values in a `title`
+  attribute rather than printing twenty hex codes under a 130px card.
 
 ## Taxonomy rules
 

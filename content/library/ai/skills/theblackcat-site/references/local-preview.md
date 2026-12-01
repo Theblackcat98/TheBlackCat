@@ -44,6 +44,13 @@ wrong gives you a non-zero count and a real colour.
 `--panicOnWarning` locally is deliberate: the PR job builds that way, so a
 warning that would fail CI fails here first, where you can read it.
 
+**Stop the preview server by its socket, never by `pgrep -f`.**
+`kill $(pgrep -f "http.server 8901")` matches the command line of the shell
+running it, so the kill lands on your own wrapper: the tool call dies with
+exit `-15` mid-command and the server is still listening. Read the PID from
+`ss -ltnp | grep :8901` (or keep the `background=true` session id) and kill that
+number.
+
 ## Grep traps in the built HTML
 
 - **`--minify` strips attribute quotes.** `grep 'data-id="anatomy"'` returns 0
@@ -56,6 +63,12 @@ warning that would fail CI fails here first, where you can read it.
   totals: read `.tool-card`, `.tools-cat h2`, `.chips [data-filter=domain]`
   `innerText` in the browser. That is the number the user sees, and it catches an
   off-by-one in a `where` filter that a raw grep cannot.
+- **A collection with wrong `collect.items` paths builds green and lists nobody.**
+  `site.GetPage` returns nil for a path that does not resolve, the template ranges
+  over an empty slice, and neither the build nor `lint_content.py` complains. Grep
+  the built page for `In this collection · <expected>` (or count the member cards)
+  before pushing; an empty member list under a correct title is a path typo, not a
+  template bug.
 
 ## Checks that need no Hugo at all
 

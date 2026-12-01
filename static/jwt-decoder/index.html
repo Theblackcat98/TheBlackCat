@@ -1,37 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>JWT Decoder & Debugger</title>
-    <style>
-        
-        
-        * { box-sizing: border-box; }
-        body { font-family: "Outfit", system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: var(--bg); color: var(--ink); max-width: 900px; margin: 0 auto; padding: 2rem; }
-        h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 0.5rem; }
-        :focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
-        p { color: var(--mut); }
-        p strong, label { color: var(--ink); }
-        textarea { width: 100%; height: 150px; font-family: "JetBrains Mono", monospace; font-size: 0.9rem; padding: 0.6rem; background: var(--panel2); color: var(--ink); border: 1px solid var(--line2); border-radius: 9px; word-break: break-all; }
-        textarea:focus { border-color: var(--acc); outline: none; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-        .box { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 1rem; border-radius: 14px; overflow-x: auto; font-family: "JetBrains Mono", monospace; font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-        @media (max-width: 720px) {
-            .grid { grid-template-columns: 1fr; }
-        }
-        /* Subject-matter colors: jwt.io header/payload/signature convention — kept deliberately */
-        .header-box { border-top: 4px solid #cc0000; }
-        .payload-box { border-top: 4px solid #a335ee; }
-        .signature-box { border-top: 4px solid #00aadd; margin-top: 1rem; }
-        .error { color: var(--err-ink); background: var(--err-bg); border: 1px solid var(--err-line); border-radius: 9px; padding: 0.5rem 0.75rem; font-weight: 600; margin-top: 0.5rem; }
-        .error:empty { display: none; }
-        h3 { margin-bottom: 0.5rem; }
-        h3 small { color: var(--mut); font-weight: 500; }
-        .claim-desc { font-family: "Outfit", sans-serif; font-size: 0.85rem; color: var(--faint); display: block; margin-top: 0.25rem; }
-    </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>JWT Decoder & Verifier · The BlackCat</title>
 <meta name="description" content="A secure, client-side tool to decode and inspect JWT payloads without sending them to a server.">
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/jwt-decoder/">
 <meta property="og:title" content="JWT Decoder · The BlackCat">
@@ -39,119 +12,301 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/jwt-decoder/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/jwt-decoder-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "JWT Decoder", "description": "A secure, client-side tool to decode and inspect JWT payloads without sending them to a server.", "url": "https://theblackcat98.github.io/TheBlackCat/jwt-decoder/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/jwt-decoder-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="jwt-decoder"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="jwt-decoder"></script>
+<style>
+  .jwt-h { --seg: var(--tk-accent); }
+  .jwt-p { --seg: light-dark(#7a3fa0, #d3a6f0); }
+  .jwt-s { --seg: light-dark(#1f5f8b, #8cc4ee); }
+  .jwt-colored {
+    min-height: 7.5rem;
+    margin: 0;
+    padding: .8rem 1rem;
+    border: 1px solid var(--tk-rule);
+    border-radius: 10px;
+    background: light-dark(#fffdf8, #171410);
+    font: 400 .86rem/1.65 var(--tk-mono);
+    word-break: break-all;
+    white-space: pre-wrap;
+  }
+  .jwt-colored span { color: var(--seg); }
+  .jwt-colored .dot { color: var(--tk-ink-3); }
+  .seg-title { display: flex; align-items: center; gap: .5rem; }
+  .seg-title::before { content: ""; width: .6rem; height: .6rem; border-radius: 3px; background: var(--seg); }
+  .seg-panel { border-top: 3px solid var(--seg); }
+  .claims { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  .claims td { padding: .45rem .3rem; border-top: 1px solid var(--tk-rule); vertical-align: top; }
+  .claims tr:first-child td { border-top: 0; }
+  .claims td:first-child { font: 600 .78rem/1.4 var(--tk-mono); color: var(--tk-accent); white-space: nowrap; width: 1%; }
+  .claims .what { display: block; color: var(--tk-ink-3); font-size: .78rem; }
+  .claims .val { font-family: var(--tk-mono); font-size: .8rem; overflow-wrap: anywhere; }
+  #input { min-height: 9rem; }
+</style>
 </head>
-<body>
+<body class="tk-body">
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-    <h1>JWT Decoder</h1>
-    <p>Decode JSON Web Tokens securely. <strong>Client-side only:</strong> your token never leaves the browser.</p>
+<main class="tk-page">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">JWT Decoder</h1>
+      <p class="tk-head__lede">Paste a JSON Web Token to read its header and claims, see when it expires, and verify the signature with an HMAC secret or a public key.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally · nothing stored</span></div>
+  </header>
 
-    <label for="jwt-input"><strong>Encoded Token:</strong></label>
-    <textarea id="jwt-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI..."></textarea>
-    <div id="error-msg" class="error"></div>
+  <div class="tk-split" style="--tk-side-w: 26rem">
+    <div class="tk-stack tk-sticky">
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label"><label for="input">Encoded token</label></h2>
+          <div class="tk-row">
+            <button class="tk-btn tk-btn--sm" type="button" id="sample">Load sample</button>
+            <button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" id="clear">Clear</button>
+          </div>
+        </div>
+        <textarea id="input" class="tk-textarea tk-mono" spellcheck="false" autocomplete="off" placeholder="eyJhbGciOi… (a Bearer prefix is fine)"></textarea>
+        <p class="tk-msg tk-msg--err" id="err" role="alert" style="margin-top:.75rem"></p>
+        <div id="colored-wrap" hidden style="margin-top:.75rem">
+          <p class="tk-label" style="margin-bottom:.4rem">Segments</p>
+          <pre class="jwt-colored" id="colored" aria-label="Token split into header, payload and signature"></pre>
+        </div>
+      </section>
 
-    <div class="grid">
-        <div>
-            <h3>Header <small>(Algorithm & Type)</small></h3>
-            <div id="header-output" class="box header-box"></div>
+      <section class="tk-panel jwt-s seg-panel" id="verify-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label seg-title">Verify signature</h2>
+          <span class="tk-badge" id="vbadge">Not checked</span>
         </div>
-        <div>
-            <h3>Payload <small>(Data & Claims)</small></h3>
-            <div id="payload-output" class="box payload-box"></div>
+        <div class="tk-stack tk-stack--sm">
+          <div class="tk-field" id="secret-field">
+            <label for="secret">Secret <span class="tk-field__value" id="alg-hint"></span></label>
+            <input id="secret" class="tk-input tk-mono" type="text" autocomplete="off" spellcheck="false" placeholder="HMAC secret (HS256 / HS384 / HS512)">
+            <label class="tk-check"><input type="checkbox" id="b64secret"> Secret is base64url-encoded</label>
+          </div>
+          <div class="tk-field" id="key-field" hidden>
+            <label for="pubkey">Public key (PEM, SPKI)</label>
+            <textarea id="pubkey" class="tk-textarea tk-mono" style="min-height:6rem" spellcheck="false" placeholder="-----BEGIN PUBLIC KEY-----&#10;…&#10;-----END PUBLIC KEY-----"></textarea>
+          </div>
+          <p class="tk-note" id="vnote">Verification uses the browser's Web Crypto API. Supports HS, RS, PS and ES algorithms.</p>
         </div>
+      </section>
     </div>
 
-    <h3>Signature</h3>
-    <div id="signature-output" class="box signature-box"></div>
+    <div class="tk-stack">
+      <div class="tk-empty" id="empty" style="--tk-empty-h: 22rem">
+        <p class="tk-empty__title">Paste a token to decode it</p>
+        <p>Header, claims and signature appear here as you type. Try the sample to see a valid, signed token.</p>
+        <button class="tk-btn tk-btn--primary" type="button" id="sample2">Load a sample token</button>
+      </div>
 
-    <script>
-        const inputEl = document.getElementById('jwt-input');
-        const headerEl = document.getElementById('header-output');
-        const payloadEl = document.getElementById('payload-output');
-        const sigEl = document.getElementById('signature-output');
-        const errorEl = document.getElementById('error-msg');
+      <div class="tk-stack" id="results" hidden>
+        <div class="tk-stats" id="facts" style="--tk-stat-min: 9.5rem"></div>
 
-        const stdClaims = {
-            'iss': 'Issuer',
-            'sub': 'Subject',
-            'aud': 'Audience',
-            'exp': 'Expiration Time',
-            'nbf': 'Not Before',
-            'iat': 'Issued At',
-            'jti': 'JWT ID'
-        };
+        <section class="tk-panel jwt-p seg-panel">
+          <div class="tk-panel__head">
+            <h2 class="tk-label seg-title">Claims</h2>
+            <span class="tk-note" id="claim-count"></span>
+          </div>
+          <table class="claims"><tbody id="claims"></tbody></table>
+        </section>
 
-        function formatDate(unixSecs) {
-            try {
-                const d = new Date(unixSecs * 1000);
-                return d.toLocaleString() + (d < new Date() ? ' (Expired/Past)' : ' (Future)');
-            } catch (e) {
-                return String(unixSecs);
-            }
-        }
+        <div class="tk-cols" style="--tk-col-min: 17rem">
+          <section class="tk-panel jwt-h seg-panel">
+            <div class="tk-panel__head">
+              <h2 class="tk-label seg-title">Header</h2>
+              <button class="tk-btn tk-btn--sm" type="button" data-tk-copy="#header" data-tk-what="header JSON">Copy</button>
+            </div>
+            <pre class="tk-out tk-out--scroll" id="header"></pre>
+          </section>
+          <section class="tk-panel jwt-p seg-panel">
+            <div class="tk-panel__head">
+              <h2 class="tk-label seg-title">Payload</h2>
+              <button class="tk-btn tk-btn--sm" type="button" data-tk-copy="#payload" data-tk-what="payload JSON">Copy</button>
+            </div>
+            <pre class="tk-out tk-out--scroll" id="payload"></pre>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
 
-        function syntaxHighlight(jsonObj) {
-            let json = JSON.stringify(jsonObj, null, 2);
-            json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const input = $("input"), err = $("err"), empty = $("empty"), results = $("results");
+  const secret = $("secret"), b64secret = $("b64secret"), pubkey = $("pubkey");
+  const vbadge = $("vbadge"), vnote = $("vnote");
+  const esc = TK.esc;
 
-            // Add tooltips for standard claims in payload
-            return json.replace(/"([^"]+)":/g, (match, key) => {
-                let html = `<strong>"${key}"</strong>:`;
-                if (stdClaims[key]) {
-                    html += `<span class="claim-desc">// ${stdClaims[key]}`;
-                    if (['exp', 'iat', 'nbf'].includes(key) && typeof jsonObj[key] === 'number') {
-                         html += ` &rarr; ${formatDate(jsonObj[key])}`;
-                    }
-                    html += `</span>`;
-                }
-                return html;
-            });
-        }
+  const CLAIMS = {
+    iss: "Issuer", sub: "Subject", aud: "Audience", exp: "Expires", nbf: "Not before", iat: "Issued at",
+    jti: "JWT ID", azp: "Authorized party", scope: "Scopes", scp: "Scopes", name: "Full name", email: "Email",
+    email_verified: "Email verified", nonce: "Nonce", auth_time: "Authenticated at", roles: "Roles", sid: "Session ID",
+  };
+  const TIME_CLAIMS = new Set(["exp", "nbf", "iat", "auth_time"]);
 
-        function decodeJWT() {
-            const raw = inputEl.value.trim();
-            errorEl.textContent = '';
-            headerEl.innerHTML = '';
-            payloadEl.innerHTML = '';
-            sigEl.textContent = '';
+  const b64uToBytes = (s) => {
+    let b = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (b.length % 4) b += "=";
+    const bin = atob(b);
+    return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  };
+  const bytesToB64u = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const decodeJson = (seg, what) => {
+    let text;
+    try { text = new TextDecoder().decode(b64uToBytes(seg)); } catch (_) { throw new Error(`The ${what} is not valid base64url.`); }
+    try { return JSON.parse(text); } catch (_) { throw new Error(`The ${what} decodes, but not to JSON.`); }
+  };
 
-            if (!raw) return;
+  const rel = (secs) => {
+    const d = secs * 1000 - Date.now(); const a = Math.abs(d);
+    const units = [["year", 31536e6], ["month", 2592e6], ["day", 864e5], ["hour", 36e5], ["minute", 6e4], ["second", 1e3]];
+    const [u, ms] = units.find(([, ms]) => a >= ms) || ["second", 1e3];
+    return new Intl.RelativeTimeFormat(undefined, { numeric: "auto" }).format(Math.round(d / ms), u);
+  };
+  const when = (secs) => new Date(secs * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "medium" });
 
-            const parts = raw.split('.');
-            if (parts.length !== 3) {
-                errorEl.textContent = 'Invalid JWT format. Must contain 3 parts separated by dots.';
-                return;
-            }
+  const highlight = (obj) => esc(JSON.stringify(obj, null, 2)).replace(
+    /(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
+    (m, str, colon, lit, num) => str ? `<span class="${colon ? "tk-tok-key" : "tk-tok-str"}">${str}</span>${colon || ""}` : lit ? `<span class="tk-tok-lit">${lit}</span>` : `<span class="tk-tok-num">${num}</span>`
+  );
 
-            try {
-                // Fix Base64Url to Base64
-                const decodeB64Url = (str) => {
-                    let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-                    while (b64.length % 4 !== 0) b64 += '=';
-                    // Decode to UTF-8
-                    const binStr = atob(b64);
-                    const bytes = new Uint8Array(binStr.length);
-                    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-                    const decoder = new TextDecoder('utf-8');
-                    return decoder.decode(bytes);
-                };
+  let current = null;
 
-                const headerObj = JSON.parse(decodeB64Url(parts[0]));
-                const payloadObj = JSON.parse(decodeB64Url(parts[1]));
+  const stat = (label, value, hint, tone) =>
+    `<div class="tk-stat"><span class="tk-stat__label">${esc(label)}</span><span class="tk-stat__value"${tone ? ` style="color:var(--${tone})"` : ""}>${esc(value)}</span>${hint ? `<span class="tk-stat__hint">${esc(hint)}</span>` : ""}</div>`;
 
-                headerEl.innerHTML = syntaxHighlight(headerObj);
-                payloadEl.innerHTML = syntaxHighlight(payloadObj);
+  function render() {
+    const raw = input.value.trim().replace(/^Bearer\s+/i, "");
+    err.textContent = "";
+    input.removeAttribute("aria-invalid");
+    current = null;
+    if (!raw) { empty.hidden = false; results.hidden = true; $("colored-wrap").hidden = true; verify(); return; }
+    const parts = raw.split(".");
+    $("colored-wrap").hidden = false;
+    $("colored").innerHTML = parts.map((p, i) => `<span class="${["jwt-h", "jwt-p", "jwt-s"][i] || ""}">${esc(p)}</span>`).join('<span class="dot">.</span>');
+    try {
+      if (parts.length === 5) throw new Error("This looks like an encrypted JWE (5 segments). Only signed JWS tokens can be decoded without the key.");
+      if (parts.length !== 3) throw new Error(`A JWT has 3 dot-separated segments; this has ${parts.length}.`);
+      const header = decodeJson(parts[0], "header");
+      const payload = decodeJson(parts[1], "payload");
+      current = { raw, parts, header, payload };
+    } catch (e) {
+      err.textContent = e.message;
+      input.setAttribute("aria-invalid", "true");
+      empty.hidden = true; results.hidden = true;
+      verify();
+      return;
+    }
+    const { header, payload } = current;
+    empty.hidden = true; results.hidden = false;
+    $("header").innerHTML = highlight(header);
+    $("payload").innerHTML = highlight(payload);
 
-                // Signature is binary, just show the hex or raw b64url
-                sigEl.textContent = parts[2] + '\n\n(Signature verification not supported client-side without the secret/key)';
-            } catch (err) {
-                errorEl.textContent = 'Failed to decode token: ' + err.message;
-            }
-        }
+    // Facts
+    const now = Date.now() / 1000;
+    let status = ["Status", "No expiry", "exp claim absent", "warn"];
+    if (typeof payload.exp === "number") status = payload.exp < now ? ["Status", "Expired", rel(payload.exp), "danger"] : ["Status", "Valid", "expires " + rel(payload.exp), "ok"];
+    if (typeof payload.nbf === "number" && payload.nbf > now) status = ["Status", "Not yet valid", "starts " + rel(payload.nbf), "warn"];
+    const alg = String(header.alg || "?");
+    $("facts").innerHTML =
+      stat(...status) +
+      stat("Algorithm", alg, alg === "none" ? "unsigned — never trust" : header.typ ? "typ " + header.typ : "", alg === "none" ? "danger" : "") +
+      stat("Issued", typeof payload.iat === "number" ? rel(payload.iat) : "—", typeof payload.iat === "number" ? when(payload.iat) : "no iat claim") +
+      stat("Size", raw.length + " chars", TK.bytes(new TextEncoder().encode(raw).length));
 
-        inputEl.addEventListener('input', decodeJWT);
-        decodeJWT();
-    </script>
+    // Claims
+    const keys = Object.keys(payload);
+    $("claim-count").textContent = keys.length + (keys.length === 1 ? " claim" : " claims");
+    $("claims").innerHTML = keys.map((k) => {
+      const v = payload[k];
+      let shown = typeof v === "string" ? v : JSON.stringify(v);
+      if (TIME_CLAIMS.has(k) && typeof v === "number") shown = `${when(v)} · ${rel(v)}`;
+      return `<tr><td>${esc(k)}</td><td>${CLAIMS[k] ? `<span class="what">${esc(CLAIMS[k])}</span>` : ""}<span class="val">${esc(shown)}</span></td></tr>`;
+    }).join("");
+
+    // Which key input fits the algorithm
+    const isHmac = /^HS/.test(alg);
+    $("secret-field").hidden = !isHmac && alg !== "?" && alg !== "none";
+    $("key-field").hidden = isHmac || alg === "none" || alg === "?";
+    $("alg-hint").textContent = isHmac ? alg : "";
+    verify();
+  }
+
+  const ALGS = {
+    HS256: { name: "HMAC", hash: "SHA-256" }, HS384: { name: "HMAC", hash: "SHA-384" }, HS512: { name: "HMAC", hash: "SHA-512" },
+    RS256: { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, RS384: { name: "RSASSA-PKCS1-v1_5", hash: "SHA-384" }, RS512: { name: "RSASSA-PKCS1-v1_5", hash: "SHA-512" },
+    PS256: { name: "RSA-PSS", hash: "SHA-256", saltLength: 32 }, PS384: { name: "RSA-PSS", hash: "SHA-384", saltLength: 48 }, PS512: { name: "RSA-PSS", hash: "SHA-512", saltLength: 64 },
+    ES256: { name: "ECDSA", hash: "SHA-256", namedCurve: "P-256" }, ES384: { name: "ECDSA", hash: "SHA-384", namedCurve: "P-384" }, ES512: { name: "ECDSA", hash: "SHA-512", namedCurve: "P-521" },
+  };
+  const setBadge = (text, tone) => { vbadge.textContent = text; vbadge.className = "tk-badge" + (tone ? " tk-badge--" + tone : ""); };
+
+  let vseq = 0;
+  async function verify() {
+    const seq = ++vseq;
+    if (!current) { setBadge("Not checked"); vnote.textContent = "Verification uses the browser's Web Crypto API. Supports HS, RS, PS and ES algorithms."; return; }
+    const alg = current.header.alg;
+    if (alg === "none") { setBadge("Unsigned", "err"); vnote.textContent = "alg: none means there is no signature at all. Never accept this token."; return; }
+    const spec = ALGS[alg];
+    if (!spec) { setBadge("Unsupported", "warn"); vnote.textContent = `The browser cannot verify ${alg}.`; return; }
+    if (!window.crypto?.subtle) { setBadge("Unavailable", "warn"); vnote.textContent = "Web Crypto needs a secure (https) page."; return; }
+    const hmac = spec.name === "HMAC";
+    const keyText = hmac ? secret.value : pubkey.value.trim();
+    if (!keyText) { setBadge("Needs key"); vnote.textContent = hmac ? `Enter the ${alg} secret to check the signature.` : `Paste the ${alg} public key (PEM) to check the signature.`; return; }
+    try {
+      let key;
+      if (hmac) {
+        const bytes = b64secret.checked ? b64uToBytes(keyText.trim()) : new TextEncoder().encode(keyText);
+        key = await crypto.subtle.importKey("raw", bytes, { name: "HMAC", hash: spec.hash }, false, ["verify"]);
+      } else {
+        const body = keyText.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+        if (/BEGIN (RSA )?PRIVATE KEY/.test(keyText)) throw new Error("That is a private key. Paste the public key instead.");
+        const der = Uint8Array.from(atob(body), (c) => c.charCodeAt(0));
+        const imp = spec.name === "ECDSA" ? { name: "ECDSA", namedCurve: spec.namedCurve } : { name: spec.name, hash: spec.hash };
+        key = await crypto.subtle.importKey("spki", der, imp, false, ["verify"]);
+      }
+      const data = new TextEncoder().encode(current.parts[0] + "." + current.parts[1]);
+      const sig = b64uToBytes(current.parts[2]);
+      const params = spec.name === "ECDSA" ? { name: "ECDSA", hash: spec.hash } : spec.name === "RSA-PSS" ? { name: "RSA-PSS", saltLength: spec.saltLength } : { name: spec.name };
+      const ok = await crypto.subtle.verify(params, key, sig, data);
+      if (seq !== vseq) return;
+      if (ok) { setBadge("Signature valid", "ok"); vnote.textContent = `The ${alg} signature matches this key.`; }
+      else { setBadge("Signature invalid", "err"); vnote.textContent = "The signature does not match. Wrong key, or the token was altered."; }
+    } catch (e) {
+      if (seq !== vseq) return;
+      setBadge("Key error", "warn");
+      vnote.textContent = e.message && !/^(DataError|OperationError)/.test(e.name) ? e.message : "The key could not be read. Check its format.";
+    }
+  }
+
+  async function loadSample() {
+    const now = Math.floor(Date.now() / 1000);
+    const header = { alg: "HS256", typ: "JWT" };
+    const payload = { sub: "1234567890", name: "Ada Lovelace", email: "ada@example.com", roles: ["admin", "editor"], iss: "https://auth.example.com", aud: "the-blackcat", iat: now - 600, exp: now + 3000 };
+    const enc = (o) => bytesToB64u(new TextEncoder().encode(JSON.stringify(o)));
+    const unsigned = enc(header) + "." + enc(payload);
+    const demoSecret = "blackcat-demo-secret";
+    let sig = "c2lnbmF0dXJl";
+    if (crypto?.subtle) {
+      const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(demoSecret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      sig = bytesToB64u(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(unsigned)));
+    }
+    input.value = unsigned + "." + sig;
+    secret.value = demoSecret;
+    b64secret.checked = false;
+    render();
+    TK.toast("Loaded a sample signed with “" + demoSecret + "”");
+  }
+
+  input.addEventListener("input", render);
+  [secret, b64secret, pubkey].forEach((el) => el.addEventListener("input", TK.debounce(verify, 120)));
+  $("sample").addEventListener("click", loadSample);
+  $("sample2").addEventListener("click", loadSample);
+  $("clear").addEventListener("click", () => { input.value = ""; secret.value = ""; pubkey.value = ""; render(); input.focus(); });
+  TK.key("mod+shift+l", "Load sample token", loadSample);
+  render();
+});
+</script>
 </body>
 </html>

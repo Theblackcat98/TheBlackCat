@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Text Studio: Readability metrics and Text Cleanup lab." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Text Studio · The BlackCat</title>
+<meta name="description" content="Text Studio: Readability metrics and Text Cleanup lab." />
   <meta property="og:site_name" content="The BlackCat" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Text Studio" />
@@ -12,281 +13,258 @@
   <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/text-studio/" />
   <link rel="icon" href="data:," />
   <title>Text Studio</title>
-  <style>
-    
-    
-    body {
-      font-family: "Outfit", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      margin: 0;
-      padding: 24px;
-      font-size: 15px;
-      line-height: 1.45;
-    }
-    h1 {
-      font-size: 1.75rem;
-      margin: 0 0 16px;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .tab {
-      padding: 8px 16px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .tab.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-    .layout {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    @media (min-width: 768px) {
-      .layout { flex-direction: row; }
-      .input-pane, .tools-pane { flex: 1; }
-    }
-    textarea {
-      width: 100%;
-      height: 400px;
-      padding: 12px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.9rem;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      resize: vertical;
-      box-sizing: border-box;
-    }
-    .tools-pane {
-      background: var(--surface);
-      padding: 24px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .metric {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .metric:last-child { border-bottom: none; }
-    .metric-val { font-family: "JetBrains Mono", monospace; }
-    button {
-      padding: 8px 16px;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      font-family: inherit;
-      margin: 4px;
-    }
-    button:hover { background: var(--accent-soft); }
-    .actions { margin-top: 16px; }
-  </style>
+  
 
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/text-studio/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/text-studio-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Text Studio", "description": "Readability metrics and a text cleanup lab for normalizing whitespace, quotes, case, and line breaks.", "url": "https://theblackcat98.github.io/TheBlackCat/text-studio/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/text-studio-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="text-studio"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="text-studio"></script>
+<style>
+  #text { min-height: min(62vh, 34rem); font: 400 1rem/1.7 var(--tk-sans); padding: 1rem 1.1rem; }
+  .meter { position: relative; height: .5rem; border-radius: 999px; background: linear-gradient(90deg, var(--danger), var(--warn) 45%, var(--ok)); opacity: .85; }
+  .meter i { position: absolute; top: 50%; width: .9rem; height: .9rem; border-radius: 50%; background: var(--tk-paper-2); border: 2px solid var(--tk-ink); transform: translate(-50%, -50%); transition: left .2s; }
+  .meter-labels { display: flex; justify-content: space-between; font: 500 .66rem/1 var(--tk-mono); color: var(--tk-ink-3); margin-top: .4rem; }
+  .group-title { margin: .2rem 0 .45rem; }
+  .words { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+  .words li { display: grid; grid-template-columns: 1fr auto; gap: .5rem; align-items: center; font-size: .86rem; position: relative; padding: .2rem .45rem; border-radius: 5px; overflow: hidden; }
+  .words li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--tk-accent-wash); z-index: 0; }
+  .words li > * { position: relative; }
+  .words b { font: 600 .78rem/1 var(--tk-mono); color: var(--tk-ink-3); }
+  .long { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+  .long li { font-size: .84rem; line-height: 1.45; color: var(--tk-ink-2); padding: .45rem .6rem; border-left: 3px solid var(--warn); background: var(--warn-bg); border-radius: 0 6px 6px 0; }
+  .long li b { color: var(--warn); font: 600 .72rem/1 var(--tk-mono); margin-right: .3rem; }
+  .sel-note { font: 500 .72rem/1.3 var(--tk-mono); color: var(--tk-accent); }
+</style>
 </head>
-<body>
+<body class="tk-body">
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-  <div class="layout">
-    <div class="input-pane">
-      <h1>Text Studio</h1>
-      <textarea id="text-input" aria-label="Text to analyze or transform" placeholder="Paste or type text here..."></textarea>
-      <div class="actions">
-        <button id="btn-undo" aria-label="Undo last change" disabled>Undo</button>
-        <button id="btn-copy" aria-label="Copy text">Copy</button>
-        <span id="copy-status" style="margin-left:8px;font-size:0.9rem;color:var(--muted);"></span>
-      </div>
+<main class="tk-page tk-page--wide">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Text Studio</h1>
+      <p class="tk-head__lede">Paste any text to count it, grade how readable it is, find the sentences that drag, and clean it up: change case, fix whitespace and quotes, sort and dedupe lines, or find and replace.</p>
     </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally · autosaved</span></div>
+  </header>
 
-    <div class="tools-pane">
-      <div class="tabs">
-        <button class="tab active" data-target="readability" aria-label="Readability tab">Readability</button>
-        <button class="tab" data-target="cleanup" aria-label="Cleanup tab">Cleanup</button>
+  <div class="tk-split tk-split--end" style="--tk-side-w: 24rem">
+    <section class="tk-panel tk-stack tk-stack--sm">
+      <div class="tk-row tk-row--between">
+        <h2 class="tk-label"><label for="text">Your text</label></h2>
+        <div class="tk-row">
+          <button class="tk-btn tk-btn--sm" type="button" id="undo" disabled>Undo</button>
+          <button class="tk-btn tk-btn--sm" type="button" id="redo" disabled>Redo</button>
+          <button class="tk-btn tk-btn--sm" type="button" id="sample">Sample</button>
+          <button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" id="clear">Clear</button>
+          <button class="tk-btn tk-btn--sm tk-btn--primary" type="button" id="copy">Copy</button>
+        </div>
+      </div>
+      <textarea id="text" class="tk-textarea" placeholder="Paste or type text here…"></textarea>
+      <div class="tk-row tk-row--between">
+        <span class="tk-note" id="summary"></span>
+        <span class="sel-note" id="sel-note"></span>
+      </div>
+    </section>
+
+    <aside class="tk-stack tk-sticky">
+      <div class="tk-seg tk-seg--block" id="tabs" aria-label="Panels">
+        <button type="button" data-value="stats">Stats</button>
+        <button type="button" data-value="read">Readability</button>
+        <button type="button" data-value="clean">Clean up</button>
       </div>
 
-      <div id="readability" class="panel active">
-        <h2>Metrics</h2>
-        <div class="metric"><span>Characters</span><span class="metric-val" id="m-chars">0</span></div>
-        <div class="metric"><span>Characters (no spaces)</span><span class="metric-val" id="m-chars-nospace">0</span></div>
-        <div class="metric"><span>Words</span><span class="metric-val" id="m-words">0</span></div>
-        <div class="metric"><span>Sentences</span><span class="metric-val" id="m-sentences">0</span></div>
-        <h2>Readability</h2>
-        <div class="metric"><span>Flesch Reading Ease</span><span class="metric-val" id="m-fre">—</span></div>
-        <div class="metric"><span>Flesch–Kincaid Grade</span><span class="metric-val" id="m-fk">—</span></div>
-        <div class="metric"><span>SMOG Index</span><span class="metric-val" id="m-smog">—</span></div>
-      </div>
+      <section class="tk-panel tk-stack" data-panel="stats">
+        <div class="tk-stats" id="stats" style="--tk-stat-min: 6.8rem"></div>
+        <div>
+          <p class="tk-label group-title">Most used words</p>
+          <ol class="words" id="top"></ol>
+        </div>
+      </section>
 
-      <div id="cleanup" class="panel">
-        <h2>Transforms</h2>
-        <button data-action="upper" aria-label="Convert to Uppercase">UPPERCASE</button>
-        <button data-action="lower" aria-label="Convert to Lowercase">lowercase</button>
-        <button data-action="title" aria-label="Convert to Title Case">Title Case</button>
-        <button data-action="trim" aria-label="Trim whitespace">Trim Whitespace</button>
-        <button data-action="remove-blank" aria-label="Remove blank lines">Remove Blank Lines</button>
-      </div>
-    </div>
+      <section class="tk-panel tk-stack" data-panel="read" hidden>
+        <div>
+          <div class="tk-row tk-row--between"><p class="tk-label">Flesch reading ease</p><span class="tk-badge" id="fre-band">—</span></div>
+          <p class="tk-stat__value" id="fre" style="margin:.35rem 0 .55rem;font-size:1.8rem">—</p>
+          <div class="meter" aria-hidden="true"><i id="fre-dot" style="left:50%"></i></div>
+          <div class="meter-labels"><span>Hard</span><span>Plain English</span><span>Easy</span></div>
+        </div>
+        <div class="tk-stats" id="grades" style="--tk-stat-min: 6.8rem"></div>
+        <div>
+          <p class="tk-label group-title">Longest sentences</p>
+          <ol class="long" id="long"></ol>
+        </div>
+        <p class="tk-note">Grades are US school levels from standard formulas with estimated syllables; treat them as a guide, not a verdict.</p>
+      </section>
+
+      <section class="tk-panel tk-stack" data-panel="clean" hidden>
+        <p class="tk-note" id="scope-note">Transforms apply to the whole text, or only to your selection if you have one.</p>
+        <div><p class="tk-label group-title">Case</p><div class="tk-chips">
+          <button class="tk-chip" type="button" data-act="upper">UPPER</button><button class="tk-chip" type="button" data-act="lower">lower</button><button class="tk-chip" type="button" data-act="title">Title Case</button><button class="tk-chip" type="button" data-act="sentence">Sentence case</button><button class="tk-chip tk-chip--mono" type="button" data-act="camel">camelCase</button><button class="tk-chip tk-chip--mono" type="button" data-act="snake">snake_case</button><button class="tk-chip tk-chip--mono" type="button" data-act="kebab">kebab-case</button></div></div>
+        <div><p class="tk-label group-title">Whitespace</p><div class="tk-chips">
+          <button class="tk-chip" type="button" data-act="trimlines">Trim lines</button><button class="tk-chip" type="button" data-act="collapse">Collapse spaces</button><button class="tk-chip" type="button" data-act="noblank">Remove blank lines</button><button class="tk-chip" type="button" data-act="unwrap">Join wrapped lines</button><button class="tk-chip" type="button" data-act="tabs">Tabs → spaces</button></div></div>
+        <div><p class="tk-label group-title">Lines</p><div class="tk-chips">
+          <button class="tk-chip" type="button" data-act="sort">Sort A→Z</button><button class="tk-chip" type="button" data-act="sortr">Sort Z→A</button><button class="tk-chip" type="button" data-act="reverse">Reverse</button><button class="tk-chip" type="button" data-act="dedupe">Remove duplicates</button><button class="tk-chip" type="button" data-act="number">Number lines</button></div></div>
+        <div><p class="tk-label group-title">Punctuation</p><div class="tk-chips">
+          <button class="tk-chip" type="button" data-act="straight">Smart → straight quotes</button><button class="tk-chip" type="button" data-act="smart">Straight → smart quotes</button><button class="tk-chip" type="button" data-act="dashes">-- → —</button><button class="tk-chip" type="button" data-act="strip">Strip HTML tags</button></div></div>
+        <hr class="tk-divider">
+        <div class="tk-stack tk-stack--sm">
+          <p class="tk-label">Find and replace</p>
+          <input id="find" class="tk-input" placeholder="Find" aria-label="Find" spellcheck="false">
+          <input id="repl" class="tk-input" placeholder="Replace with" aria-label="Replace with" spellcheck="false">
+          <div class="tk-row tk-row--between">
+            <div class="tk-row"><label class="tk-check"><input type="checkbox" id="f-case"> Match case</label><label class="tk-check"><input type="checkbox" id="f-re"> Regex</label></div>
+            <button class="tk-btn tk-btn--sm tk-btn--primary" type="button" id="replace-all">Replace all</button>
+          </div>
+          <span class="tk-note" id="find-count"></span>
+        </div>
+      </section>
+    </aside>
   </div>
+</main>
 
-  <script>
-    const input = document.getElementById("text-input");
-    const undoBtn = document.getElementById("btn-undo");
-    const copyBtn = document.getElementById("btn-copy");
-    const copyStatus = document.getElementById("copy-status");
-    const tabs = document.querySelectorAll(".tab");
-    const panels = document.querySelectorAll(".panel");
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const ta = $("text"), esc = TK.esc;
+  const SAMPLE = `The BlackCat is a personal library that lives in plain text. Every bookmark, note and project is a Markdown file, and the website you are reading is only one way of looking at them.\n\nBecause the archive is just files in a Git repository, it can be searched, versioned, backed up and edited by people and agents alike. Nothing depends on a database, and if the website were thrown away tomorrow the library would still be perfectly readable.\n\nThat decision, which was made early and has been defended stubbornly ever since against every temptation to add a clever content management system with its own proprietary storage format and its own opinions about how knowledge ought to be organised, is the reason the archive has stayed simple.`;
 
-    let history = [];
+  // ---------- History ----------
+  let hist = [], future = [];
+  const push = (prev) => { hist.push(prev); if (hist.length > 50) hist.shift(); future = []; syncHist(); };
+  const syncHist = () => { $("undo").disabled = !hist.length; $("redo").disabled = !future.length; };
+  let typingSnap = null;
+  ta.addEventListener("beforeinput", () => { if (typingSnap === null) { typingSnap = ta.value; } });
+  ta.addEventListener("input", TK.debounce(() => { if (typingSnap !== null && typingSnap !== ta.value) push(typingSnap); typingSnap = null; }, 600));
+  const setText = (v, label) => { if (v === ta.value) { TK.toast("No change", { tone: "warn" }); return; } push(ta.value); ta.value = v; update(); if (label) TK.toast(label); };
+  $("undo").addEventListener("click", () => { if (!hist.length) return; future.push(ta.value); ta.value = hist.pop(); syncHist(); update(); });
+  $("redo").addEventListener("click", () => { if (!future.length) return; hist.push(ta.value); ta.value = future.pop(); syncHist(); update(); });
 
-    function saveState() {
-      const val = input.value;
-      if (history.length === 0 || history[history.length - 1] !== val) {
-        history.push(val);
-        if (history.length > 20) history.shift();
-        undoBtn.disabled = history.length <= 1;
-        try { localStorage.setItem("ts-text", val); } catch(e){}
-      }
+  // ---------- Analysis ----------
+  const syll = (word) => {
+    const w = word.toLowerCase().replace(/[^a-z]/g, "");
+    if (!w) return 0; if (w.length <= 3) return 1;
+    let c = (w.match(/[aeiouy]+/g) || []).length;
+    if (w.endsWith("e") && !/[^aeiouy]le$/.test(w)) c -= 1;
+    if (/(?:es|ed)$/.test(w) && !/[td]ed$|[sxz]es$|[cs]hes$/.test(w)) c -= 0;
+    return Math.max(1, c);
+  };
+  const band = (s) => s >= 90 ? ["Very easy", "ok"] : s >= 80 ? ["Easy", "ok"] : s >= 70 ? ["Fairly easy", "ok"] : s >= 60 ? ["Plain English", "ok"] : s >= 50 ? ["Fairly difficult", "warn"] : s >= 30 ? ["Difficult", "warn"] : ["Very difficult", "err"];
+  const STOP = new Set("a an and are as at be but by for from has have he her his i if in into is it its of on or our she so than that the their them then there these they this to was we were what when which who will with you your not no do does did can could would should been being also just only very more most such about over after before".split(" "));
+  const dur = (min) => min < 1 ? `${Math.max(1, Math.round(min * 60))} s` : `${Math.round(min)} min`;
+  const stat = (l, v, h) => `<div class="tk-stat"><span class="tk-stat__label">${l}</span><span class="tk-stat__value">${v}</span>${h ? `<span class="tk-stat__hint">${h}</span>` : ""}</div>`;
+
+  function update() {
+    const text = ta.value;
+    TK.store.set("text", text);
+    const words = text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
+    const sentences = text.split(/(?<=[.!?…])\s+|\n{2,}/).map((s) => s.trim()).filter((s) => /[\p{L}\p{N}]/u.test(s));
+    const paras = text.split(/\n\s*\n/).filter((p) => p.trim()).length;
+    const lines = text ? text.split("\n").length : 0;
+    const letters = words.join("").length;
+    $("summary").textContent = text ? `${words.length.toLocaleString()} words · ${text.length.toLocaleString()} characters · ${dur(words.length / 238)} read` : "Empty";
+    $("stats").innerHTML =
+      stat("Words", words.length.toLocaleString()) + stat("Characters", text.length.toLocaleString(), `${text.replace(/\s/g, "").length.toLocaleString()} without spaces`) +
+      stat("Sentences", sentences.length) + stat("Paragraphs", paras) + stat("Lines", lines) +
+      stat("Avg word", words.length ? (letters / words.length).toFixed(1) : "—", "letters") +
+      stat("Reading", words.length ? dur(words.length / 238) : "—", "at 238 wpm") + stat("Speaking", words.length ? dur(words.length / 150) : "—", "at 150 wpm");
+    // Top words
+    const freq = new Map();
+    words.forEach((w) => { const k = w.toLowerCase(); if (k.length > 2 && !STOP.has(k)) freq.set(k, (freq.get(k) || 0) + 1); });
+    const top = [...freq].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+    const max = top[0]?.[1] || 1;
+    $("top").innerHTML = top.length ? top.map(([w, n]) => `<li style="--w:${(n / max) * 100}%"><span>${esc(w)}</span><b>${n}</b></li>`).join("") : '<li class="tk-note">Add some text to see word frequency.</li>';
+    // Readability
+    let syl = 0, poly = 0;
+    words.forEach((w) => { const s = syll(w); syl += s; if (s >= 3) poly++; });
+    const W = words.length, S = Math.max(1, sentences.length);
+    if (W < 3) {
+      $("fre").textContent = "—"; $("fre-band").textContent = "Need more text"; $("fre-band").className = "tk-badge"; $("fre-dot").style.left = "50%";
+      $("grades").innerHTML = ""; $("long").innerHTML = '<li style="border:0;background:none;padding:0">Write a few sentences to grade them.</li>';
+    } else {
+      const fre = 206.835 - 1.015 * (W / S) - 84.6 * (syl / W);
+      const fk = Math.max(0, 0.39 * (W / S) + 11.8 * (syl / W) - 15.59);
+      const smog = 1.043 * Math.sqrt(poly * (30 / S)) + 3.1291;
+      const cli = 0.0588 * (letters / W * 100) - 0.296 * (S / W * 100) - 15.8;
+      const ari = 4.71 * (letters / W) + 0.5 * (W / S) - 21.43;
+      const [b, tone] = band(fre);
+      $("fre").textContent = fre.toFixed(0);
+      $("fre-band").textContent = b; $("fre-band").className = "tk-badge tk-badge--" + tone;
+      $("fre-dot").style.left = Math.max(2, Math.min(98, fre)) + "%";
+      const g = (v) => Math.max(0, v).toFixed(1);
+      $("grades").innerHTML = stat("FK grade", g(fk)) + stat("SMOG", g(smog)) + stat("Coleman–Liau", g(cli)) + stat("ARI", g(ari)) + stat("Words / sentence", (W / S).toFixed(1)) + stat("Complex words", Math.round(poly / W * 100) + "%", "3+ syllables");
+      const long = sentences.map((s) => ({ s, n: (s.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length })).filter((x) => x.n >= 25).sort((a, b) => b.n - a.n).slice(0, 4);
+      $("long").innerHTML = long.length ? long.map((x) => `<li><b>${x.n} words</b>${esc(x.s.length > 220 ? x.s.slice(0, 220) + "…" : x.s)}</li>`).join("") : '<li style="border-left-color:var(--ok);background:var(--good-wash)">No sentence runs past 25 words. Nice.</li>';
     }
+    findCount();
+  }
 
-    function loadState() {
-      try {
-        const saved = localStorage.getItem("ts-text");
-        if (saved !== null) {
-          input.value = saved;
-          saveState();
-        }
-      } catch(e){}
-    }
+  // ---------- Transforms ----------
+  const words = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1 $2").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const SMALL = new Set("a an and as at but by for in nor of on or so the to up yet via".split(" "));
+  const ACT = {
+    upper: [(s) => s.toUpperCase(), "UPPERCASE"], lower: [(s) => s.toLowerCase(), "lowercase"],
+    title: [(s) => s.toLowerCase().replace(/[\p{L}\p{N}][\p{L}\p{N}'’]*/gu, (w, i) => (i > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1))), "Title Case"],
+    sentence: [(s) => s.toLowerCase().replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()), "Sentence case"],
+    camel: [(s) => s.split("\n").map((l) => words(l).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase())).join("")).join("\n"), "camelCase"],
+    snake: [(s) => s.split("\n").map((l) => words(l).map((w) => w.toLowerCase()).join("_")).join("\n"), "snake_case"],
+    kebab: [(s) => s.split("\n").map((l) => words(l).map((w) => w.toLowerCase()).join("-")).join("\n"), "kebab-case"],
+    trimlines: [(s) => s.split("\n").map((l) => l.trim()).join("\n").trim(), "Trimmed every line"],
+    collapse: [(s) => s.replace(/[ \t ]{2,}/g, " "), "Collapsed repeated spaces"],
+    noblank: [(s) => s.split("\n").filter((l) => l.trim()).join("\n"), "Removed blank lines"],
+    unwrap: [(s) => s.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ")).join("\n\n"), "Joined wrapped lines"],
+    tabs: [(s) => s.replace(/\t/g, "  "), "Tabs → two spaces"],
+    sort: [(s) => s.split("\n").sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })).join("\n"), "Sorted A→Z"],
+    sortr: [(s) => s.split("\n").sort((a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: "base" })).join("\n"), "Sorted Z→A"],
+    reverse: [(s) => s.split("\n").reverse().join("\n"), "Reversed lines"],
+    dedupe: [(s) => [...new Set(s.split("\n"))].join("\n"), "Removed duplicate lines"],
+    number: [(s) => { const l = s.split("\n"); const w = String(l.length).length; return l.map((x, i) => String(i + 1).padStart(w, " ") + ". " + x).join("\n"); }, "Numbered lines"],
+    straight: [(s) => s.replace(/[‘’‚‛]/g, "'").replace(/[“”„‟]/g, '"'), "Straightened quotes"],
+    smart: [(s) => s.replace(/(^|[\s(\[{"“‘-])'/g, "$1‘").replace(/'/g, "’").replace(/(^|[\s(\[{‘-])"/g, "$1“").replace(/"/g, "”"), "Curled quotes"],
+    dashes: [(s) => s.replace(/ -- /g, " — ").replace(/--/g, "—"), "Converted double hyphens"],
+    strip: [(s) => new DOMParser().parseFromString(s, "text/html").body.textContent || "", "Stripped HTML tags"],
+  };
+  document.querySelector('[data-panel="clean"]').addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const [fn, label] = ACT[b.dataset.act];
+    const { selectionStart: a, selectionEnd: z, value } = ta;
+    if (!value) { TK.toast("Add some text first", { tone: "warn" }); return; }
+    if (z > a) { setText(value.slice(0, a) + fn(value.slice(a, z)) + value.slice(z), label + " · selection"); ta.setSelectionRange(a, a + fn(value.slice(a, z)).length); }
+    else setText(fn(value), label);
+  });
+  const selNote = () => { const n = ta.selectionEnd - ta.selectionStart; $("sel-note").textContent = n > 0 ? `${n} selected · transforms apply to the selection` : ""; };
+  ["select", "keyup", "mouseup"].forEach((ev) => ta.addEventListener(ev, selNote));
 
-    function countSyllables(word) {
-      const w = word.toLowerCase().replace(/[^a-z]/g, '');
-      if (!w) return 0;
-      if (w.length <= 3) return 1;
-      let count = (w.match(/[aeiouy]+/g) || []).length;
-      // Trailing silent 'e' adds no syllable, except consonant + "le" ("table").
-      if (w.endsWith('e') && !/[^aeiouy]le$/.test(w)) count -= 1;
-      return Math.max(1, count);
-    }
+  // ---------- Find & replace ----------
+  const finder = () => {
+    const f = $("find").value; if (!f) return null;
+    try { return new RegExp($("f-re").checked ? f : f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g" + ($("f-case").checked ? "" : "i")); }
+    catch (e) { return e; }
+  };
+  function findCount() {
+    const re = finder(), out = $("find-count");
+    if (!re) { out.textContent = ""; return; }
+    if (re instanceof Error) { out.textContent = "Invalid regex: " + re.message; return; }
+    const n = (ta.value.match(re) || []).length; out.textContent = n ? `${n} match${n === 1 ? "" : "es"}` : "No matches";
+  }
+  ["find", "f-case", "f-re"].forEach((id) => $(id).addEventListener("input", findCount));
+  $("replace-all").addEventListener("click", () => {
+    const re = finder(); if (!re || re instanceof Error) return;
+    const n = (ta.value.match(re) || []).length; if (!n) { TK.toast("No matches", { tone: "warn" }); return; }
+    setText(ta.value.replace(re, $("f-re").checked ? $("repl").value : () => $("repl").value), `Replaced ${n} match${n === 1 ? "" : "es"}`);
+  });
 
-    function fleschBand(score) {
-      if (score >= 90) return "Very easy";
-      if (score >= 80) return "Easy";
-      if (score >= 70) return "Fairly easy";
-      if (score >= 60) return "Standard";
-      if (score >= 50) return "Fairly difficult";
-      if (score >= 30) return "Difficult";
-      return "Very confusing";
-    }
-
-    function updateMetrics() {
-      const text = input.value;
-      document.getElementById("m-chars").textContent = text.length;
-      document.getElementById("m-chars-nospace").textContent = text.replace(/\s/g, '').length;
-      const tokens = text.trim() ? text.trim().split(/\s+/) : [];
-      const words = tokens.length;
-      document.getElementById("m-words").textContent = words;
-      const sentences = text.trim() ? text.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
-      document.getElementById("m-sentences").textContent = sentences;
-
-      const freEl = document.getElementById("m-fre");
-      const fkEl = document.getElementById("m-fk");
-      const smogEl = document.getElementById("m-smog");
-      let syllables = 0, polysyllables = 0;
-      tokens.forEach(tok => {
-        const s = countSyllables(tok);
-        syllables += s;
-        if (s >= 3) polysyllables++;
-      });
-      if (!words || !sentences || !syllables) {
-        freEl.textContent = "—";
-        fkEl.textContent = "—";
-        smogEl.textContent = "—";
-        return;
-      }
-      const wordsPerSentence = words / sentences;
-      const syllablesPerWord = syllables / words;
-      const fre = 206.835 - 1.015 * wordsPerSentence - 84.6 * syllablesPerWord;
-      const fk = Math.max(0, 0.39 * wordsPerSentence + 11.8 * syllablesPerWord - 15.59);
-      const smog = 1.043 * Math.sqrt(polysyllables * (30 / sentences)) + 3.1291;
-      freEl.textContent = fre.toFixed(1) + " · " + fleschBand(fre);
-      fkEl.textContent = fk.toFixed(1);
-      smogEl.textContent = smog.toFixed(1);
-    }
-
-    input.addEventListener("input", () => {
-      updateMetrics();
-      saveState();
-    });
-
-    undoBtn.addEventListener("click", () => {
-      if (history.length > 1) {
-        history.pop();
-        input.value = history[history.length - 1];
-        try { localStorage.setItem("ts-text", input.value); } catch(e){}
-        updateMetrics();
-        undoBtn.disabled = history.length <= 1;
-      }
-    });
-
-    copyBtn.addEventListener("click", () => {
-      navigator.clipboard.writeText(input.value).then(() => {
-        copyStatus.textContent = "Copied!";
-        setTimeout(() => copyStatus.textContent = "", 2000);
-      });
-    });
-
-    tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        tabs.forEach(t => t.classList.remove("active"));
-        panels.forEach(p => p.classList.remove("active"));
-        tab.classList.add("active");
-        document.getElementById(tab.dataset.target).classList.add("active");
-      });
-    });
-
-    document.getElementById("cleanup").addEventListener("click", (e) => {
-      const action = e.target.dataset.action;
-      if (!action) return;
-      let val = input.value;
-      if (!val) return;
-
-      if (action === "upper") val = val.toUpperCase();
-      if (action === "lower") val = val.toLowerCase();
-      if (action === "title") {
-        val = val.toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-      }
-      if (action === "trim") val = val.trim();
-      if (action === "remove-blank") val = val.split('\n').filter(l => l.trim().length > 0).join('\n');
-
-      input.value = val;
-      updateMetrics();
-      saveState();
-    });
-
-    loadState();
-    updateMetrics();
-    saveState();
-  </script>
+  // ---------- Wiring ----------
+  TK.seg("#tabs", { panels: document.querySelector("aside"), key: "tab" });
+  ta.addEventListener("input", TK.debounce(update, 80));
+  $("copy").addEventListener("click", (e) => TK.copy(ta.value, e.currentTarget, "text"));
+  $("sample").addEventListener("click", () => setText(SAMPLE, "Sample loaded"));
+  $("clear").addEventListener("click", () => { if (ta.value) setText("", "Cleared · Undo brings it back"); ta.focus(); });
+  TK.key("mod+z", "Undo a transform", () => $("undo").click(), { inFields: false });
+  TK.key("mod+shift+z", "Redo", () => $("redo").click());
+  ta.value = TK.store.get("text", SAMPLE);
+  update();
+});
+</script>
 </body>
 </html>

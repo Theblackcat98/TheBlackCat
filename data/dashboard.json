@@ -1,14 +1,14 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-02",
  "scope": "public, non-fork, non-archived owner repositories; todos = open GitHub Issues",
  "private_skipped": 0,
  "summary": {
   "repos": 30,
-  "open_issues": 151,
-  "open_prs": 63,
+  "open_issues": 150,
+  "open_prs": 62,
   "avg_health": 84,
   "missing_description": 1,
-  "missing_license": 23,
+  "missing_license": 22,
   "missing_readme": 1
  },
  "repos": [
@@ -1037,77 +1037,6 @@
    ]
   },
   {
-   "name": "opencode-plugins",
-   "url": "https://github.com/Theblackcat98/opencode-plugins",
-   "description": "OpenCode V2 plugins: goal mode, session handoff, and OpenCode Go usage in the sidebar",
-   "topics": [
-    "agent",
-    "opencode",
-    "plugin",
-    "typescript"
-   ],
-   "language": "TypeScript",
-   "license": null,
-   "stars": 0,
-   "pushed_at": "2026-11-30",
-   "health": 83,
-   "missing": [
-    "license"
-   ],
-   "issues": [
-    {
-     "number": 8,
-     "title": "Idea: one command to link all plugins into OpenCode",
-     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/8",
-     "labels": []
-    },
-    {
-     "number": 7,
-     "title": "Add screenshots of the TUI pieces",
-     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/7",
-     "labels": []
-    },
-    {
-     "number": 6,
-     "title": "Commit a lockfile and pin @opentui/* and solid-js ranges",
-     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/6",
-     "labels": []
-    },
-    {
-     "number": 5,
-     "title": "Add CI for typecheck and bun test",
-     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/5",
-     "labels": []
-    },
-    {
-     "number": 4,
-     "title": "Add a LICENSE",
-     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/4",
-     "labels": []
-    },
-    {
-     "number": 1,
-     "title": "goal mode: support decision models as the completion verifier",
-     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/1",
-     "labels": [
-      "suggestion"
-     ]
-    }
-   ],
-   "prs": [
-    {
-     "number": 3,
-     "title": "Document that goal --check runs through the shell",
-     "url": "https://github.com/Theblackcat98/opencode-plugins/pull/3"
-    },
-    {
-     "number": 2,
-     "title": "Swarm: many agents on one task over a shared board",
-     "url": "https://github.com/Theblackcat98/opencode-plugins/pull/2"
-    }
-   ]
-  },
-  {
    "name": "TheBlackCat",
    "url": "https://github.com/Theblackcat98/TheBlackCat",
    "description": "Personal, Git-native knowledge library \u2014 a Markdown archive with a Hugo static site as the view.",
@@ -1120,7 +1049,7 @@
    "language": "HTML",
    "license": null,
    "stars": 1,
-   "pushed_at": "2026-11-30",
+   "pushed_at": "2026-12-01",
    "health": 83,
    "missing": [
     "license"
@@ -1155,17 +1084,14 @@
      "title": "Add a LICENSE",
      "url": "https://github.com/Theblackcat98/TheBlackCat/issues/47",
      "labels": []
-    },
-    {
-     "number": 45,
-     "title": "Link check: dead links in the library",
-     "url": "https://github.com/Theblackcat98/TheBlackCat/issues/45",
-     "labels": [
-      "maintenance"
-     ]
     }
    ],
    "prs": [
+    {
+     "number": 53,
+     "title": "Workshop v2: one shell and component kit for all 30 tools",
+     "url": "https://github.com/Theblackcat98/TheBlackCat/pull/53"
+    },
     {
      "number": 52,
      "title": "Fix closure and swallowed-error bugs in the screenshot scripts",
@@ -1470,6 +1396,64 @@
    ]
   },
   {
+   "name": "opencode-plugins",
+   "url": "https://github.com/Theblackcat98/opencode-plugins",
+   "description": "OpenCode V2 plugins: goal mode, session handoff, and OpenCode Go usage in the sidebar",
+   "topics": [
+    "agent",
+    "opencode",
+    "plugin",
+    "typescript"
+   ],
+   "language": "TypeScript",
+   "license": "MIT",
+   "stars": 0,
+   "pushed_at": "2026-12-01",
+   "health": 100,
+   "missing": [],
+   "issues": [
+    {
+     "number": 8,
+     "title": "Idea: one command to link all plugins into OpenCode",
+     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/8",
+     "labels": []
+    },
+    {
+     "number": 7,
+     "title": "Add screenshots of the TUI pieces",
+     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/7",
+     "labels": []
+    },
+    {
+     "number": 6,
+     "title": "Commit a lockfile and pin @opentui/* and solid-js ranges",
+     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/6",
+     "labels": []
+    },
+    {
+     "number": 5,
+     "title": "Add CI for typecheck and bun test",
+     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/5",
+     "labels": []
+    },
+    {
+     "number": 4,
+     "title": "Add a LICENSE",
+     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/4",
+     "labels": []
+    },
+    {
+     "number": 1,
+     "title": "goal mode: support decision models as the completion verifier",
+     "url": "https://github.com/Theblackcat98/opencode-plugins/issues/1",
+     "labels": [
+      "suggestion"
+     ]
+    }
+   ],
+   "prs": []
+  },
+  {
    "name": "Online-Tools",
    "url": "https://github.com/Theblackcat98/Online-Tools",
    "description": "Small collection of browser-based utilities hosted on GitHub Pages.",
@@ -1657,7 +1641,7 @@
    "language": "HTML",
    "license": null,
    "stars": 1,
-   "pushed_at": "2026-11-30",
+   "pushed_at": "2026-12-01",
    "health": 83,
    "missing": [
     "license"

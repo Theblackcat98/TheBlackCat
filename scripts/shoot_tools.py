@@ -16,6 +16,7 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 reg = yaml.safe_load(open("data/tools.yaml", encoding="utf-8"))
 only = set(sys.argv[1:])
+failures = []
 tools = [t for t in reg["tools"] if not only or t["id"] in only]
 
 PORT = int(os.environ.get("PORT", "8129"))
@@ -62,8 +63,11 @@ with tempfile.TemporaryDirectory() as tmp:
                     except Exception:
                         try:
                             page.goto(target, wait_until="domcontentloaded", timeout=5000)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            # Don't screenshot whatever the previous page was.
+                            print(f"FAILED {tid}-{scheme}: could not load {target}: {exc}", file=sys.stderr)
+                            failures.append(f"{tid}-{scheme}")
+                            continue
                     page.evaluate(
                         f"document.documentElement.dataset.theme = '{scheme}'; "
                         f"document.documentElement.classList.toggle('dark', '{scheme}' === 'dark'); "
@@ -78,4 +82,7 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         srv.terminate()
         srv.wait()
-print(f"done: {len(tools) * 2} thumbnails in static/toolkit/thumbs/")
+print(f"done: {len(tools) * 2 - len(failures)} thumbnails in static/toolkit/thumbs/")
+if failures:
+    print("failed: " + ", ".join(failures), file=sys.stderr)
+    sys.exit(1)

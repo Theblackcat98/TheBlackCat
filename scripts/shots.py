@@ -32,8 +32,8 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={"width": vp[0], "height": vp[1]}, color_scheme=scheme, device_scale_factor=1 if tag == "d" else 2)
         pg = ctx.new_page()
         errs = []
-        pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)))
+        pg.on("console", lambda m, errs=errs: errs.append(m.text) if m.type == "error" else None)
         for name, path in PAGES.items():
             if tag == "m" and scheme == "dark" and name not in ("home", "chapter", "library"):
                 continue

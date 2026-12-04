@@ -314,18 +314,31 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/data-format-workbench/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/data-format-workbench-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Data Format Workbench", "description": "JSON, YAML and TOML format converter and interactive tree viewer.", "url": "https://theblackcat98.github.io/TheBlackCat/data-format-workbench/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/data-format-workbench-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="data-format-workbench"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="data-format-workbench"></script>
+<style data-tk-v2>
+body { height: auto !important; min-height: 100vh; }
+.dfw-frame { height: min(78vh, 56rem); min-height: 30rem; margin-bottom: 2.5rem !important; padding-left: 0 !important; padding-right: 0 !important; max-width: 1440px !important; width: calc(100% - 2 * clamp(1rem, 3vw, 2rem)) !important; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.dfw-file { display: inline-flex; align-items: center; padding: .35rem .75rem; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 .82rem/1.2 var(--ui-font); cursor: pointer; white-space: nowrap; }
+.dfw-file:hover { border-color: var(--accent); color: var(--accent); }
+#file-upload:focus-visible + .dfw-file, .dfw-file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) { .dfw-frame { height: auto; } }
+</style>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
 
-<header>
-  <h1>Data Format Workbench</h1>
-  <span class="header-note" id="lib-status">Loading libraries…</span>
-</header>
+<div class="tk-page tk-page--head tk-page--wide">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Data Format Workbench</h1>
+      <p class="tk-head__lede">Convert between JSON, YAML and TOML, validate and pretty-print, explore the result as a collapsible tree, and query it with JSONPath.</p>
+    </div>
+    <div class="tk-head__aside"><span class="header-note" id="lib-status">Loading libraries…</span></div>
+  </header>
+</div>
 
-<div class="container" id="container">
+<div class="container tk-frame tk-frame--wide dfw-frame" id="container">
   <!-- Input Pane -->
   <div class="pane" id="input-pane" style="flex: 1;">
     <div class="pane-header">
@@ -336,8 +349,8 @@
         <option value="yaml">YAML</option>
         <option value="toml">TOML</option>
       </select>
-      <label for="file-upload" class="sr-only">Upload file</label>
-      <input type="file" id="file-upload" aria-label="Upload file" accept=".json,.yaml,.yml,.toml,text/plain" />
+      <label for="file-upload" class="dfw-file">Open file…</label>
+      <input type="file" id="file-upload" class="sr-only" accept=".json,.yaml,.yml,.toml,text/plain" />
       <span class="spacer" style="font-size:0.875rem; color:var(--muted);" id="detected-format">Waiting for input…</span>
     </div>
     <div class="toolbar">
@@ -381,7 +394,7 @@
       <span class="query-status" id="query-status" aria-live="polite"></span>
     </div>
     <div id="output-error" class="error-bar" role="alert"></div>
-    <div class="pane-content">
+    <div class="pane-content" tabindex="0" aria-label="Output">
       <div id="tree-container" class="tree-view"></div>
       <textarea id="output-editor" aria-label="Output data" readonly style="display:none; background:var(--surface-2);" spellcheck="false"></textarea>
     </div>

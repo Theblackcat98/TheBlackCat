@@ -32,6 +32,7 @@ cats = {c["id"]: c for c in reg.get("categories") or []}
 tools = reg.get("tools") or []
 tool_ids = {t["id"] for t in tools}
 KINDS = {"app", "utility", "exhibit"}
+APP_SHELL = {"mermaid-viewer"}  # full-height editors that keep their own app bar
 
 for t in tools:
     tid = t.get("id", "<missing>")
@@ -75,6 +76,12 @@ for t in tools:
                 err(f"{tid}: {html_path} does not load toolkit.css")
             if f'data-tool="{tid}"' not in txt or "toolkit/toolkit.js" not in txt:
                 err(f"{tid}: {html_path} does not load toolkit.js with data-tool=\"{tid}\"")
+            # Workshop shell: every tool (not exhibits) opens with the shared .tk-head
+            # header. mermaid-viewer is a full-height editor with its own app bar.
+            if t.get("kind") != "exhibit" and tid not in APP_SHELL and 'class="tk-head"' not in txt:
+                err(f"{tid}: {html_path} is missing the shared <header class=\"tk-head\"> (see docs/DESIGN.md, Workshop)")
+            if re.search(r"toolkit\.(css|js)\?v=1\b", txt):
+                err(f"{tid}: {html_path} still loads toolkit ?v=1; bump to the current ?v=2")
             if "../tools/" not in txt:
                 err(f"{tid}: {html_path} is missing no-JS fallback link to ../tools/")
             if t.get("kind") != "exhibit" and re.search(r'<link[^>]*fonts\.googleapis\.com', txt, re.I):

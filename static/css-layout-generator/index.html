@@ -1,39 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>CSS Layout Generator</title>
-    <style>
-    
-    
-        * { box-sizing: border-box; }
-        body { font-family: var(--ui-font); font-size: 15px; line-height: 1.45; margin: 0; padding: 0; display: flex; height: 100vh; flex-direction: column; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
-        header { padding: 1rem 2rem; background: var(--panel); border-bottom: 1px solid var(--line); }
-        .main { display: flex; flex: 1; overflow: hidden; }
-        .sidebar { width: 300px; padding: 1rem; background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; }
-        .canvas-area { flex: 1; padding: 2rem; background: var(--bg); display: flex; align-items: center; justify-content: center; }
-        .code-area { width: 300px; padding: 1rem; background: var(--panel); color: var(--ink); border-left: 1px solid var(--line); overflow-y: auto; font-family: var(--mono-font); }
-        #container { background: var(--panel2); width: 100%; height: 100%; border: 2px dashed var(--line2); border-radius: 14px; box-sizing: border-box; }
-        .item { background: #0066cc; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 1px solid rgba(255,255,255,0.5); font-size: 1.5rem; }
-        .control-group { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-        label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.78rem; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
-        select, input { width: 100%; padding: 0.45rem 0.6rem; box-sizing: border-box; background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 14px; }
-        button { padding: 0.55rem 1rem; background: var(--acc); color: var(--acc-ink); border: 1px solid var(--acc); border-radius: 9px; cursor: pointer; width: 100%; margin-bottom: 0.5rem; font: inherit; font-size: 13.5px; font-weight: 600; }
-        button:hover { background: var(--acc-strong); border-color: var(--acc-strong); }
-        pre { margin: 0; white-space: pre-wrap; font-size: 0.85rem; }
-        :focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
-        @media (max-width: 720px) {
-            body { height: auto; min-height: 100vh; }
-            .main { flex-direction: column; overflow: visible; }
-            .sidebar { width: auto; border-right: none; border-bottom: 1px solid var(--line); overflow-y: visible; }
-            .canvas-area { min-height: 320px; padding: 1rem; }
-            #container { min-height: 280px; }
-            .code-area { width: auto; border-left: none; border-top: 1px solid var(--line); overflow-y: visible; }
-        }
-    </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CSS Layout Generator · The BlackCat</title>
 <meta name="description" content="A visual builder that outputs clean CSS Grid or Flexbox code for complex layouts.">
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/css-layout-generator/">
 <meta property="og:title" content="CSS Layout Generator · The BlackCat">
@@ -41,201 +12,261 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/css-layout-generator/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/css-layout-generator-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "CSS Layout Generator", "description": "A visual builder that outputs clean CSS Grid or Flexbox code for complex layouts.", "url": "https://theblackcat98.github.io/TheBlackCat/css-layout-generator/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/css-layout-generator-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="css-layout-generator"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="css-layout-generator"></script>
+<style>
+  .stage-wrap {
+    padding: 1rem;
+    border-radius: 12px;
+    background:
+      linear-gradient(var(--tk-rule) 1px, transparent 1px) 0 0 / 16px 16px,
+      linear-gradient(90deg, var(--tk-rule) 1px, transparent 1px) 0 0 / 16px 16px,
+      light-dark(#fffdf8, #171410);
+    border: 1px solid var(--tk-rule);
+    overflow: auto;
+  }
+  .stage {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 12rem;
+    max-width: 100%;
+    min-height: 20rem;
+    padding: 10px;
+    border: 1.5px dashed var(--tk-rule-2);
+    border-radius: 10px;
+    resize: horizontal;
+    overflow: auto;
+    background: color-mix(in srgb, var(--tk-paper-2) 70%, transparent);
+  }
+  .item {
+    display: grid;
+    place-items: center;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding: .6rem .9rem;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--tk-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--tk-accent) calc(14% + var(--k, 0) * 4%), var(--tk-paper-2));
+    color: var(--tk-ink);
+    font: 600 .95rem/1 var(--tk-mono);
+    cursor: pointer;
+    user-select: none;
+    transition: box-shadow .15s;
+  }
+  .item:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--tk-accent) 45%, transparent); }
+  .item.is-sel { box-shadow: 0 0 0 3px var(--tk-accent); }
+  .item small { display: block; margin-top: .2rem; font: 500 .62rem/1 var(--tk-mono); color: var(--tk-ink-3); }
+  .ctl-group { display: grid; gap: .9rem; }
+  .ctl-group .tk-seg { width: 100%; }
+  .ctl-group .tk-seg > button { flex: 1 1 auto; padding-inline: .5rem; font-family: var(--tk-mono); font-size: .74rem; }
+  .stepper { display: flex; align-items: center; gap: .35rem; }
+  .stepper output { min-width: 2ch; text-align: center; font: 600 .95rem/1 var(--tk-mono); }
+</style>
 </head>
-<body>
+<body class="tk-body">
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-    <header>
-        <h1 style="margin:0; font-size: 1.5rem;">CSS Grid/Flexbox Generator</h1>
-    </header>
-
-    <div class="main">
-        <div class="sidebar">
-            <div class="control-group">
-                <label>Display Mode</label>
-                <select id="mode">
-                    <option value="flex">Flexbox</option>
-                    <option value="grid">Grid</option>
-                </select>
-            </div>
-
-            <div class="control-group">
-                <label>Items Count</label>
-                <input type="number" id="items" value="4" min="1" max="20">
-            </div>
-
-            <div class="control-group">
-                <label>Gap</label>
-                <input type="text" id="gap" value="1rem">
-            </div>
-
-            <!-- Flex Controls -->
-            <div id="flex-controls">
-                <div class="control-group">
-                    <label>Flex Direction</label>
-                    <select id="flex-direction">
-                        <option value="row">row</option>
-                        <option value="column">column</option>
-                        <option value="row-reverse">row-reverse</option>
-                    </select>
-                </div>
-                <div class="control-group">
-                    <label>Flex Wrap</label>
-                    <select id="flex-wrap">
-                        <option value="nowrap">nowrap</option>
-                        <option value="wrap">wrap</option>
-                    </select>
-                </div>
-                <div class="control-group">
-                    <label>Justify Content</label>
-                    <select id="justify-content">
-                        <option value="flex-start">flex-start</option>
-                        <option value="flex-end">flex-end</option>
-                        <option value="center">center</option>
-                        <option value="space-between">space-between</option>
-                        <option value="space-around">space-around</option>
-                        <option value="space-evenly">space-evenly</option>
-                    </select>
-                </div>
-                <div class="control-group">
-                    <label>Align Items</label>
-                    <select id="align-items">
-                        <option value="stretch">stretch</option>
-                        <option value="flex-start">flex-start</option>
-                        <option value="flex-end">flex-end</option>
-                        <option value="center">center</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Grid Controls -->
-            <div id="grid-controls" style="display:none;">
-                <div class="control-group">
-                    <label>Grid Template Columns</label>
-                    <input type="text" id="grid-cols" value="repeat(auto-fit, minmax(150px, 1fr))">
-                    <small style="color:var(--faint); font-size:0.75rem;">e.g., 1fr 1fr 1fr, or repeat(3, 1fr)</small>
-                </div>
-                <div class="control-group">
-                    <label>Grid Template Rows</label>
-                    <input type="text" id="grid-rows" value="auto">
-                </div>
-                <div class="control-group">
-                    <label>Align Items</label>
-                    <select id="grid-align-items">
-                        <option value="stretch">stretch</option>
-                        <option value="start">start</option>
-                        <option value="end">end</option>
-                        <option value="center">center</option>
-                    </select>
-                </div>
-                <div class="control-group">
-                    <label>Justify Items</label>
-                    <select id="grid-justify-items">
-                        <option value="stretch">stretch</option>
-                        <option value="start">start</option>
-                        <option value="end">end</option>
-                        <option value="center">center</option>
-                    </select>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="canvas-area">
-            <div id="container"></div>
-        </div>
-
-        <div class="code-area">
-            <h3>Generated CSS</h3>
-            <pre id="code-output"></pre>
-            <button onclick="copyCode()" style="margin-top:1rem;">Copy Code</button>
-        </div>
+<main class="tk-page tk-page--wide">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">CSS Layout Generator</h1>
+      <p class="tk-head__lede">Build a Flexbox or Grid layout by clicking, drag the preview's corner to test how it reflows, select an item to make it span or grow, then copy clean CSS and HTML.</p>
     </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally · autosaved</span></div>
+  </header>
 
-    <script>
-        const container = document.getElementById('container');
-        const codeOutput = document.getElementById('code-output');
-        const flexControls = document.getElementById('flex-controls');
-        const gridControls = document.getElementById('grid-controls');
+  <div class="tk-split" style="--tk-side-w: 20rem">
+    <aside class="tk-panel tk-stack tk-sticky" aria-label="Layout controls">
+      <div class="tk-seg tk-seg--block" id="mode" aria-label="Layout mode">
+        <button type="button" data-value="flex">Flexbox</button>
+        <button type="button" data-value="grid">Grid</button>
+      </div>
 
-        function updateLayout() {
-            const mode = document.getElementById('mode').value;
-            const itemsCount = parseInt(document.getElementById('items').value) || 4;
-            const gap = document.getElementById('gap').value;
+      <div class="tk-cols" style="--tk-col-min: 7rem">
+        <div class="tk-field">
+          <span class="tk-field__label">Items</span>
+          <div class="stepper">
+            <button class="tk-btn tk-btn--sm tk-btn--icon" type="button" id="minus" aria-label="Fewer items">−</button>
+            <output id="count" aria-live="polite">6</output>
+            <button class="tk-btn tk-btn--sm tk-btn--icon" type="button" id="plus" aria-label="More items">+</button>
+          </div>
+        </div>
+        <label class="tk-check" style="align-self:end"><input type="checkbox" id="varied"> Varied sizes</label>
+      </div>
 
-            // Rebuild DOM
-            container.innerHTML = '';
-            for(let i=0; i<itemsCount; i++) {
-                const div = document.createElement('div');
-                div.className = 'item';
-                div.textContent = i + 1;
-                // Add min-height/width so flex items are visible even if empty
-                if (mode === 'flex') {
-                     div.style.padding = '1rem';
-                }
-                container.appendChild(div);
-            }
+      <div class="tk-field">
+        <label for="gap">Gap <span class="tk-field__value" id="gap-v"></span></label>
+        <input id="gap" class="tk-range" type="range" min="0" max="48" step="2">
+      </div>
 
-            container.style.cssText = ''; // reset
-            container.style.display = mode;
-            container.style.gap = gap;
+      <div class="ctl-group" data-panel="flex" data-group="mode">
+        <div class="tk-field"><span class="tk-field__label">Direction</span>
+          <div class="tk-seg tk-seg--sm" data-prop="flexDirection"><button type="button" data-value="row">row</button><button type="button" data-value="column">column</button><button type="button" data-value="row-reverse">row-rev</button><button type="button" data-value="column-reverse">col-rev</button></div></div>
+        <div class="tk-field"><span class="tk-field__label">Wrap</span>
+          <div class="tk-seg tk-seg--sm" data-prop="flexWrap"><button type="button" data-value="nowrap">nowrap</button><button type="button" data-value="wrap">wrap</button><button type="button" data-value="wrap-reverse">reverse</button></div></div>
+        <div class="tk-field"><span class="tk-field__label">Justify content</span>
+          <div class="tk-seg tk-seg--sm" data-prop="justifyContent"><button type="button" data-value="flex-start">start</button><button type="button" data-value="center">center</button><button type="button" data-value="flex-end">end</button><button type="button" data-value="space-between">between</button><button type="button" data-value="space-around">around</button><button type="button" data-value="space-evenly">evenly</button></div></div>
+        <div class="tk-field"><span class="tk-field__label">Align items</span>
+          <div class="tk-seg tk-seg--sm" data-prop="alignItems"><button type="button" data-value="stretch">stretch</button><button type="button" data-value="flex-start">start</button><button type="button" data-value="center">center</button><button type="button" data-value="flex-end">end</button><button type="button" data-value="baseline">baseline</button></div></div>
+      </div>
 
-            let css = `.container {\n  display: ${mode};\n  gap: ${gap};\n`;
+      <div class="ctl-group" data-panel="grid" data-group="mode" hidden>
+        <div class="tk-field"><label for="preset">Template preset</label>
+          <select id="preset" class="tk-select"><option value="">Choose a preset…</option></select></div>
+        <div class="tk-field"><label for="cols">Columns</label>
+          <input id="cols" class="tk-input tk-mono" spellcheck="false"></div>
+        <div class="tk-field"><label for="rows">Rows</label>
+          <input id="rows" class="tk-input tk-mono" spellcheck="false"></div>
+        <div class="tk-field"><span class="tk-field__label">Align items</span>
+          <div class="tk-seg tk-seg--sm" data-prop="gAlignItems"><button type="button" data-value="stretch">stretch</button><button type="button" data-value="start">start</button><button type="button" data-value="center">center</button><button type="button" data-value="end">end</button></div></div>
+        <div class="tk-field"><span class="tk-field__label">Justify items</span>
+          <div class="tk-seg tk-seg--sm" data-prop="gJustifyItems"><button type="button" data-value="stretch">stretch</button><button type="button" data-value="start">start</button><button type="button" data-value="center">center</button><button type="button" data-value="end">end</button></div></div>
+      </div>
 
-            if (mode === 'flex') {
-                flexControls.style.display = 'block';
-                gridControls.style.display = 'none';
+      <hr class="tk-divider">
+      <div class="tk-stack tk-stack--sm" id="item-ctl">
+        <p class="tk-label">Selected item</p>
+        <p class="tk-note" id="item-hint">Click an item in the preview to make it span columns, span rows or grow.</p>
+        <div class="tk-cols" id="item-fields" style="--tk-col-min: 7rem" hidden></div>
+      </div>
+      <button class="tk-btn tk-btn--ghost" type="button" id="reset">Reset layout</button>
+    </aside>
 
-                const dir = document.getElementById('flex-direction').value;
-                const wrap = document.getElementById('flex-wrap').value;
-                const jc = document.getElementById('justify-content').value;
-                const ai = document.getElementById('align-items').value;
+    <div class="tk-stack">
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label">Preview</h2>
+          <span class="tk-note" id="width-note">Drag the bottom-right corner to resize</span>
+        </div>
+        <div class="stage-wrap"><div class="stage" id="stage" aria-label="Layout preview"></div></div>
+      </section>
 
-                container.style.flexDirection = dir;
-                container.style.flexWrap = wrap;
-                container.style.justifyContent = jc;
-                container.style.alignItems = ai;
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <div class="tk-seg tk-seg--sm" id="code-tab" aria-label="Code view">
+            <button type="button" data-value="css">CSS</button>
+            <button type="button" data-value="html">HTML</button>
+          </div>
+          <button class="tk-btn tk-btn--sm tk-btn--primary" type="button" id="copy">Copy CSS</button>
+        </div>
+        <pre class="tk-out" id="code"></pre>
+      </section>
+    </div>
+  </div>
+</main>
 
-                if (dir !== 'row') css += `  flex-direction: ${dir};\n`;
-                if (wrap !== 'nowrap') css += `  flex-wrap: ${wrap};\n`;
-                if (jc !== 'flex-start') css += `  justify-content: ${jc};\n`;
-                if (ai !== 'stretch') css += `  align-items: ${ai};\n`;
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const PRESETS = {
+    "Three equal columns": ["repeat(3, 1fr)", "auto"],
+    "Auto-fit cards": ["repeat(auto-fit, minmax(140px, 1fr))", "auto"],
+    "Sidebar + content": ["minmax(160px, 1fr) 3fr", "auto"],
+    "Holy grail": ["150px 1fr 150px", "auto 1fr auto"],
+    "12-column": ["repeat(12, 1fr)", "auto"],
+    "Masonry-ish rows": ["repeat(4, 1fr)", "repeat(3, 90px)"],
+  };
+  $("preset").innerHTML += Object.keys(PRESETS).map((k) => `<option>${k}</option>`).join("");
+  const DEF = { mode: "flex", count: 6, varied: false, gap: 16, flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-start", alignItems: "stretch",
+    cols: "repeat(auto-fit, minmax(140px, 1fr))", rows: "auto", gAlignItems: "stretch", gJustifyItems: "stretch", items: {} };
+  let S = Object.assign(structuredClone(DEF), TK.store.get("state") || {});
+  let sel = null, view = "css";
 
-            } else {
-                flexControls.style.display = 'none';
-                gridControls.style.display = 'block';
+  const segs = {};
+  document.querySelectorAll("[data-prop]").forEach((el) => {
+    segs[el.dataset.prop] = TK.seg(el, { value: S[el.dataset.prop], emitInitial: false, onChange: (v) => { S[el.dataset.prop] = v; update(); } });
+  });
+  const modeSeg = TK.seg("#mode", { panels: document.querySelector("aside"), group: "mode", value: S.mode, emitInitial: false, onChange: (v) => { S.mode = v; update(); } });
+  TK.seg("#code-tab", { value: "css", emitInitial: false, onChange: (v) => { view = v; $("copy").textContent = "Copy " + v.toUpperCase(); update(); } });
 
-                const cols = document.getElementById('grid-cols').value;
-                const rows = document.getElementById('grid-rows').value;
-                const ai = document.getElementById('grid-align-items').value;
-                const ji = document.getElementById('grid-justify-items').value;
+  $("gap").value = S.gap; $("cols").value = S.cols; $("rows").value = S.rows; $("varied").checked = S.varied;
 
-                container.style.gridTemplateColumns = cols;
-                container.style.gridTemplateRows = rows;
-                container.style.alignItems = ai;
-                container.style.justifyItems = ji;
+  const SIZES = [[1, 1], [1.6, 1.4], [.8, 2], [1.3, .8], [2, 1.1], [1, 1.7]];
+  const itemRule = (i) => {
+    const it = S.items[i]; if (!it) return "";
+    const lines = [];
+    if (S.mode === "grid") { if (it.cs > 1) lines.push(`grid-column: span ${it.cs};`); if (it.rs > 1) lines.push(`grid-row: span ${it.rs};`); }
+    else { if (it.grow > 0) lines.push(`flex-grow: ${it.grow};`); }
+    return lines.join(" ");
+  };
 
-                if (cols) css += `  grid-template-columns: ${cols};\n`;
-                if (rows !== 'auto' && rows) css += `  grid-template-rows: ${rows};\n`;
-                if (ai !== 'stretch') css += `  align-items: ${ai};\n`;
-                if (ji !== 'stretch') css += `  justify-items: ${ji};\n`;
-            }
+  function update() {
+    S.gap = +$("gap").value; S.cols = $("cols").value; S.rows = $("rows").value; S.varied = $("varied").checked;
+    $("gap-v").textContent = S.gap + "px";
+    $("count").textContent = S.count;
+    // Preview
+    const st = stage.style; st.cssText = st.width ? `width:${st.width}` : "";
+    st.display = S.mode; st.gap = S.gap + "px";
+    if (S.mode === "flex") Object.assign(st, { flexDirection: S.flexDirection, flexWrap: S.flexWrap, justifyContent: S.justifyContent, alignItems: S.alignItems });
+    else Object.assign(st, { gridTemplateColumns: S.cols, gridTemplateRows: S.rows, alignItems: S.gAlignItems, justifyItems: S.gJustifyItems });
+    stage.innerHTML = "";
+    for (let i = 0; i < S.count; i++) {
+      const d = document.createElement("div");
+      d.className = "item" + (sel === i ? " is-sel" : "");
+      d.style.setProperty("--k", i % 6);
+      d.tabIndex = 0; d.dataset.i = i; d.setAttribute("role", "button"); d.setAttribute("aria-pressed", String(sel === i));
+      d.setAttribute("aria-label", `Item ${i + 1}`);
+      if (S.varied) { const [w, h] = SIZES[i % SIZES.length]; d.style.minWidth = 3 * w + "rem"; d.style.minHeight = 3 * h + "rem"; }
+      const r = itemRule(i); if (r) d.style.cssText += r;
+      d.innerHTML = `<span>${i + 1}${r ? `<small>${r.replace(/;/g, "").replace(/grid-|flex-/g, "")}</small>` : ""}</span>`;
+      stage.appendChild(d);
+    }
+    // Code
+    let css = `.container {\n  display: ${S.mode};\n  gap: ${S.gap}px;\n`;
+    if (S.mode === "flex") {
+      if (S.flexDirection !== "row") css += `  flex-direction: ${S.flexDirection};\n`;
+      if (S.flexWrap !== "nowrap") css += `  flex-wrap: ${S.flexWrap};\n`;
+      if (S.justifyContent !== "flex-start") css += `  justify-content: ${S.justifyContent};\n`;
+      if (S.alignItems !== "stretch") css += `  align-items: ${S.alignItems};\n`;
+    } else {
+      if (S.cols) css += `  grid-template-columns: ${S.cols};\n`;
+      if (S.rows && S.rows !== "auto") css += `  grid-template-rows: ${S.rows};\n`;
+      if (S.gAlignItems !== "stretch") css += `  align-items: ${S.gAlignItems};\n`;
+      if (S.gJustifyItems !== "stretch") css += `  justify-items: ${S.gJustifyItems};\n`;
+    }
+    css += "}\n";
+    for (let i = 0; i < S.count; i++) { const r = itemRule(i); if (r) css += `\n.item:nth-child(${i + 1}) {\n  ${r.split("; ").join(";\n  ")}\n}\n`; }
+    const html = `<div class="container">\n${Array.from({ length: S.count }, (_, i) => `  <div class="item">${i + 1}</div>`).join("\n")}\n</div>\n`;
+    $("code").textContent = view === "css" ? css : html;
+    renderItemFields();
+    TK.store.set("state", S);
+  }
 
-            css += '}\n';
-            codeOutput.textContent = css;
-        }
+  function renderItemFields() {
+    const box = $("item-fields");
+    if (sel == null || sel >= S.count) { box.hidden = true; $("item-hint").hidden = false; return; }
+    box.hidden = false; $("item-hint").hidden = true;
+    const it = S.items[sel] || {};
+    box.innerHTML = S.mode === "grid"
+      ? `<div class="tk-field"><label for="cs">Item ${sel + 1} · col span</label><input id="cs" class="tk-input" type="number" min="1" max="12" value="${it.cs || 1}"></div>
+         <div class="tk-field"><label for="rs">Row span</label><input id="rs" class="tk-input" type="number" min="1" max="6" value="${it.rs || 1}"></div>`
+      : `<div class="tk-field"><label for="grow">Item ${sel + 1} · flex-grow</label><input id="grow" class="tk-input" type="number" min="0" max="10" value="${it.grow || 0}"></div>`;
+  }
+  $("item-fields").addEventListener("input", (e) => {
+    const it = (S.items[sel] = S.items[sel] || {});
+    it[e.target.id] = Math.max(0, parseInt(e.target.value, 10) || 0);
+    update();
+  });
+  const pick = (el) => { const i = +el.dataset.i; sel = sel === i ? null : i; update(); };
+  stage.addEventListener("click", (e) => { const it = e.target.closest(".item"); if (it) pick(it); });
+  stage.addEventListener("keydown", (e) => { const it = e.target.closest(".item"); if (it && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(it); stage.querySelector(`[data-i="${it.dataset.i}"]`)?.focus(); } });
 
-        // Add listeners to all inputs
-        document.querySelectorAll('input, select').forEach(el => {
-            el.addEventListener('input', updateLayout);
-        });
-
-        updateLayout();
-
-        function copyCode() {
-            navigator.clipboard.writeText(codeOutput.textContent).then(() => alert('CSS Copied!'));
-        }
-    </script>
+  ["gap", "cols", "rows", "varied"].forEach((id) => $(id).addEventListener("input", update));
+  $("preset").addEventListener("change", (e) => { const p = PRESETS[e.target.value]; if (!p) return; [S.cols, S.rows] = p; $("cols").value = p[0]; $("rows").value = p[1]; e.target.value = ""; update(); });
+  $("minus").addEventListener("click", () => { S.count = Math.max(1, S.count - 1); update(); });
+  $("plus").addEventListener("click", () => { S.count = Math.min(24, S.count + 1); update(); });
+  $("reset").addEventListener("click", () => {
+    S = structuredClone(DEF); sel = null; stage.style.width = "";
+    $("gap").value = S.gap; $("cols").value = S.cols; $("rows").value = S.rows; $("varied").checked = false;
+    Object.entries(segs).forEach(([k, s]) => s.set(S[k], false)); modeSeg.set(S.mode, false);
+    update(); TK.toast("Layout reset");
+  });
+  $("copy").addEventListener("click", (e) => TK.copy($("code").textContent, e.currentTarget, view.toUpperCase()));
+  new ResizeObserver(() => { $("width-note").textContent = `Container ${Math.round(stage.getBoundingClientRect().width)}px wide · drag the corner to resize`; }).observe(stage);
+  TK.key("=", "Add an item", () => $("plus").click());
+  TK.key("-", "Remove an item", () => $("minus").click());
+  update();
+});
+</script>
 </body>
 </html>

@@ -174,17 +174,22 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/palette-studio/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/palette-studio-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Palette Studio", "description": "Extract a palette from a photo, build multi-stop gradients, and simulate color-vision deficiencies, entirely in the browser.", "url": "https://theblackcat98.github.io/TheBlackCat/palette-studio/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/palette-studio-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="palette-studio"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="palette-studio"></script>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-  <header class="topbar">
-    <h1>Palette Studio</h1>
-    <span class="sub">Photo palettes · gradients · color-blindness simulation — all in your browser</span>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Palette Studio</h1>
+      <p class="tk-head__lede">Pull a palette out of any photo, build multi-stop gradients, and check how your colours read under different kinds of colour-vision deficiency.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
   </header>
+</div>
 
-  <main class="container stack">
+  <main class="container stack tk-frame tk-frame--flush-top">
     <div class="row-between">
       <nav class="seg" aria-label="Palette Studio modes">
         <button type="button" data-tab="photo" aria-pressed="true">Photo Palette</button>
@@ -541,7 +546,7 @@
         btn.type = "button";
         btn.className = "swatch";
         btn.dataset.hex = c.hex;
-        btn.setAttribute("aria-label", `Copy ${c.hex}`);
+        btn.title = `Copy ${c.hex}`;
         const chip = document.createElement("div");
         chip.className = "chip checker";
         const fill = document.createElement("div");

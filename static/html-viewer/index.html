@@ -80,13 +80,26 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/html-viewer/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/html-viewer-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "HTML Viewer", "description": "Edit HTML with syntax highlighting, formatting and a live preview — entirely in your browser, nothing is sent to a server.", "url": "https://theblackcat98.github.io/TheBlackCat/html-viewer/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/html-viewer-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="html-viewer"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="html-viewer"></script>
+<style data-tk-v2>
+body { max-width: none !important; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; min-height: 100vh; } body > .tk-foot { margin-top: auto; }
+</style>
+<style data-tk-v2>
+.sheet:not(.open) { visibility: hidden; transition: transform .22s ease, visibility 0s linear .22s; }
+</style>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-    <h1>HTML Viewer</h1>
-    <p>Write or paste HTML and watch it render as you type. <strong>Client-side only:</strong> your code never leaves the browser, and the preview runs in a sandboxed frame.</p>
+<main class="tk-page tk-page--wide">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">HTML Viewer</h1>
+      <p class="tk-head__lede">Write or paste HTML and watch it render as you type in a sandboxed frame, with syntax highlighting, code folding and one-click formatting.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+
 
     <div class="toolbar">
         <button class="btn" id="btn-format" type="button">Format</button>
@@ -133,7 +146,8 @@
         </div>
     </div>
 
-    <script>
+    </main>
+<script>
     (function () {
         'use strict';
         var ta = document.getElementById('code');

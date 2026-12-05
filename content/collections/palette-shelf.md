@@ -1,7 +1,7 @@
 ---
-title: "Palette shelf — 90 palettes from seven design posts"
+title: "Palette shelf — 100 palettes from eight design posts"
 contenttype: collection
-description: "Seven palette posts kept as one shelf: 90 palettes and 810 colours — metal ramps, five-stop gradients, semantic token ramps, Flexoki cards, OKLCH hue scales, twenty hue families and duotone gradient ramps — with what each set is and how it is built."
+description: "Eight palette posts kept as one shelf: 100 palettes and 860 colours — metal ramps, five-stop gradients, semantic token ramps, Flexoki cards, OKLCH hue scales, twenty hue families, duotone gradient ramps and ten halftone ink studies — with what each set is and how it is built."
 topics:
   - design
   - web
@@ -12,7 +12,7 @@ tags:
   - collection
 status: active
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-05
 collect:
   items:
     - /library/tools/metal-gradient-library
@@ -22,19 +22,22 @@ collect:
     - /library/tools/oklch-hue-scales
     - /library/tools/hue-families
     - /library/tools/duotone-gradient-ramps
+    - /library/tools/halftone-ink-palettes
 ---
 
 Seven posts that arrived in one batch, each a set of spec cards rather than a
-screenshot of a brand. Read together they cover the four ways a palette gets
-built — by hand as a fixed ramp, generated from a formula, named by the role it
-plays, or made of gradients instead of flat swatches — and the differences show
-up in the swatches, not in the prose.
+screenshot of a brand, plus an eighth that landed a week later. Read together
+they cover the four ways a palette gets built — by hand as a fixed ramp,
+generated from a formula, named by the role it plays, or made of gradients
+instead of flat swatches — and the differences show up in the swatches, not in
+the prose.
 
 Every strip below is built from the extracted values, and each set is drawn the
 way its card paints it. The fixed-stop sets are continuous bands running through
 all of their printed stops — the caption names the two ends. The 50–900 scales
 are discrete blocks, one per swatch. The duotone set is ten slices, each slice
-its own two-way gradient.
+its own two-way gradient. The halftone cards are five inks read as one band, with
+the dot they were screened with under the name.
 
 ## Metal gradient library
 
@@ -182,6 +185,23 @@ Every step is itself a left-to-right gradient — ten rows per card, each row tw
 <figure style="margin:0"><div style="display:flex;height:44px;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08)" title="Champagne Haze — #FDF9F6→#EFECF5 · #FCF7EF→#E5DEF0 · #FBF3E7→#D8CFEA · #F6ECE0→#CDBFE2 · #F6E8DB→#C1B2DD · #F8E9D4→#B5A4D8 · #D5C8B9→#9D90BC · #B5AAA1→#8579A4 · #948C8E→#6E648A · #6D676A→#524B6B"><div style="flex:1;background:linear-gradient(90deg,#FDF9F6,#EFECF5);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#FCF7EF,#E5DEF0);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#FBF3E7,#D8CFEA);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#F6ECE0,#CDBFE2);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#F6E8DB,#C1B2DD);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#F8E9D4,#B5A4D8);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#D5C8B9,#9D90BC);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#B5AAA1,#8579A4);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#948C8E,#6E648A);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div><div style="flex:1;background:linear-gradient(90deg,#6D676A,#524B6B);box-shadow:inset -1px 0 0 rgba(0,0,0,.26)"></div></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Champagne Haze<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">50 → 900</span></figcaption></figure>
 </div>
 
+## Halftone ink palettes
+
+<p style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#655d51);margin:.1rem 0 .8rem">10 palettes · 5 inks · <a href="https://x.com/zahragr8r/status/2128709793938600437">@zahragr8r</a></p>
+The one set here that is a recipe rather than a swatch strip: each card prints five inks, a 0-100 % tone scale and the dot it was screened with, so the palette is half colour and half instruction. Ember Halftone screens a cream paper down to a near-black scarlet at 45°; Ocean Dither runs pale sky to deep teal through a 4x4 Bayer cell. The dot itself changes card to card — round, line screen, square, cross, ring, dither, diamond, hatch, triangle — and the ramp underneath is new each time. The caption under each strip is the screen spec, the tooltip holds the five hexes.
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px;margin:1.1rem 0 2rem">
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#FCF3EC 0%,#F8C9AF 25%,#F07A4A 50%,#FD370A 75%,#3A0E05 100%);" title="Ember Halftone — #FCF3EC · #F8C9AF · #F07A4A · #FD370A · #3A0E05"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Ember Halftone<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Round dot · 6 px · 45°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#F1F4ED 0%,#D2E0C9 25%,#90B08B 50%,#3F6B47 75%,#15261A 100%);" title="Sage Screen — #F1F4ED · #D2E0C9 · #90B08B · #3F6B47 · #15261A"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Sage Screen<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Line screen · 7 px · 0°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#F2F2FA 0%,#C9CBF2 25%,#7B7FE0 50%,#3A3DB8 75%,#12133D 100%);" title="Indigo Grid — #F2F2FA · #C9CBF2 · #7B7FE0 · #3A3DB8 · #12133D"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Indigo Grid<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Square dot · 7 px · 15°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#F6F5F1 0%,#E2DFD8 25%,#9A9A9A 50%,#3D3D3D 75%,#111111 100%);" title="Mono Plus — #F6F5F1 · #E2DFD8 · #9A9A9A · #3D3D3D · #111111"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Mono Plus<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Plus sign · 8 px · 0°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#FDF1F1 0%,#F5C6CC 25%,#E17C8C 50%,#A43A51 75%,#390F1B 100%);" title="Rose Ring — #FDF1F1 · #F5C6CC · #E17C8C · #A43A51 · #390F1B"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Rose Ring<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Open ring · 8 px · 30°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#EFF8F9 0%,#B8E2E6 25%,#4FB3BF 50%,#1B6F7E 75%,#0A2A33 100%);" title="Ocean Dither — #EFF8F9 · #B8E2E6 · #4FB3BF · #1B6F7E · #0A2A33"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Ocean Dither<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bayer 4x4 · 6 px · 0°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#FFF6E5 0%,#FFD38A 25%,#F59E3B 50%,#C2410C 75%,#3B1305 100%);" title="Sunset Diamond — #FFF6E5 · #FFD38A · #F59E3B · #C2410C · #3B1305"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Sunset Diamond<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Diamond · 8 px · 0°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#0B0D1A 0%,#1E2A5A 25%,#3A6BE1 50%,#8FD3FF 75%,#E6F7FF 100%);" title="Night Halftone — #0B0D1A · #1E2A5A · #3A6BE1 · #8FD3FF · #E6F7FF"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Night Halftone<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Round dot · 5 px · 30°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#F7F2FB 0%,#DCC7EE 25%,#A985D6 50%,#6A43A8 75%,#24123F 100%);" title="Lilac Hatch — #F7F2FB · #DCC7EE · #A985D6 · #6A43A8 · #24123F"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Lilac Hatch<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Diagonal hatch · 7 px · 45°</span></figcaption></figure>
+<figure style="margin:0"><div style="height:44px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(90deg,#F3F0E7 0%,#D8D2AE 25%,#A49A55 50%,#5E5A26 75%,#1E1D0B 100%);" title="Moss Triangle — #F3F0E7 · #D8D2AE · #A49A55 · #5E5A26 · #1E1D0B"></div><figcaption style="margin-top:.42rem;font-size:.8rem;line-height:1.35;color:var(--ink,#1c1915)">Moss Triangle<span style="display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;line-height:1.45;letter-spacing:-.012em;color:var(--ink-3,#655d51);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Triangle · 9 px · 0°</span></figcaption></figure>
+</div>
 ## Notes on reading them
 
 - **The hue-scales and hue-families sets print no hex.** Any hex for those 30
@@ -194,7 +214,7 @@ Every step is itself a left-to-right gradient — ten rows per card, each row tw
   first.
 - **One decorative block to ignore.** The duotone cards print FROM / TO / ANGLE,
   but all three rows are the same colour in hex, RGB and OKLCH.
-- **710 swatch positions, 810 colours.** The duotone ramps carry two hexes per
+- **760 swatch positions, 860 colours.** The duotone ramps carry two hexes per
   row, which is where the last hundred come from.
 
 The extracted values live in my local palette archive as JSON (one file per post,

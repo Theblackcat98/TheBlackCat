@@ -42,6 +42,7 @@ the dot they were screened with under the name.
 ## Metal gradient library
 
 <p style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#655d51);margin:.1rem 0 .8rem">10 palettes · 4 stops · <a href="https://x.com/aecyydesign/status/2127416232051613829">@aecyydesign</a></p>
+<figure style="margin:0 0 1.5rem"><a href="../../palette-shelf/sets/metal-ramps.webp" style="display:block"><img src="../../palette-shelf/sets/metal-ramps.webp" alt="Metal gradient library — 10 palettes drawn as one plate" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08)"></a><figcaption style="margin-top:.45rem;font-size:.78rem;line-height:1.4;color:var(--ink-3,#655d51)">The set as one plate: 10 palettes, continuous bands through the printed stops. Click for the 1440x900 file.</figcaption></figure>
 The only metal family in the batch, and the only ramp drawn as reflection rather than as steps: four printed stops, interpolated straight between them. The caption names the two ends.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px;margin:1.1rem 0 2rem">
@@ -60,6 +61,7 @@ The only metal family in the batch, and the only ramp drawn as reflection rather
 ## Gradient color palettes
 
 <p style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#655d51);margin:.1rem 0 .8rem">20 palettes · 5 stops · <a href="https://x.com/yahyavision/status/2127408073782284443">@yahyavision</a></p>
+<figure style="margin:0 0 1.5rem"><a href="../../palette-shelf/sets/gradients.webp" style="display:block"><img src="../../palette-shelf/sets/gradients.webp" alt="Gradient color palettes — 20 palettes drawn as one plate" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08)"></a><figcaption style="margin-top:.45rem;font-size:.78rem;line-height:1.4;color:var(--ink-3,#655d51)">The set as one plate: 20 palettes, continuous bands through the printed stops. Click for the 1440x900 file.</figcaption></figure>
 Five-stop gradients with a personality each — Midnight Bloom runs cobalt to pale pink, Volcanic near-black to amber. Long interpolations keep the middle from going muddy, which is where two-stop gradients usually fail.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px;margin:1.1rem 0 2rem">
@@ -88,6 +90,7 @@ Five-stop gradients with a personality each — Midnight Bloom runs cobalt to pa
 ## Semantic token ramps
 
 <p style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#655d51);margin:.1rem 0 .8rem">10 palettes · 10 steps · <a href="https://x.com/volkanakielle/status/2127090722142892328">@volkanakielle</a></p>
+<figure style="margin:0 0 1.5rem"><a href="../../palette-shelf/sets/tokens.webp" style="display:block"><img src="../../palette-shelf/sets/tokens.webp" alt="Semantic token ramps — 10 palettes drawn as one plate" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08)"></a><figcaption style="margin-top:.45rem;font-size:.78rem;line-height:1.4;color:var(--ink-3,#655d51)">The set as one plate: 10 palettes, discrete blocks, one per swatch. Click for the 1440x900 file.</figcaption></figure>
 The only set that names slots rather than colours: canvas, surface, muted, ink, primary, info, accent, warning, success, danger. Ten steps each, 50–900.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px;margin:1.1rem 0 2rem">
@@ -106,6 +109,7 @@ The only set that names slots rather than colours: canvas, surface, muted, ink, 
 ## Flexoki token cards
 
 <p style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#655d51);margin:.1rem 0 .8rem">10 palettes · 10 steps · <a href="https://x.com/double_burger_2/status/2127307614195454169">@double_burger_2</a></p>
+<figure style="margin:0 0 1.5rem"><a href="../../palette-shelf/sets/flexoki.webp" style="display:block"><img src="../../palette-shelf/sets/flexoki.webp" alt="Flexoki token cards — 10 palettes drawn as one plate" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08)"></a><figcaption style="margin-top:.45rem;font-size:.78rem;line-height:1.4;color:var(--ink-3,#655d51)">The set as one plate: 10 palettes, discrete blocks, one per swatch. Click for the 1440x900 file.</figcaption></figure>
 Steph Ango's Flexoki (MIT) re-cut as design tokens — warm paper instead of pure white, plus eight hue ramps. Hand an AI a spec like this and it stops reaching for white-plus-purple by default.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px;margin:1.1rem 0 2rem">
@@ -124,6 +128,7 @@ Steph Ango's Flexoki (MIT) re-cut as design tokens — warm paper instead of pur
 ## OKLCH hue scales
 
 <p style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#655d51);margin:.1rem 0 .8rem">10 palettes · 9 steps · <a href="https://x.com/seanaiux/status/2127383643807240392">@seanaiux</a></p>
+<figure style="margin:0 0 1.5rem"><a href="../../palette-shelf/sets/oklch-scales.webp" style="display:block"><img src="../../palette-shelf/sets/oklch-scales.webp" alt="OKLCH hue scales — 10 palettes drawn as one plate" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08)"></a><figcaption style="margin-top:.45rem;font-size:.78rem;line-height:1.4;color:var(--ink-3,#655d51)">The set as one plate: 10 palettes, discrete blocks, one per swatch. Click for the 1440x900 file.</figcaption></figure>
 Generated in OKLCH with lightness pinned at 0.92 / 0.56 / 0.26. Prints oklch() rather than hex, so treat it as a recipe: change the hue and the ramp still holds.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px;margin:1.1rem 0 2rem">
@@ -142,6 +147,7 @@ Generated in OKLCH with lightness pinned at 0.92 / 0.56 / 0.26. Prints oklch() r
 ## Hue families
 
 <p style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#655d51);margin:.1rem 0 .8rem">20 palettes · 9 steps · <a href="https://x.com/HoussamDesigner/status/2127445154399408613">@HoussamDesigner</a></p>
+<figure style="margin:0 0 1.5rem"><a href="../../palette-shelf/sets/hue-families.webp" style="display:block"><img src="../../palette-shelf/sets/hue-families.webp" alt="Hue families — 20 palettes drawn as one plate" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08)"></a><figcaption style="margin-top:.45rem;font-size:.78rem;line-height:1.4;color:var(--ink-3,#655d51)">The set as one plate: 20 palettes, discrete blocks, one per swatch. Click for the 1440x900 file.</figcaption></figure>
 Twenty families where lightness is fixed and hue drifts as the ramp darkens — Aurora runs h 125 → 195. That is a different ramp model from lighten-and-desaturate, and it is why these stay vivid at step 900.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px;margin:1.1rem 0 2rem">
@@ -170,6 +176,7 @@ Twenty families where lightness is fixed and hue drifts as the ramp darkens — 
 ## Duotone gradient ramps
 
 <p style="font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#655d51);margin:.1rem 0 .8rem">10 palettes · 10 steps · <a href="https://x.com/heyyashd/status/2127440115970801680">@heyyashd</a></p>
+<figure style="margin:0 0 1.5rem"><a href="../../palette-shelf/sets/duotone-gradients.webp" style="display:block"><img src="../../palette-shelf/sets/duotone-gradients.webp" alt="Duotone gradient ramps — 10 palettes drawn as one plate" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08)"></a><figcaption style="margin-top:.45rem;font-size:.78rem;line-height:1.4;color:var(--ink-3,#655d51)">The set as one plate: 10 palettes, one slice per step. Click for the 1440x900 file.</figcaption></figure>
 Every step is itself a left-to-right gradient — ten rows per card, each row two hexes. Take one row as a ready two-stop fill, or the whole bar as a material.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:15px 14px;margin:1.1rem 0 2rem">

@@ -76,6 +76,8 @@ so the links below point at the repo copies. The gist is inline here.
 
 ## Notes
 
+**2026-12-05 (v1.13.4):** The palette shelf is no longer one page: `collections/palette-shelf.md` is an index and each set has its own collection page with a plate per palette (nine pages, nine `collect:` lists, 110 plates under `static/palette-shelf/{plates,halftone,motion}/`). Rule 17 now names every page and the add-a-palette sequence, because the old "one section per post" wording would have put a tenth set back into the index page.
+
 **2026-12-05 (v1.13.3):** Rule 17 now records the plate pipeline: `design-labs/palettes/plates.py` (one plate per halftone card) and `setplates.py` (one plate per other set), published at `static/palette-shelf/{halftone,sets}/`, referenced from content as `../../palette-shelf/...` because raw HTML never gets `relURL` applied. Absolute `/palette-shelf/...` in raw HTML is a live 404.
 
 **2026-12-05 (v1.13.2):** Rule 17 now names the palette pipeline in full: the JSON archive is `design-labs/palettes/` (per-post files, `build.py`), and the public page is `collections/palette-shelf.md` here — one section per post, one `contenttype: bookmark` entry per post in `content/library/tools/`, counts in the title, description, intro and the swatch-positions note. A new palette post needs both halves in the same pass; the previous wording ("design-labs owns the palette shelf") read as "not this repo" and a whole set was built on the LAN wall while the public page stayed seven posts behind. Also: a halftone-style caption (shape · px · angle) does not fit the 125px figure, so that set drops `white-space:nowrap` and wraps to two lines instead of ellipsing the angle away.

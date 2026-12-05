@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.13.3
+version: 1.13.4
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -191,13 +191,16 @@ includes personal/private context, confirm before writing it into the repo.
    page" can mean a different repo entirely: name both destinations and ask
    which, because building in the wrong PUBLIC repo is not a cheap mistake.
    **Palettes are the one public case that spans both**: the JSON archive is
-   `design-labs/palettes/` (per-post files + `build.py`), and the public page is
-   `content/collections/palette-shelf.md` on this site — one section per post,
-   strips drawn inline from the extracted hex, one `contenttype: bookmark` entry
-   per post in `content/library/tools/`, and the count in the collection title,
-   description, intro and "swatch positions / colours" note.   A new palette post
-   needs both halves in the same pass; the site half alone leaves the archive
-   stale and the archive half alone leaves the page seven posts behind.
+   `design-labs/palettes/` (per-post files + `build.py`), and the public pages are
+   **nine collections**: `collections/palette-shelf.md` is the index (intro, a
+   link list per set, the reading notes) and each set has its own page
+   (`collections/metal-gradient-library.md`, `…/gradient-color-palettes.md`,
+   `…/semantic-token-ramps.md`, `…/flexoki-token-cards.md`, `…/oklch-hue-scales.md`,
+   `…/hue-families.md`, `…/duotone-gradient-ramps.md`, `…/halftone-palettes.md`,
+   which carries both halftone sets). Each holds a plate per palette; there are no
+   inline strip grids any more. A new palette post means: per-post JSON →
+   `build.py` → plates → one collection page → a row in the index list → its
+   library entry, and the counts in all of them.
    **Every set also has a landscape plate.** `design-labs/palettes/plates.py`
    draws the ten halftone cards (one plate per palette, real screen at the
    card's own shape/cell/angle), `setplates.py` draws one 1440x900 plate per

@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.13.2
+version: 1.13.3
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -195,9 +195,19 @@ includes personal/private context, confirm before writing it into the repo.
    `content/collections/palette-shelf.md` on this site — one section per post,
    strips drawn inline from the extracted hex, one `contenttype: bookmark` entry
    per post in `content/library/tools/`, and the count in the collection title,
-   description, intro and "swatch positions / colours" note. A new palette post
+   description, intro and "swatch positions / colours" note.   A new palette post
    needs both halves in the same pass; the site half alone leaves the archive
    stale and the archive half alone leaves the page seven posts behind.
+   **Every set also has a landscape plate.** `design-labs/palettes/plates.py`
+   draws the ten halftone cards (one plate per palette, real screen at the
+   card's own shape/cell/angle), `setplates.py` draws one 1440x900 plate per
+   other set (brushed bands for metal, glow bands, 50-900 blocks, duotone
+   slices). Both read the JSON and write webp; the published copies live at
+   `static/palette-shelf/{halftone,sets}/<slug>.webp`. Raw HTML in a content
+   file cannot use `relURL`, so a plate is referenced as
+   `src="../../palette-shelf/halftone/<slug>.webp"` — relative to the page URL,
+   which survives the `/TheBlackCat/` prefix. Absolute `/palette-shelf/...` in
+   raw HTML 404s on Pages; only markdown image syntax gets the base path added.
 
 ## Repo facts at a glance
 

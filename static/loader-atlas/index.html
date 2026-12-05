@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Loader Atlas — 89 procedural loops</title>
+<title>Loader Atlas — 97 procedural loops</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ffbe3d' stroke-width='3'/%3E%3C/svg%3E" />
 <style>
   :root {
@@ -328,12 +328,12 @@
 
   .hint { font-size: 11.5px; color: var(--muted); }
 </style>
-<meta name="description" content="89 procedural loading animations drawn on canvas: six galleries merged and deduplicated into one page, with category filters, name search, an inspector and a molten-ember palette swap.">
+<meta name="description" content="97 procedural loading animations drawn on canvas: seven galleries merged and deduplicated into one page, with category filters, name search, an inspector and a molten-ember palette swap.">
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/loader-atlas/">
 <meta property="og:title" content="Loader Atlas">
-<meta property="og:description" content="89 procedural loading animations drawn on canvas: six galleries merged and deduplicated into one page, with category filters, name search, an inspector and a molten-ember palette swap.">
+<meta property="og:description" content="97 procedural loading animations drawn on canvas: seven galleries merged and deduplicated into one page, with category filters, name search, an inspector and a molten-ember palette swap.">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/loader-atlas-light.webp">
-<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Loader Atlas", "description": "89 procedural loading animations drawn on canvas: six galleries merged and deduplicated into one page, with category filters, name search, an inspector and a molten-ember palette swap.", "url": "https://theblackcat98.github.io/TheBlackCat/loader-atlas/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/loader-atlas-light.webp" }</script>
+<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Loader Atlas", "description": "97 procedural loading animations drawn on canvas: seven galleries merged and deduplicated into one page, with category filters, name search, an inspector and a molten-ember palette swap.", "url": "https://theblackcat98.github.io/TheBlackCat/loader-atlas/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/loader-atlas-light.webp" }</script>
 <link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
 <script src="../toolkit/toolkit.js?v=1" defer data-tool="loader-atlas"></script>
 </head>
@@ -342,8 +342,8 @@
 
 <header>
   <div class="brand">
-    <h1>Loader Atlas <span class="count" id="count">89</span></h1>
-    <span>six collections merged &amp; deduplicated — one canvas each, zero dependencies</span>
+    <h1>Loader Atlas <span class="count" id="count">97</span></h1>
+    <span>seven collections merged &amp; deduplicated — one canvas each, zero dependencies</span>
   </div>
 
   <div class="controls">
@@ -461,6 +461,49 @@
     };
   }
 
+  /* ── UI Moments marks ─────────────────────────────────────────────────────
+     Eight state marks from @guanmo_ai's "one shape per state" clip. The motion
+     was sampled off the source video at 20 fps onto a 9x9 lattice and stored as
+     nibble tables, so each tile replays the original rather than approximating
+     it. `b64` is frames x 81 cells, two 4-bit absolute-brightness levels per
+     byte; `frames` is the loop length at 20 fps. */
+  const _uiMarkCache = new Map();
+  function uiMark(ctx, t, s, th, b64, frames, hex) {
+    let m = _uiMarkCache.get(b64);
+    if (!m) {
+      const bin = atob(b64), lv = new Uint8Array(bin.length * 2);
+      for (let i = 0; i < bin.length; i++) {
+        lv[i * 2] = bin.charCodeAt(i) >> 4;
+        lv[i * 2 + 1] = bin.charCodeAt(i) & 15;
+      }
+      const n = parseInt(hex.slice(1), 16);
+      m = { lv, r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      _uiMarkCache.set(b64, m);
+    }
+    const N = 9, P = s * 0.0925, x0 = s / 2 - (N - 1) / 2 * P;
+    const f = (t * 20) % frames, i0 = Math.floor(f), i1 = (i0 + 1) % frames, fr = f - i0;
+    const A = i0 * 81, B = i1 * 81, lv = m.lv;
+    const r0 = Math.max(1.5, s * 0.028);
+    const tone = [];
+    for (let q = 0; q <= 8; q++) {
+      const a = q / 8;
+      tone.push(th.pick(`rgba(${m.r},${m.g},${m.b},${a.toFixed(3)})`, 'primary', a));
+    }
+    const core = th.pick('rgba(255,250,244,0.8)', 'bright', 0.8);
+    for (let k = 0; k < 81; k++) {
+      const v = (lv[A + k] + (lv[B + k] - lv[A + k]) * fr) / 15;
+      if (v < 0.07) continue;
+      const x = x0 + (k % N) * P, y = x0 + Math.floor(k / N) * P;
+      const r = r0 * (0.55 + 0.65 * v);
+      ctx.fillStyle = tone[Math.min(8, Math.round(v * 8))];
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      if (v > 0.62) {
+        ctx.fillStyle = core;
+        ctx.beginPath(); ctx.arc(x, y, r * 0.42, 0, TAU); ctx.fill();
+      }
+    }
+  }
+
   function rot3D(x, y, z, rx, ry, rz = 0) {
     const cx = Math.cos(rx), sx = Math.sin(rx);
     const y1 = y * cx - z * sx, z1 = y * sx + z * cx;
@@ -541,7 +584,7 @@
   })();
 
   // =========================================================================
-  // 89 UNIQUE ANIMATIONS (duplicates resolved across the six source files)
+  // 97 UNIQUE ANIMATIONS (duplicates resolved across the seven source files)
   // =========================================================================
 
   const animations = [
@@ -1086,6 +1129,33 @@
     },
 
     {
+  id: 'ui-done-f8', from: 'ui moments · @guanmo_ai', name: 'UI Done',
+  cat: 'minimal',
+  desc: 'Mint check bloom: the tick spreads outward from the centre until it holds complete.',
+  draw(ctx, t, s, th) {
+    uiMark(ctx, t, s, th, 'IiIiIiIiIzNDIzNDTzNDyd9DP1lvUzNP79MyI09DMiIjMyIiIiIiIiIiIiIiIiIzNDIzNDTzNDxt9DP2dvYzNP38QyI09jMiIjMyIiIiIiIiIiIiIiIiIzNDIzR1TzNFha9DP5VvgzNPr5UyI0+EMiIjMyIiIiIiIiIiIiIiIiIzNDIzamTzNGZI9DP8RfszNPj3YyI0+2MiIjMyIiIiIiIiIiIiIiIiIzNDIzi5TzNJQ29DP8RfszNPf2gyI0+4MiIjMyIiIiIiIiIiIiIiIiIzNDIzqKXzNKM29DP5RfkzNPf1oyI1+bMiIjMzIiIiIiIiIiIiIiIiIzNDI1hYbzNIM29DP3RfdDNPb1gyI194QiIjNDIiIiIiIiIiIiIiIiNDNDI2VGfzNVM29TP2RfVDNPb0UyI39WYiIjRDIiIiIiIiIiIiIiIiRkNDI4RFnzNUM29TP2RfVjNvb0VCJI9UciIjVlIiIiIiIiIiIyIiIjZ2NDI3NFjzN0M29zP2RfWDN/b0RiJI9TYyIkZ2MiIiIiIiIiIiIiIkdnRDI0NDbzODM1+DP2RfVjOPb0NyJG9TQyIkdnMiIiIiIiIiIiIiIkVFVDJDNDbzNjM19jP2RfRDNvb0NSJF9TNCIlVFQiIiIiIiIiIyIiIlQ0VDJTNDXzRTM19TT1RfRDNfb0NCJV9TNSIlREUiIiMiIiIiNDIiI0MzVDJTMzXzRTM19UT1RfRDNPb0MyJV9TNSI1QzUiIiMzIiIiNDMiI0MzVDJDMzXzRTM19UX1RfRENPX0MzJF9DNCI0MzQyIiQ0IiIjREMiJDMzRDMzMzX0RTM19UX1RfQ0RPX0M0NF9DMzJEMzNCIiREMiIjNDMiJDIzRDMzMzX0RDM19EX1RfQzNPX0M0M09DMzJEMzNCIjQ0MiIjMzMiIyIzRDMzMzX0RDM19ET1RfQzNPX0MzM09DMjIzMzMyIjMjMiIjIiMiIyIzRDMzMzX0RDM19DT1RfQzNPX0MzI09DMjIzMyMyIjMjMiIzIiMiIyIzRDMzMzXzNDM19DT1RfQzNPX0MzI09DMjIzMyMyIjIjMiIyIiMiIiIzRDIzMzXzNDM19DT1RfQzNPX0MzI09DMiIjMyMyIjIjMiIyIiMiIiIzRDIzMzXzNDM19DT1RfQzNPX0MzI09DMiIjMyMyIjIjMiIyIiMiIiIzRDIzMzXzNDM19DT1RfQzNPX0MzI09DMiIjMyMyIjIjMiIyIiMiIiIzRDIzMzXzNDNF9DT1T/QzNPX0MzI09DMiIjMyMyIjIjMiIyIiMiIiIzRDIzMzXzNDM19DT1TvQzNPX0MyI09DMiIjMyMyIjIjMiIiIyMiIiIzRDIzMzXzNDNV9DT1SvQzNPX0MyI09DMiIjMyMyIjIjMiIyIiMiIiIzRDIzMzXzNDN19DT1d/QzNPX0MyI09DMiIjMyIyIjIiMiIyIiMiIiIzRDIzNDXzNDS29DT1tvQzNPb1MyI09DMiIjMyMyIjIiMiIyIiMiIiIzRDIzNDXzNDbY9DT11vQzNPj3MyI09DMiIjMyMyIjIiMiIyIiMiIiIzRDIzNDXzNDnK9DT1xvQzNPv6MyI09DMiIjMyMyIjIiMi', 30, '#8befc7');
+  }
+},
+
+    {
+  id: 'ui-reading-f8', from: 'ui moments · @guanmo_ai', name: 'UI Reading',
+  cat: 'minimal',
+  desc: 'Cobalt line-by-line: rows light from the left as if the mark were scanning text.',
+  draw(ctx, t, s, th) {
+    uiMark(ctx, t, s, th, 'IzMiIiqrqqqiM0QzMyqrqqQyMzMzIjqqv1M0MzNCIyM0NCIyMyMiMiIzMiIiqrqqqiM0QzMyqrqqQyMzNDIjqqv/Q0MzNDMyM0NCIyMyMiMiIzMiIiqrqqqiM0QzMyqrqqQyRDMzIjqqqvQ0NDMzMyM0NCIyMyMiMiIzMiIiqrqqqiM0QzMyqqqqQyRDM0Mjqqqv9EMzMzMyQ0NCMyIiMiMiIzMiIiqrqqqiM0QzMyqqqqQyRDMzMjqqqq9EMzMyMyQ0MyIyIiIiMiIzMiIiqrqqqiM0QzMyqqqqQzRDMzRDqqqq/0MzMyMzQ0NCMyIiMiMiIzMiIiqrqqqiM0QzMyqqqqQzRDMzQzqqqrr0MzMyIzQ0NCIyIiMiMiIzMiIiqrqqqiM0QzMyqqqqQzQzMzNDqqqrr/MzMzIzQ0NCMyIiMiMiIzMiIiqrqqqiM0QzMyqqqqQzRDQzMzqqqruvMzMyMzQ0NCIyIiMiMiIzMiIiqrqqqiM0QzMiqqqqQzNEQzMzqqqruvQzMyMz9UNCMyQjMiMiIzMiIiqrqqqiM0QzMyqqqqQzNEQzMzqqqruZQzMyIz9UNCMyQjMiMiIzMiIiqrqqqiQ0QzMyqqqqQzNEQzMzqqqruZRTMyIz/0NCMyRDMiMiIzMiIiqrqqqiQ0QzMyqqqqQzNEQzMzqqqruZNDMyIzr0NCMyRDMiMiIzMiIiqrqqqiQ0QzMyqqqqQzNEQzMzqqqruZRUMyIzr/QyMyRUMiMiIzMiIiqrqqqiQ0QzMiqqqqQzNEQzMzqqqruZNEMyIzqvQyMyNEMiMiIzMiIiqrqqqiQ0QzMiqqqqQzNEQzMzqqqruZNERCIzqv9TMyNEQjMiIzMiIiqrqqqiQ0QzMiqqqqQzNDQzMzqqqruZNDRDMzqq9TMyREQzMiIzMjIiqrqqqiQ0QzMyqqqqQzNDQzMzqqqruZNDRTMzqq/0MyRERDIiIzMjIiqrqqqiQ0QzMyqqqqQzNDQzMzqqqruZNDNDMzqrr0MyNENCIiIzMjIiqrqqqiQ0QzMyqqqqQzNDQzMzqqqruZM0NDMzqrr0MyNENDIiIzMjIiqrqqqiQ0QzMyqqqqQzNDQzMzqqqruZMzMzMzqqqjMyNEMzIiIzMjIiqrqqqiQ0QzMyqqqqQzNDQzMzqqqruZMzMzMzqqqjMyNEMzIiIzMjIiqrqqqiQ0QzMyqqqqQzNDQzMzqqqruZMzMzMzqqqjMyNEMyIiIzMjIiqrqqqiQ0QzMyqqqqQzNDQzMzqqqruZMzMzMzqqqjMyNEMyIiMzMiIj+qQ0MyQzMjMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiMzMiIi+qQ0MyQzMjMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiMzMiMi/6Q0MyQzMjMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiMzMiMiv6Q0MyMzMjMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiMzMiMiv/Q0MyMzQjMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiIzMiMiq/Q0MyMzQjMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiMzMiMiq/9EMyM0QzMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiMzMiMiqr9EMyMzQzMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiMzMyMiqr/0MyMzQzMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiIzMyMiqrr0MyMzMzMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiIzMzIzqrr/UyMzMzMiRDMzMiIzIyIjNDMzM0IzMyIiMzMyIyIyMiIiIzMzIjqrqvUyMzQjMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiIzMzMiqrqv9SMzQjMyRDMzMyIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiIzMjMiqruq9SMzQjMiRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiIzMjMyqruq/0MzMjMzRDMzMzIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiIzMjIyqrmqr0MzMjMyRDMzMiIzIiIjNDMzM0IzMyIiMzMyIyIyMiIiMzMjIymqmqr0MzMjMy9DMzMiQzIiIjNDMzM0IzMyIiMzMyIyIiIiIiIzMiIyqqmqqiMzMjMi9DMzMiMzIiIjNDMzMzIjMiIiMzMyIiIiIiIiIzMjIymrqqqiQzQjMi/zMzMiMzIiIjNDMzMzIjMiIiMzMyIiIiIiIiIzMjIymruqqiMzQjMi3zMzMiIzIiIjNDMzMzIjMiIiMzMyIiIiIiIiIzMjIymruqqiMzMjMi3/MzMiIzIiIjNEMzMzIjMiIiMzMyIiIiIiIiIzMjMymruqqiMzMjMiq/MzMiIzIiIjNDMzMzIjMiIiMzMyIiIiIiIiIzMjMymrqqqiM0QjMiq/9DMiIzMiIjNEMzMzIjMiIiMzMyIiIiIiIiIzMjMymrqqqiM0QjMiqq9DMiIzMiIjNDMzMzIjMiIiMzMyIiIiIiIiIzMjMymrqqqiM0QzMiqq/0QiIzMyIjNDMzMzIjMiIiMzMyIiIiIiIiIzMjMymrqqqiM0QzMiqqr0QiIzIyIjNDMzMzIjMiIiMzMyIiIiIiIiIzMjMymqqqqiM0QzMiqqv/QiIzMzMjNDMzMzIjMiIiMzMyIiIiIiIiIzMjMymqqqqiM0Q0Miqqq/QyMzMzIjNEMzMzIjMyIiMzMyIiIiIiIiMzMjMymqqqmiQ0RDMiqqq/QiMzMzIz9DNDMzMjMyIiQzMyIiIiIiIiIzMjIyqqqqmiQ0QzMiqqqqQiMzMzIz9DMzMzMjMiIiMzMyIiIiIiIiIzMiMyqrqqmiQ0QzMyqqqqQiMzMzIj/zQzMzMzMyIiQzMyIiIiIiIiIzMiIyqrqqqiQ0QzMyqqqqQiQzMzIjv/QzMzIzMyIiQ0QyIiIiIiIiIzMiIyqrqqqiMzQzMiqqqqQiMzMzIjq/RDMzMzMzIiQ0QyIiIiIiIiIzMiIyqrqqqiM0QzMyqqqqQiNDMzIjq/9DMzMzMyIiQ0QzIiIiIiIiIzMiIyqrqqujM0QzMyqrqqQiMzMzIjqq9EMzMzMzIiMzQzIiIiMyIiIzMjIyqrq6uiMzQzMyqqqqQiMzNDIjqq/0MzMzMyIiMzRDIiIiMyIi', 60, '#6693f4');
+  }
+},
+
+    {
+  id: 'ui-thinking-f8', from: 'ui moments · @guanmo_ai', name: 'UI Thinking',
+  cat: 'minimal',
+  desc: 'Amber diamond ripple: a ring of dots expands from the centre of a 9x9 lattice and collapses back in.',
+  draw(ctx, t, s, th) {
+    uiMark(ctx, t, s, th, 'IiMzIiIjTkMiI09fQiJPVF9CPlTDbzNPVF9CI09eUiIjT0IiIiMzIjIiMzIiIjP0MiIk5fQiJOU09CT1MzX0NPQ05CIz9eQiIjT0IiIiNDIjIiMzIiIjPlMiIk1NQiJNQ01CT1MzX0NOQz1CIz1dQiIjT0IiIiNDIjIiMzIiIjPlMiIjxMMiI8MzxCTlMyX0NMQjxCIzxMQiIjP0IiIiNDIjIiMyIiIjTkMiIjlJMiM6MjlCTkMiT0NJMjkyIjlJMiIjP0IiIiNDIiIiMzIiIzjmMiI2ZGYyNWMjaDTkIiT0OGMjZSM2ZGYiMzX4QiIiNDIjIiMzIiIzjmMiI2ZGYyNWMjaDTjIiP0OWMjZSNGZGYyMzX4QiIiNDIjIiMzIiIznlMiI2Y2YyNWMjaTTjIiPkOmMjZTM2ZGYyMzXpQiIjNDIjIiMyIiIznLMiI2Y2YyK2MjaTPDIiPDOWMjayM1Y2UyIzvJMiIjMzIjIiMzIiIzeuQiJGY2YyPmMjaDOzIiOjN2MjbjM1Y2UzIz6oMiIjUzIjIiMyMiI0eKQyJOY24yOWIjZjOTIiODNWMjajI+Y29DM0qGQiIiMzIiIjMyIiI192MiJIU2pCVmIibyRyIiNzr2MjZyJZY2kyIzaPUiIiIzIiIiMyIiIze/MiI1U2YyrmIiZyeyIiPDR2MjbzI1YlUyIk/GMiIiQyIiIiMyMiI0Z5UiNPU24yamIjZiVyIiNzRWMjejJfYm9SI0p2MiIiMyIiIiMyMiI0xmMiI3Y2cyRlIjbCRiIiNzemMiZjJHY1cyIjV8QiIiIzIiIiMyMiI0xmMiI2Y2cyNlIjbCRiIiNzjGMjZiJHY1cyIjVuQiIiIzIiIiMyIiI0z2MiJHY2cyRmIibCrzIiPzi2MjZjJHY1gyIjX7QiIjIzIiIiMyMiIjr2MiI2Y2YyRlIiaivzIiTzaWMjZjJGY1UyIjX6MiIiJDIiIjMyIiIjn1MiI2Y2YyRlIiaivzIiTzWWMjZjNGY1UyIjX5MiIiJDIiIiMyMiIjPkMiIiMzIiMzIiIyriIiPzNCMjJSIiIiMiIiTjIiIiIyIiIiMyMiIiJdMiIiIzIibCIiIiNCIiNSIyMiPSIiIiMiIjxCIiIiMiIiIiIiMiIiI9IiIyI2IiPGIiIiIyIiIyIiMjbSIiUiMyIj0iIiIiMiIiIiIiIiIiIkMiIjI+IiI+IiIiIiIiMiIiMj8iIj4iMiIiIiIiIiIiIiIiIiIiIiIjIiIiI5IiIocmIiIiIiIiIicnciIigiIiIiIiIiIiIiIiIiIiIiIiIiIiIiMjIiIj8/MiIiMzIiIj8/MiIiMjMiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiNjIiIiZ3IiIiNkIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiPyIiIiMyIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyIiIiPzIiIiNCIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyIiIiPzIiIiNCIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyIiIiPzIiIiNCIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiJiIiIiX1IiIiNiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiOjIiIiv6IiIiOjIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyIiIiTkIiIi79IiIiPTIiIiIyIiIiIiIiIiIiIiIiIiIiIiIiIiIiIyIiIiP0IiIj/uIiIiP0IiIiIyIiIiIiIiIiIiIiIiIiIiIiIiIiIiNjIiIjfGIiIm38YiIjfXMiIiNjIiIiIyIiIiIiIiIiIiIiIiIzIiIiPDIiIjycMiIsnpwiIjycIiIiOzIiIiIyIiIiIiIiIiIiIiIiIyIiIiTkIiI09vQiI+fm4iI05vMiIiT0IiIiMzIiIiIiIiIiIiIiIiIyIiIiT0IiI09vQiI/bl8yIk9vMiIiT0IiIiIzIiIiIiIiIiIiIiIiNjIiIjjXMiI35tczJtXV1jJH1ecyIjfXMiIiNjIiIiIiIiIiIyIiIiTUMiIj2dMiI9tJ4yPZTErTJNpa4zIj+eMiMyTjIiIiMyIi', 40, '#f4ac75');
+  }
+},
+
+    {
       id: 'zen-ripples-f4', from: 'kinetic atlas',
       name: 'Zen Ripples',
       cat: 'minimal',
@@ -1345,6 +1415,24 @@
         ctx.restore();
       }
     },
+
+    {
+  id: 'ui-remembering-f8', from: 'ui moments · @guanmo_ai', name: 'UI Remembering',
+  cat: 'fluid',
+  desc: 'Magenta spiral: dots converge inward to a single held point, then release.',
+  draw(ctx, t, s, th) {
+    uiMark(ctx, t, s, th, 'MzQ0Qzabzu/0YzNEX0QyMzT0MiIzT0IiMiNDIiIjMzMyIiMzMiIiMyMzM0QzZ5vP/0QzMzX0MyMzTkMiIzT0IiMiT0IiIjMzMyIiMzMiIiMyMzM0RDVnnN70QzMzXzMyMzT0IiIzT0IiMiT0IiIjTzMyIiMzMiIiMyMiIzMzRFes3kMyM0T0IiMzT0IiIzT0MiMjT0IiIzT0MyIiPzMiIiMyMiIzMzM0V5zUIyMzTjIiMzTzIiIzXzMiMjX0IiIzX0MyIj/zMiIiMyMiIzMzMzRnm0IyMzTDIiMzTkMiIzTkMiMjX0IiI0b0MyI//zMiIjMyMiIzMzMjRGiUIyIzSzIiMzTTIiIzTjMiMjX0IiJUX0MyP/7zMiIzMyMiIyMzMjM0Z0IyIzSTIiMzOzMiIzTTMiMjTjIjREXzMz/+/zMiMzMyMiIyMzMiMjVUIyIyNzIiMzSTMiIzOzMjMjTTI0REXzM//u7zMjM0MyMiIyMzMiMjREIyIiNTIiMzNzMiMzOTMzMjSzJENETTP/7/7TNDRENDMiIyIzMiMjNEIyIiNDIiMzNTMiMzNzNDMjOTP0RETDT///7DNDRDMyMiIyIzMiMjNEIyMiMzIyMzNDIzMzNTT0MjNjT0RESTT//+2jNERDMyMiIyIzMiMjM0IyMiMzJDMzMzP0MzNDT0MjNST1RENzTv/syDM0NDMyMiIyIzMiMjM0MzMyMzP0MzIzP0MzMzT0MjNCT1RDNTPv7MlzM0NDMyMiIyIzMzMjM0T0IiIzT0MyIzT0MzMyT0MiMyT1NDJDPd25hjNEMyMyMjIyIzNEIiM0T/QiIzTkMyIzT0MzMyT0MiMyTlMzIzPcuHVDNEMyMyMjIyIzNEMjM0T/8yMjTlMyMzP0MzMzTkMiMyTUMzIzPLl2QzNEMyMyMjMyMzNEQzM0P//zIjTlNDIzTkMzIzPUMiMyTEMzIzO5dkMzMzMyMyMjMyMzNEREM0P///MjTlNEMzTUMzMzPEMiMySzMjIzOXZDMzMzMiMyMjMzMzNFREM0Pv//8zTUNEQzPDMzMyOzMiMyODMjIzN2VDMzMzMyMyMiMzMzNEREQ0Pf//8zTDNE8zOzMzQzOTMiMyNzMjIzNUQzMzIiMiMyMjMzMzM0REQ0PN//8zOjNE8zODMz8zNzMiMyNTIiMzNUQzMzIiMyMyMiMzMzM0REQ0O87/8zODM08zNyM08zNjMj9CNCIjMzNDQzMzIiMyMyMiMzMzMzREQ0Oazu4zNjM08zNTM08zNCMk9CMyI08zMzQjMzIiMiMyMiMzMzMzNEQzN4vN8zNTM08zNDM08zMyNF9CMjP/8zMzMzMzIiIiMyMiIyMzMzMzQzJXnM0zJDM09DMjM08zMjVF9CMk//8zMzM0MzIyMyMyMiIzMzMzMjQzJFeLwzIzM04zMzM08zM0RF9CM///8zMzNDMzMiMiMyMiIzMzMiIjMzI0Z4wzIzMzwzMkM04zNPZF9CM//v8zMzRDMzMiMiMyMiIyIzMiIjMzIzRngzM0MzszM/UzwyNPVE4yNP//8zMzRDMzMiMiMyMiIzMzMzIiMzM0NFczJPQzgzNPUzsyM/VE0yM//+4zMzQzMzMiMiMyMiIzMzMzIjMzM0REUzJP9DczNPUzkyM/VEsyNP/9wzM0QzMzMiMiMyMiIzMzMzMjMzM0RDUjJP/0UzNPZTcyM/ZEgyNO/sszMzQzMzMiMiMyMiIzMzMzMjMzM0REQzJP//QzM+ZEUyM/VEgyM+7KgzMzQzMzMiIiMyMiIyMzMzMjMzM0REQzI/7/QzM+ZvUyNOU0YyM9yoczMzMzMzIiIiMyMiIyIzMzMjMzM0REQzI///QzM/VfQyNORPUyM8uXUzMzMzMzIiIiMyMiIyIzMzIjMzIzREQzI///QzM9VvQyM8X/QyM7l2UzMyIyMzIiIiMyMiIyIzMzIjMzIzNEQzI97/QzM8VfQyM7//QyM4dlQzMzIyMzIiIiMyMiIyIzMzIjMzIzNEQzI87vQzM89vQyM5//QyM3ZUMzMzIyMzIiIiMyMiIyIzMzMjMzIzNEMzI73/QzM6//QyM3//QyM1VEMzMzIyMzIiIiMy8iIyIzMzMjMzMzNEMzI4zeMzM3/+QyM2//QyM0REMzMyIyMzIiIiMy7yIyIzQzMjMzMzMzMzI3rNMzM2/9QyM0/uQyMjRDMzMzIyMzIiIiMy7/MyMzQ0MjMzIzMzMzI1isMzM0/9MyMz7+QyMyRDMzMyIyMzIiIiMy7/8yMzREMyMzIzMzMzI0Z5MzMj/7MyMz/cQyMzNDMzMyIyMzIiIiMy///zIzREQzMzIzMzMzIjRXMzMj/5MyMz3LMyMzNDMzMyIyMzIiIiMy7///MzRERDMzIzMzMzIjRFMzMj74MyMzy4MyMzMzMzMyIiMzIiIiMy7///8zQ0RDMzIzMjMzIjM0MzMjzWMyMzuHMyMiMzMzMyIyMzIiIiMy3////zRERENDMzIjMzIzM0MzMjvEMyMzh1MyMjMzMzMyIyMzIiIiMyzf/+//M0REREMyIjMjIiMyMzIzmjMyMzdUMyMjMzMzMyIyMzIiIiMyrN7+//M0RERPIyIjMzIiMyMzMjeDMyMiVDMyMiMzMzMyIyMzIiIiMyis3///MzRDRPIyIjM/IiMyMzMjRjMyMiMjMyMiMjIzMyIiMzIiIiMyZ6zf//IjMzNPIiIiNPIiMiM/IiNDMzMiIiMyIiIiIzMyIiMzIiIiMyRnm9//IiIjNPIiIiNPIiMiNPIiIzM/IiIiMzIiIiIzMyIiMzIiIiMyNWes3/IiIiNPIiIiNPIiMiNPIiIzNPIiIiNPIiIiMzMyIiMzIiIiMyJFaKzeIiIiNPIiIiNPIiMiNPIiIzNPIiIiNPIiIiNPMyIiMzIiIiMyI0RnrdIiIiNOIiIiNPIiMiNPIiIzNOIjIiNfIiIiNPMyIiNPIiIiMzIjNGesIiIiNNIiIiI+IiMyNPIiIzNPIjIiNPIiIiNPMyIiNPIiIiNPIjM0aKIiIiNMIiIiJOIiMiM+IiIzNPIiIzNPIiIiNPMyIiNPIiIiP/IzIzRoIiIiNKIiIiI9IiMiI9IiIzM/IiIjNPIiIiNPMyIjRPIiIk//IzIyRGIiIiNIIiIiI7IiMiI8IiIzM9IiIjNPIiIiNPMyI0RfIiI///IzIyM0IiIiM2IiIiIoIiMiI6IiIzM8IiIjNNIiIiNPMyNERfIiP///IiIyIzIiIiM0IiIiImIiMiI4IiIzI6IiIiM8IiIiM9MzQ0ROIj//7/IiIyIzIiIiM0IiIiIlIiMiI3IiIzI4IiIiM6IiIiM9M0RERNJP/v7/IiIyIzIiIiMzIiIiIjIiMiI0IiIzI3IiIiM3IiIiI6M0RENMT//v/dIiIyIzIiIiMzIiIiIjIiMiIzIiIzI1IiIiM3IiIiI4NERDM6/+7v3cIiIyIzIiIiMzIiIiIjIiMiIzIiIzI0IiIiM1QyIiI29EQzQ4/u7+3JIiIyIzIiIiMzIiIiIjIiMiIzIiIzIzMyIiMk8zIiI09EQ0M2/v/sunIiIyIzIiIiMzIiIiIjIiMiIzMyIzIz8yIiMj8zIiIz9ERDM0/u7LqGIiIyIzIiIiMzIiIiIjMiMiIz8yIzIz9CIiMi9DIiIz5EQzMz7+zJhkIiIyIzMiIiMzMiIiIj8yMiIz8yIzIz5CIiMi5DMiIz9EMyMz3tuXZUMiIyIzMiIiMz8yIiIj9DMiIz9DIzIz9CIiMi5DIiIz9DMyMz3Lp1QzQiIyIz8yIiMz9CIiIj9DMiIz4yIzIz5CIiMi5DIiIz4zMyMzy5dkMzQyIyIz/zIiMz9CIiIj9CMiIz4yIzIz9CIiMi4zIiIz0zIiMzuXZDMzRDIyIz7/MiMz9DIiIj9DMiIz4yMzIz5CIiMiwzIiIzszIiMzl2VDMzREQyIz/v8yMz9DMiIj5DMiIz0yMzIzxCIiMiwyIiIzkzIiMzdkQzMzNFRCIz/v/zMz9TMiIj8zMiIzwyMzIzsyIiMikyIiIzgyIiMzZDMzMzNEREIz//7/Mz5TMzIjwzMjIzwyMzIzkyIiMicyIiIzYyIiMzVDMiMzNEREQz7v//8zxDMzIjwyMjIzoyMzIzcyIiMiYiIiIzUyIiMzMyMiMzMzNERDze///0tDMzMjkyMzIzcyMzIzYyIiMiQiIiIzMyIiMzMyMiMzMzNERDvN///0lDMzTzcyMzMzYiIzIyQyIiMiMiIiIzMyIiMzIiMiMzMzNERDm87//0czMzT0UyMzTzQiIzMyQyIiMjMiIiIzMyIiMzIiMiMz', 80, '#f492e6');
+  }
+},
+
+    {
+  id: 'ui-waiting-f8', from: 'ui moments · @guanmo_ai', name: 'UI Waiting',
+  cat: 'fluid',
+  desc: 'White sand: the upper rows drain into the lower ones, hold, and reset.',
+  draw(ctx, t, s, th) {
+    uiMark(ctx, t, s, th, 'iqmqqpbuVf7mJt/u5iIm7uZCIjfnMiIlNjUiJSXkNTU07jM1iYmZiYiqmZqpbuVU7mJt/u5iIm7uZCIjfnMiIlNjUiJSXkNTU07uQ1iYmZmYiqmZqpbuVU7mJt/u5iIm7uZCIjZmMiIlTjUiJSRkNTU07uQ1iYmZmYipmZqpbmRE7mJt7u5iIm7vZCIjZmMiIlTjUiJURkNTVO7eQ1iZmZmYipmZqpbmRE7mJt7u5iIm7vZCIjf3MiIlNjUiJUXkNTVO7eQ1iZmZmYipmZmpbmREXmJd7u5iIm7vYyIjf3MiIlNjYiJUXkRTVO7u5FiZmZmYiZmZmpU0REXmJd7u5iIm7vYyIjf3MiIlNjYiJkXkRTbu7u9FiZmZmYiZmZmZU0RERFJd7u5SIm7vYyIjZ2MiIlTjYiJUR0Rjbu7e/miZmZmYiZmZmZU0Q0RFJd5e5SIm7uYyIjZ2MiIlTzYiJUXkRjbu7u/miZmZqYiZmZmZUzM0RFJdRe5SIm7uYyIjfmMiI2VzYiJl70Rjbu7u/miZmZqYiZmZmZUzM0RFJdRe5SIm7uYyIjfmMiI2VzYiJl70Rjbu7u/miZmZqYiZmZmZUzMjRFJdRE5SIm7vYyIjfmMiI2WEYiJl7uVjbu7u/miZmZqYiZmZmZUzMjRFJTNE5SIm7vYyIjZ2MiI2X0YiJ+7uVjbu7u/miZmZqYiZmZmYUzMjRFJTM05SIm7vYyIjZ2MiI2X0YiJ+7uVjbu7u/miZmZqYiZmZmYUzMjM1JTMzNSIm7uYyIjbmQiI2VkcyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIm7uYyIjbmQiI2VkcyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIm5OYyIjfnQiI2XlcyJu7u9jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIm5OUyIjZ2MiI2XlcyJu7u9jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlNOUyIjd2MiI27kcyJu7u5jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlROUyIjfmMiI27kcyJu7u5jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlROUyIjfmQiI27kcyJu7u5jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlROUyIjfmMiI27kcyJu7u5jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlNOUyIjd2MiI27kcyJu7u5jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlMzUyIjd3QiI27ugyJu7u5jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlNEUyIjfoQiI27ugyJu7u5jbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlNEUyIjfoQiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlNEUyIjfoQiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlMzUyIjd3QiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlMzUyIjd3QiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlNDUyIjfoQiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlNDUyIjfoQiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlNDUyIjfoQiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlMzUyIjdXQiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlMzUyIjdXQiI27ugyJu7u5zbu7u/miZmaqYiZmZmYUzMjM1JTMzNSIlMzUyIjdXQiI27ugyJu7u5zbu7u/miZmaqYOJmZlTU1MjOJJVMzMyIlMzVCI0dXQiN27uYi7u7udDmu7uc1NJma9zOJmZlTU0MjmEJTUzM4I1YzUyZ35WVV/u7nUiru7nNDSq7vY1NJrvhzOJmZlTUzNTOENTNTOY/oYzU4/u5WMiru7nUimu50NDSu5jM1NJ+ZhzOZmZlTr3MjU5ruc1M5ru5jU4vu5GMpru5jUpruc1NInmMzU4NImZiDOK/5lTWb7kM0q+/nMyru7nU17u9GMiY2ZTU5JSUzOYQzMziVNImZhzOKuv9Tqr7/Y07u/oMybu7vUyM2ZGUiIlNTUlJSUzNDQ0MziYNYmZhzOquqtjrv/+5kVu/+4yI27vYyIjZGMyIlNTUiJSMzNlRDMzM4NZmZiDmquqqqbv/+/2Nu/+5iI37vYyIjZGMiIlNTUiJSMzNTUzMzM1iYmZiImqqqqqbv7+/2Nu/+5iI37vYyIjdGMiIlNTUiJSMzNTUzMzM1iYmZiImqqqqqbv7+/2Nu7+5iI37uYyIjfmMiIlNjUiJSTkNTUzNjM1iYmZiImqqqqqbv7+/2Nu7+5iI37uYyIjfmMiIlNjUiJSTkNTUzNjM1iYmZiImqqqqqbv7+/2Nu7+5iI37uYyIjfmMiIlNjUiJSTkNTUzNjM1iYmZiImqqqqqbv7+/2Nu7u5iI27uYyIjdmMiIlTjUiJSNjNTUzTjM1iYmZiImqqqqqbv7+/2Nu7u5iI27uYyIjdmMjIlTjUiJSNjNTUzTjM1iYmZiImqqqqqbv7+/2Nu7u5iI27uYyIjfmMiIlNjUiJSTkNTUzNTM1iYmZiImqqqqqbv7+/2Nu7u5iI27uYyIjfmMjIlNjUiJSPkNTUzRTM1iYmZiImqqqqqbv7+/2Nu7u5iI27uYyIjfmMiIlNjUiJSPkNTUzRTM1iYmZiImqqqqqbv7+/2Nu7u5iI27uYyIjZmMiIlTjUiJSNjNTUzTjM1iYmZiImqqqqqbv7+/2Nu7u5iI27uYyIjZmMiIlTjUiJSNjNTUzTjM1iYmZiImqqqqqbv5u/2Nu7u5iI27uYyIjfmMiIlNjUiJSTkNTUzTzM1iYmZiImqqqqqbv5u/2Nu7u5iI27uYyIjfmMiIlNjUiJSTkNTUzTzM1iYmZiImqqqqqbv5u/2Nu7u5iI27uYyIjfmMjIlNjUiJSTkNTUzTjM1iYmZiImqqqqqbv5u/2Nu7u5iI27uYyIjZmMiIlTjUiJSNjNTUzTjM1iYmZiImqqqqqbuZu/2Nu7u5iI27uYyIjZmMiIlTjUiJSRjNTU0/jM1iZmZiImqqqqqbuVu/2Nu7u5iI27uYyIjfmMiIlRjUiJSX0NTU0/jM1iZmZiI', 60, '#f2f2f2');
+  }
+},
 
     {
       id: 'vector-mitosis-f2', from: 'five-star collection', name: 'Vector Mitosis', cat: 'fluid',
@@ -2070,6 +2158,15 @@
         ctx.fill();
       }
     },
+
+    {
+  id: 'ui-writing-f8', from: 'ui moments · @guanmo_ai', name: 'UI Writing',
+  cat: 'kinetic',
+  desc: 'Rose cursor: a bright head advances one dot at a time, chaining across the text rows.',
+  draw(ctx, t, s, th) {
+    uiMark(ctx, t, s, th, 'QzM0My/////zREVEMy////MyREVEMz//////MzMzMz8yMzMyMiIyIyQzM0My/////zREVEMy////MyREVEMz//////MzMzMz8yMzMyMiIyIyQzM0My/////zREVEMy////MyREVEMz//////NDMzMz/zMzMyMyIyIyQzM0My/////zREVEMy////MyREVEMz//////MzMzMz8yMzMyMiIyIyQzM0My/////zREVEMy////MyREVEMz//////NDMzMz/zMzMyMjIyIyQzM0My/////zREVEMy////MyRFVEMz//////NEMzMz//MzMyMzIjIyQzM0My/////zREVEMy////MyRFVEMz//////NEQzMz//8zMyMzMzIyQzM0My/////zREVEMy////MyRFVUMz//////NEQzMz//8zMyMzMzIyQzM0My/////zREVEMy////MyRFVUMz//////NEQzMz//8zMyMzMyIyQzM0My/////zREVEMy////MyRFVUMz//////NFQzMz//8zMyMzMyIyQzM0My/////zREVEMy////MyRFVUMz//////NFRDMz///0MyMzMzIyQzM0My/////zREVEMy////MyRFVUMz//////NFRDMz///0MyMzMzIyQzM0My/////zREVEMy////MyRFVUMz//////NFRDMz///0MyMzMzIyQzM0My/////zREVEMy////MyRFVUMz//////NFRDMz///0MyMzMzIyQzM0My/////zREVEMy////MyRFVUMz//////NFRDMz///0MyMzMzIyQzM0My/////zREVEMy////MyRFVUMz//////NFRDMz///0MyMzMzIyQzM0My/////zREVEMy////MyRFVUMz//////RFRDMz///0IyMzMzIzQzM0My/////zREVEMy////MyRFVUMz//////RFRDMz///0IyMzMzIzQzM0My/////zREVEMy////MyRFVUMz//////RFRDMz///0IyMzMzIzQzM0My/////zREVEMy////MyRFVUMz//////RFRDMz///0IyMzMzIzQzM0My/////zREVEMy////MyRFVUMz//////RFRDMz///0IyMzMzIzQzM0My/////zREVEMy////MyRFVUMz//////RFRDMz///0IyMzMzIzQzM0My/u/v/iREREMy7//9MyNEVEMz//7+/9RERDMz7/7jMyMzMzIzQzM0My3d3d3SRDREMy3e3tIiNEVEMz3d3t3cREQzMi3t3DIyMzMzIyQzM0Mi3LzLvDRDQzMyzMzMMiM0Q0MzzMzMzLNEMzMivMzDIyMzMzIzQzMzMi2aqZmCNDMzMymZqZMiMzMzMzmaqqqpMzMyMiqqqTIyMjMzIyMzIzMi14d3hyMzMyIyd3h3IiMyMzMzeHh3d3MzMyMid3diIiMjMiIyMzIjIi1mVVVSMzIzIiVVZWIiMiIzMiZmZWZVMjIiIiZmZiIiMjMjIyMzIiIi1kRENCMzIyIiREQzIiIiIyIjRDM1M0MiIiIiRERCIiIjMiIyMzIiIi1kMzMyMzIyIiMyMzIiIiIyIjMzMzMzMiIiIiMzNCIiIjMiIyMzIiIi9kMzMyMzIyIiMyMjIiIiIyIjMyMjMjMiIiIiMzMyIiIjIiIyMzIiIi9kMzMyMzIyIiMyMjIiIiIyIiMyMjMjMiIiIiMzMyIiIjIiIyRDIiIi/0MzMyMzIyIiMyMjIiIiIyIiMyMjMjMiIiIiMzMyIiIjIiIyMzIiIi9kMzMyMzIyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyMzIiIi9kMzMyMzIyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyRDIiIi//MzMyNDIyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyRDIiIi//MzMyNDIyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyRDMiIi//9DMyNDMyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyRDIiIi//MzMyMzIyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyRDMiIi//8zMyMzMyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyRDNDIi///0MyMzMyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyRDNFIi////QyMzMyIiMyMjIiIiIyIiMyMjMiMiIiIiMzMyIiIjIiIyRDM1Ii////MyMzMyIiMyMjIiIiIyIiMyMjIiMiIiIiMzMyIiIjIiIyRDMzIi////MyMzMzIiMyMjIiIiIyIiMyMjIjMiIiIiMzMyIiIjIiIyRDMzIi////MyMzMzIiMyMjIiIiIyIiMyMjIjMiIiIiMzMyIiIjIiIyRDM0NC/////0MzMzMyMyMjIyIiIyIiMyMiIiMiIiIiMzMyIiIjIiIyRDM0NC/////0MzMzMyMyMjIiIiIyIiMyMiIjMiIiIiMzMyIiIjIiIyRDMzMy/////zQzQzIy8yMjIiIiIyIiMyMiIjMiIiIiMzMyIiIjIiIyQzNEMy/////zMzMzIyMyMjIiIiIyIiMyMiIjMiIiIiMzMyIiIjIiIyQzNEMy/////zMzMzIyMyMjIiIiIyIiMyMiIjMiIiIiMzMyIiIjIiIyRDNEMy/////zRDMzIy/zMjIiIiIyIiMyMiIjMiIiIiMzMyIiIjIiIyRDNEMy/////zRDMzIy/zMjIiIiIyIiMyMiIjMiIiIiMzMyIiIjIiIyRDNEMy/////zREQzIy//MjIiIjIyIiMyMiIjMiIiIiMzMyIiIjIiIyRDNEMy/////zRDMzIy/zMjIiIzIyIiMyMiIjMiIiIiMzMyIiIjIiIyRDNEMy/////zRDMzIy//MjIiIyIyIiMyMiIjMiIiIiMzMyIiIjIiIyRDNEMy/////zREQzMy//8zIiIyIyIiMyMiIjMiIiIiMzMyIiIjIiIyRDNEMy/////zRERDMy///0IiMzMzIiMyMjIjMiIiIiMzMyIiIjIiIyRDNEMy/////zRERDMy///0IiMzMzIiMyMjIjMiIiIiMzMyIiIjIiIyRDNEMy/////zRERDMy///zIiMzMzIiMyMiIjMiIiIiMzMyIiIjIiIyRDNEMy/////zRERDMy///zIyMzMzIiMyMjIjMiIiIiMzMyIiIjIiIyRENEIy/////yRERDMy////IiQzMzIi8yMiIiMiIiIiIiIiIiMiIiIyNDM0My/////yRERDMy////IiMyMzIi8yMiIiMiIiIiIiIiIiIiIiIiNDM0My/////yRERDMy////IiMzMzIi7yMiIiMyIiIiIiIiIiIiIiIiNDM0My/////yRERDMy////IiMzMzIi8yMiIiMiIiIiIiIiIiIiIiIiNDM0My/v///yREREMy////IiMzMzIi8yMiIiMiIiIiIiIiIiIiIiIiNDM0My/////yREQ0Mi////IiRUMzIi//MiIiMzIiIiIiIiIiIiIiIiNDM0My/////yREQ0Mi////IiRUMzIi//MiIiMzIiIiIiIiIiIiIiIiNDM0My/////yREQ0Mi////IiRVMzMi//8yIiMzMiIiIiIiIiIiIiIiNDM0My/////yREQ0Mi////IiRUMzIi//MiIiMzMiIiIiIiIiIiIiIiNDM0My/////yREQ0Mi////IiNVQzIi//8iIiMzMiIiIiIiIiIiIiIiNDM0My/////yREQ0Mi////IiNEUzMi///zIiMzMyIiIiIiIiIiIiIiRDM0My/////yREQ0My////MyRVREMi////MiMzMzIiIiIiIiIiIiIiRDNEMy/////yREQ0My////MyRUREMi////QiMzMzIiIiIiIiMiIiIiRDRDMy/////yREQ0My////MiREREMi////IiMzMyIiIiIiIiIiIiIiRDQ0My/////zRFQ0My////MiREREMj////IiMzMzIiMiIiIiIiIiIiREM0My/////zRFQ0My////MyRERFRD/////zMzMzMzMiIjIiIiIiIiREM0My/////zREREMy////MyRERFRD/////zMzMzMzMiIiIyIiIiIjREM0My/////zREREMy////MyRERFRE//////MzMzMzMiIiIyIiIiIjNEQ0Qy/////zREREMy////MyREREQz/////zMzMzMzIiIjIyIiIiIjNEQ0Qy/////zREREMy////MyRERFQz/////zMzMzMzIiIjIyIiIiIj', 80, '#f489ac');
+  }
+},
 
     {
       id: 'vernier-dial-f3', from: 'remastered v2', name: 'Vernier Dial',
@@ -4201,6 +4298,15 @@
     },
 
     {
+  id: 'ui-searching-f8', from: 'ui moments · @guanmo_ai', name: 'UI Searching',
+  cat: 'optical',
+  desc: 'Cyan radar sweep: a bright head travels the lattice with a fading tail behind it.',
+  draw(ctx, t, s, th) {
+    uiMark(ctx, t, s, th, 'IiMzIiJEIiQzRDIiIy/zMyIk3d3zMjmGQyYjNUMiMyJE0yQyIiRDIiIiMzIiJEIiQzRDIiIy7/MyIku7vzMjZlQyYjNDMiMyJEwyQyIiRDIiIiMzIiNEIiQzTzIiIyzvQyIkeInzMjVUQyUjJDMiMyI0syQyIiRDIiIzMzIiP1IiQzP/QiIyq+8yIkZnfzMjNEMyUjIzMiMyIzsyQyIiRDIiIyMzIiP1IiQzPfQiIyeb8yIkVVXzMjM0MyUjIzIiMyIzoyQyIiRDIiIzNDIiPfQiQzOv8yIyV40yIkRFXzMjM0MyUjIzIiMyIzoyQyIiRDIiIzREIiOt8yQzOP8yIyRnsyIkQ0XzMjM0MyUjIzIiMyIzkyQyIiNDIiI09EIiKM8yQzN/0yIyRGkyIkQ0TzMjMzMyUjIzIiMyIzgyQyIiNDIiIz71IiJ67zQzJvz0MyRFf0IkQ0XzMjMzNCUjIzIiMyIzgyQyIiNDIiIzzlIiJozzQzJen0MyREX0IkQ0TjMjMzNCUjIzIiMyIzcyQyIiNDIiIjrfQiJWjvQzNffkMyQzXUIkQ0PjMjMzNCQjIzIiMyIzYyQyIiNDIiIje+MiJVe/QzNNfPMyQzW0IkQzPjMjMzNCQjIzIiMyIzYyQyIiNDIiIjWMMiJVWN8zNNWPMyQzSDIkQzPjMjMzNCQjIzIiMyIzUyQyIiNDIiIiRZMyJVR7/zNNR+9SQzRvQ0QzP0MjMzMyQjIzIiMyIzUyQyIiNDIiIiRXQyJVRp3zNMRc9SQzRvQ0QzPkMkMzMyQjIzIiMyIzUyQyIiNDIiIiNFMyJVRHrTNMNI7zQzNd80QzPkMkMzNCQjIzIiMyIzUyQyIiNDIiIiNEMyJENFjDJKNHzjQyNM/0QzPkM0MzMyQjIzIiMyIzUyQyIiNDIiIiNEIyJENEeTJKM1nDQyNI7/QzPkNFMzMyQjIzIiMyIzUyQyIiNDIiIiNDIiJENEVyJKM1ajQyNHzvQzP///MzMzRFIzIiMyIzQyQyIiNDIiIiNEIiJENERTJIM0ZzQyNGnNQzP+//MzM0REIzIiMyIzQyQyIiNDIiIiNDIiJEMzRCJIMzRiQyM1eKQzP+7tMzM0T/IzIiNDIzQyQyIiNDIiIiNDIiJEMzRCJHMzRSQyM1V3QzP8vLMzM0/+IzIiRTIzQyQyIiNDIiIiNDIiJEIzRSJHIzRCQyM0RVQzPpmIMzMz/sIzIiTzIzQyRSIiNDIiIiNDIiJEIzRSJGMzRCQyM0RVQzP4h2MzNP/KIzI0/jIzQzTzIiNENDIiNDIiJEIzRCJGIzNCQyM0NEQzP3dlMzNP+XIzIz/TIzQzTzIiNENDIiNDIiJEIzRCJFIiNCQyMzNEMzPlZUMzNP92IzJP+jIzQ0/TIiNEQzIiNDIiJEIzRCJFIyNCQyMzM0MzPlVEMzNM9lIzI/2DIzRP+zIiNEMzIiNEIiJEIzRCJFIiNCQyMzM0MzPlREMzNJ9UIzI+lyIzQ/ySIiNPQzIiNEIiJEIzRCJEIiNCQyMzM0MzT1REMzP39UIzT8dSI0X9liIiX+MjIiNEIiJEIzRCJEIiNCQyMzM0MzT0Q0MzP25EIzP5ZSIzT8dSIiXsMiIiNDIiJDIyRCJEIiNCQyMzM0MzT0Q0MzPV00IzTnVCJE/ZVCIj/ZMyIiMzIiJDIiQyJDIiIyQyMzIkMzT0MzMzOlw0Iz/FRCI1+3RCIj6mIiIiMzIiJDIiQyJDIiIyQyMzIkMzT0MzMzOFs0Iz6URCJP+FRCI011IiIiMzIiJDIiQyJDIiIyQyMzIkM0XzMzM091s0Nf50NCv/90RCNEp0IiIiMzIiJDIiQyJDIiIyQyMzMkMzTzMzM09kozNetjNCv99kRCIzdTIiIiQzIiJDIiQyJDIiIyQyMzMkM0TzMzRP1kozv+hTNCnb9kRCIzhDIiIiQzIiJDIiQyJDIiIyQyMzMkMzTzMzv+pUkzncdDNCep9TRCIzdDIiIiQzIiJDIiQyJDIiIyQyMzMkQzTzMz7thUgzi5VDNCaH5TRCIiZDIiIiQzIiJDIiQyJDIiIyQzQzMk///zMz3cZUgzaHRCNCRm9TRCIjRDIiIiQzIiJDIiQyJDIiIyQzQzMk7u/zMzupVUczRmQyNCNW5TRCIiRDIi', 40, '#7aeaf4');
+  }
+},
+
+    {
       id: 'warp-tunnel-f4', from: 'kinetic atlas',
       name: 'Warp Tunnel',
       cat: 'optical',
@@ -4732,6 +4838,15 @@
         ctx.fill();
       }
     },
+
+    {
+  id: 'ui-reasoning-f8', from: 'ui moments · @guanmo_ai', name: 'UI Reasoning',
+  cat: 'organic',
+  desc: 'Violet upward fork: one bright dot climbs the trunk and splits, leaving the branching tree behind it.',
+  draw(ctx, t, s, th) {
+    uiMark(ctx, t, s, th, '9DX1NPT09fTzT09PTzM/U09DM05PQyMjT0MiIiPzMiIjPzMiMiTzMi9DX1NPT09fTzT09PTzM/U09DM05PQyMjT0MiIiPzMiIjPzMiMiTzMi5DT0M+T09fPkT09PTzM/U09DM05PQyMjT0MiIiPzMiIjPzMiMiTzMi5DT0M+T09fP0T09PTzM/U09DM05PQyMjT0MiIiPzMiIjPzMiMiTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzMiMiTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzMiMiTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzMiMiTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzMiMyTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzIiMyTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzIiMyTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzIiMyTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzIiMyTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzIiMyTzMi5DT0NOT09fP0T09PTzM/VE9DM09PQyMjT0MiIiPzMiIjPzIiMyTzMi0zTkNNT09fPkP09PTzM+VE5DM09PQyMjPkMiIiPjMiIjPzIiMyPzMiwzTUNMTk1dPTPU1NTTM8VE1DM01NQyMjPUMiIiPTMiIjPTIiMyPTMiwzPEM8PUxMPDPExMTDI8Q0wyM0w9QiMjPDIiIiPDIiIjPDIiMiPDMikzOTM5SklKOTOjo6SiM5QzoyM0o6QyMjOjMiIiOTIiIjOSIiMyOzMicyNzM3SDhHNzNzg4NyI3QzcyMzg4QyMjNzIiIiNyIiIjNyMiMyOzIiUyNTMmNTY2NjNjY2NiImMzYyMjY2QyIjNjIiIiJSIiIjNTMiMiOzIiMyNDMkMzQ0NCNCQ1NCIkIjMyMjM0MyIjIyIiIiJDIiIiNCMiMyOzIiIiIyIjIyMiMyIiIjIiIiIiIiIiMjIiIiIiIiIiIyIiIiMyIiIiOzIiIiIyIjIyMiMyIiIiIiIiIiIiIiMjIiIiIiIiIiIyIiIiMyIiIiPzIiIiIiIjIyMiMyIiIiIiIiIiIiIiMjIiIiIiIiIiIyIiIiMyIiIiPzIiIiIiIiIyMiIyIiIiIiIiIiIiIiMjIiIiIiIiIiIyIiIiMyIiIiPzIiIiIiIiIyMiIyIiIiIiIiIiIiIiMjIiIiIiIiIiIyIiIiMyIiIiPzIiIiIiIiIyMiIiIiIiIiIiIiIiIiMjIiIiIiIiIiIyIiIiMyIiIiPzIiIiIiMiIyMiMjIiIiIiIiIiIiIiMjIiIiIiIiIiIyIiIiPzIiIiPjIiIiIiIiIyMiIjIiIiIiIiIiIiIiMjIiIiIiIiIiIyIiIiPyIiIiPjIiIiIiIiIyMiIjIiIiIiIiIiIiIiMjIiIiIiIiIiIyIiIiPyIiIiPjIiIiIiIiIyMiIjIiIiIiIiIiIiIiMjIiIiIiIjIiIyIiIiPzIiIiPjIiIiIiIiIyMiIiIiIiIiIiIiIiMiMjIiMjIyIiIiPzIiIiPjIjMiTzIiIiIiIiIyMiIiIiIiIiIiIiIiMiMjIiMjIyIiIiPzIiIiPzIjMiTzIiMiIiIiIyMiIiIiIiIiIiIiIiIiMjIiMjIyIiIiPzIiIiPjIiMiTjIiIiIiIiIyMiIiIiIiIiIiIiIiIiMjIiMjIyIiIiPzIiIiPzIiMiTjIiIiIiIiIyMiIiIiIiIiIiIiIiIiMjIiMiIyIiIiPzIiIiPzIjMiTjIiIiIiIiIyMiIiIiIiIiIiIiIiIiMzIiMjL0IiIiPzIiIiPzIjMiTzIiIiIiIiIyMiIiIiIiIiIiIiIiIiMzIiIjL0IiIiPzIiIiPzIiMiPzIiIiIiIiIyMiIiIiIiIiIiIiIiIiMzIiIjL0IiIiPzIiIiPzIjMiPzIiIiIiIiIyMiIiIiIiIiIiIiIiIiMzIiIjL0IiIiPzIiIiPzIjMiPzIiIiIiIiIyMiIiIiIiIiIiMzIiMj9PQiMjT1IiIiPzIiIiPzIiMiPzIiIiIiIiIyMiIiIiIiIiIiMzIiMj9PQiMjT1IiIiPzIiIiPzIiMiPzIiIiIiIiIyMiIiIiIiIiIiMzIiIj9PQiMjT1IiIiPzIiIiPzIiMiPzIiIiIiIiIyMiIiIiIiIiIiQzIiMj9fQiMjT1IiIiPzIiIiPzIiMiPzIiIiIiIiIzMyIiIzMyQyI/Q08yM09PQyMjT0IiIiPzIiIiPzIiMiTzIiIiIiIiIzMyIiMzMyQyI/Q08yM09PQyIjT0MiIiPzIiIiPzIiMiTzIiIiIiIiIzMiIiMzIyQyI/Q08yM09PQiIjT0MiMiPzIiIiPzIiMiTzIiIiIiIiIyMiIiMzIyQiI/Q08yM09PQiIjT0MiMiP0IiIiPzIiMiTzIiIiIiIiIyMiIiMzIyQiI/Q08yM09PQiIjT0MiMiP0IiIiPzIiMiTzIiIiIiMiMzMzMzT09PTzNPY09TM09fQyMjT0MiIiP0IiIiPzIiMiTzIiIiIiMiMzMzMzT09PTzNPY09TM09fQyMjT0MiIiP0IiIiPzIiMiTzIiIiIiMiMzMzMzT09PTzNPY09TM09fQyMjT0MiIiP0IiIiPzIiMiTzIiIiIiMiMzMzMzT09PTzNPY09TM09fQyMjT0MiIiP0IiIiPzIiMiTzIiMzM0MyP19PTzP19PXyI/U09CM09fQyMjT0IiIiP0IiIiPzIiMiTzIiMzM0MyP19PTzP19PXyI/U09CM09fQyIjT0IiIiP0IiIiPzIiMiTzIiMzM0MyP19PTzP19PXzI/Y09CI09fQyIjT0IiIiP0IiIiPzIiMiTzIiMzM0MyP09PTzP19PXzM/U09CI09fQyIjT0IiIiP0IiIiPzIiMiTzIiMzM0MyP09PTzP19PXzM/VE9CI09fQyIjT0MyIiP0IiIiPzIiMiTzIi8zT1NPT09PT0T09PXzI/VE9DI09fQyIjT0MiIiT0IiIiPzIyMiTzIi8zT1NPT09PT0T09PXzI/VE9DM09fQyMjT0MiIiT0IiIiPzIyMiTzIi', 60, '#bd9ff4');
+  }
+},
 
     {
       id: 'astrolabe-dial-f3', from: 'remastered v2', name: 'Astrolabe Dial',
@@ -5598,7 +5713,7 @@
   }
   countEl.textContent = String(animations.length);
 
-  // only animate what is actually on screen (89 canvases would otherwise churn)
+  // only animate what is actually on screen (97 canvases would otherwise churn)
   const io = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const tile = tiles.find(t => t.wrap === entry.target);

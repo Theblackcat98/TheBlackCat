@@ -14,7 +14,7 @@ tags:
   - hugo
 status: filed
 created: 2026-09-05
-updated: 2026-11-29
+updated: 2026-12-05
 ---
 
 # TheBlackCat Site Skill
@@ -75,6 +75,8 @@ so the links below point at the repo copies. The gist is inline here.
 | [scripts/package_artifact.py](https://github.com/Theblackcat98/TheBlackCat/blob/main/content/library/ai/skills/theblackcat-site/scripts/package_artifact.py) | Packages a self-contained Three.js artifact for Showcase: injects the chrome block and repoints it at the vendored library; refuses to run twice on an already-packaged file |
 
 ## Notes
+
+**2026-12-05 (v1.13.2):** Rule 17 now names the palette pipeline in full: the JSON archive is `design-labs/palettes/` (per-post files, `build.py`), and the public page is `collections/palette-shelf.md` here — one section per post, one `contenttype: bookmark` entry per post in `content/library/tools/`, counts in the title, description, intro and the swatch-positions note. A new palette post needs both halves in the same pass; the previous wording ("design-labs owns the palette shelf") read as "not this repo" and a whole set was built on the LAN wall while the public page stayed seven posts behind. Also: a halftone-style caption (shape · px · angle) does not fit the 125px figure, so that set drops `white-space:nowrap` and wraps to two lines instead of ellipsing the angle away.
 
 **2026-12-01 (v1.13.1):** `content-model.md` gained the visual-collection rule: a palette or art collection whose body only names its sets is a table of contents, so draw the thing — one `repeat(auto-fill,minmax(125px,1fr))` grid per set in raw HTML (goldmark is `unsafe: true`), one `<figure>` per item with the ramp as a `linear-gradient`, captions carrying the name plus first→last value, and the full values in a `title` attribute. 125px is the measured number: 5 columns in the ~707px article column, 2 at 390px, and anything wider leaves a ten-item set with an orphan row. Stepped 50–900 ramps need a `repeating-linear-gradient` seam per step or the near-paper first swatch disappears.
 

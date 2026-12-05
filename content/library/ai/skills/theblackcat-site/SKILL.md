@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.13.1
+version: 1.13.2
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -30,6 +30,10 @@ includes personal/private context, confirm before writing it into the repo.
   asked for on the LAN; building that first and being redirected wastes a build.
 - "add this to my website" / "put this on the site" **with an HTML file** →
   live artifact page (static page + library entry), see router below
+- "make a film / poster / page **about** the site" → the site is the SUBJECT,
+  not the destination. Unless Nik names the repo, the artifact lands on the LAN
+  wall (`lan-sites-hub`) and the reply carries the `:8899` link; nothing about
+  the site goes into the public repo just because the site is what it is about.
 - "add this tool to my website" **with a URL to someone else's interactive
   tool** → hosted copy: build our own page under `static/<slug>/`, never a
   vendored bundle — see `references/static-tool-pages.md`
@@ -177,6 +181,23 @@ includes personal/private context, confirm before writing it into the repo.
    origin/main` — so the other session's tree is never touched. `git log` on that
    worktree also reveals features that exist live and are missing locally (or
    vice versa); never report a live page's behaviour from the local file alone.
+   **"Is there a page for X?" is answered by the live sitemap, not the tree**:
+   `curl -s https://theblackcat98.github.io/TheBlackCat/sitemap.xml | grep -oE
+   '<loc>[^<]+' | sed 's/<loc>//'` lists every published URL, including pages a
+   stale checkout has never seen. When the page Nik names is not in that list,
+   say so plainly and stop — do not silently build it here. The sibling
+   The sibling `design-labs` repo owns the palette shelf and the **Loader Atlas**
+   (`loaders/index.html`, one page of procedural loaders), so "add this to that
+   page" can mean a different repo entirely: name both destinations and ask
+   which, because building in the wrong PUBLIC repo is not a cheap mistake.
+   **Palettes are the one public case that spans both**: the JSON archive is
+   `design-labs/palettes/` (per-post files + `build.py`), and the public page is
+   `content/collections/palette-shelf.md` on this site — one section per post,
+   strips drawn inline from the extracted hex, one `contenttype: bookmark` entry
+   per post in `content/library/tools/`, and the count in the collection title,
+   description, intro and "swatch positions / colours" note. A new palette post
+   needs both halves in the same pass; the site half alone leaves the archive
+   stale and the archive half alone leaves the page seven posts behind.
 
 ## Repo facts at a glance
 

@@ -218,6 +218,13 @@ count and grid), the artifact at `static/<slug>/index.html`, and its write-up at
   bar overlays a full-bleed canvas fine — that is how the existing exhibits
   behave — and it draws its own breadcrumb and a Write-up button from the
   registry.
+- **A packaged artifact needs `data-exhibit` on `<html>`.** `toolkit.css` loads
+  *after* the page's own `<style>` and its `:root:not([data-exhibit])` block
+  re-declares `--bg`, `--surface`, `--muted`, so a page that defines the same
+  generic token names inherits the shell's dark palette and renders
+  paper-on-paper (body `#060608` became `rgb(246,242,233)` with 236-level text).
+  Add `data-exhibit` to `<html>` — that `:not()` exists for exactly this. The
+  bug is invisible in the source and looks like a styling regression.
 - **Thumbnails**: use the contract in § Adding a tool to the registry (1280×800,
   DPR 1, one shot per scheme → 640×400 WebP q82,
   `static/toolkit/thumbs/<slug>-{light,dark}.webp`). `scripts/shoot_tools.py`

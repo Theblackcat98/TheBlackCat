@@ -14,7 +14,7 @@ tags:
   - hugo
 status: filed
 created: 2026-09-05
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # TheBlackCat Site Skill
@@ -75,6 +75,8 @@ so the links below point at the repo copies. The gist is inline here.
 | [scripts/package_artifact.py](https://github.com/Theblackcat98/TheBlackCat/blob/main/content/library/ai/skills/theblackcat-site/scripts/package_artifact.py) | Packages a self-contained Three.js artifact for Showcase: injects the chrome block and repoints it at the vendored library; refuses to run twice on an already-packaged file |
 
 ## Notes
+
+**2026-12-06 (v1.13.4):** `content-model.md` records that a figure caption is single-line by convention (`white-space:nowrap` + ellipsis), so a screening spec longer than the name silently loses its angle — drop the nowrap trio for that set and prove `scrollWidth <= clientWidth` in the DOM; the counts are prose there too, so title, description, intro and closing note move with any set change. `static-tool-pages.md` records the packaging trap that a bundled artifact needs `data-exhibit` on `<html>`, or `toolkit.css`'s `:root:not([data-exhibit])` re-declares `--bg`/`--surface`/`--muted` and the page renders paper-on-paper.
 
 **2026-12-05 (v1.13.4):** The palette shelf is no longer one page: `collections/palette-shelf.md` is an index and each set has its own collection page with a plate per palette (nine pages, nine `collect:` lists, 110 plates under `static/palette-shelf/{plates,halftone,motion}/`). Rule 17 now names every page and the add-a-palette sequence, because the old "one section per post" wording would have put a tenth set back into the index page.
 

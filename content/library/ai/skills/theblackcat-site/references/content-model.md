@@ -84,6 +84,20 @@ never duplicates), `reference` — placement rules in AGENTS.md.
   gradient), or the near-paper first swatch vanishes into the background and the
   bar stops reading as discrete blocks. Put the full values in a `title`
   attribute rather than printing twenty hex codes under a 130px card.
+- **A figure caption is single-line by convention, so a longer value string is
+  silently cut.** The caption span carries `white-space:nowrap` +
+  `text-overflow:ellipsis`; a screening spec such as `Round dot · 6 px · 45°` fits
+  the name but ellipses away the angle. When the caption carries more than the
+  first→last pair, drop the nowrap trio for that set only and let it wrap to two
+  lines — then prove it in the DOM (`scrollWidth <= clientWidth` for every
+  caption), because an ellipsed field reads as a design choice rather than a bug
+  until it deletes the very attribute the set existed to show. When the per-item
+  attribute IS the point, the caption holds the attribute and `title` holds the
+  hexes; that is the reverse of the usual split and it is the right way round.
+- **The counts are prose on this page too.** A new set means the collection
+  `title`, `description`, the intro sentence and the closing "swatch positions /
+  colours" note all change in the same commit, or a correct grid sits under a
+  stale claim. Pair stops (duotone) count as two colours, not one.
 
 ## Taxonomy rules
 

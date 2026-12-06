@@ -13,9 +13,11 @@ tags:
   - open-source
   - github
   - godot
-status: inbox
+related:
+  - /library/ai/claude-code-game-studios
+status: filed
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 ## Why I saved this

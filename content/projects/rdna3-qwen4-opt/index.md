@@ -1,14 +1,14 @@
 ---
 title: "rdna3-qwen4-opt"
 contenttype: project
-language: "Python"
+language: "C++"
 stars: 0
 github: "https://github.com/Theblackcat98/rdna3-qwen4-opt"
 tags:
-  - python
+  - c
 description: "RDNA3 (gfx1100, RX 7900 XT) Vulkan kernel optimizations, graph fusions, and benchmarks for Qwen4-35B-A3B in llama.cpp"
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 RDNA3 (gfx1100, RX 7900 XT) Vulkan kernel optimizations, graph fusions, and benchmarks for Qwen4-35B-A3B in llama.cpp

@@ -249,22 +249,24 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/qr-code-studio/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/qr-code-studio-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR Code Studio", "description": "Generate customizable QR codes (text, URL, Wi-Fi, vCard) and decode QR codes from images entirely in the browser.", "url": "https://theblackcat98.github.io/TheBlackCat/qr-code-studio/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/qr-code-studio-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="qr-code-studio"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="qr-code-studio"></script>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-  <div class="header">
-    <h1>QR Code Studio</h1>
-    <div class="header-links">
-      <a href="/TheBlackCat/">← Library</a>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">QR Code Studio</h1>
+      <p class="tk-head__lede">Make a QR code for a link, Wi-Fi network or contact card with your own colours and error correction, export PNG or SVG, or decode one from an image.</p>
     </div>
-  </div>
-
-  <div class="container">
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+</div>
+  <div class="container tk-frame tk-frame--flush-top">
     <div id="error-banner" class="error-banner"></div>
 
-    <div class="tabs" role="tablist" aria-label="QR Code Studio Modes">
+    <div class="tabs tk-seg" role="tablist" aria-label="QR Code Studio Modes" style="margin-bottom:1.25rem">
       <button class="tab" role="tab" aria-selected="true" aria-controls="panel-generate" id="tab-generate">Generate</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="panel-decode" id="tab-decode">Decode</button>
     </div>

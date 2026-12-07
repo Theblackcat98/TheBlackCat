@@ -367,20 +367,30 @@
 
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/ansi-palette-lab/">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "ANSI Palette Lab", "description": "An interactive xterm 256-color cube/grid, truecolor to 256-color RGB quantization visualization, and a terminal theme builder with Alacritty, Kitty and JSON export.", "url": "https://theblackcat98.github.io/TheBlackCat/ansi-palette-lab/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/ansi-palette-lab-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="ansi-palette-lab"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="ansi-palette-lab"></script>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-  <div class="page">
-    <header>
-      <h1>ANSI Palette Lab</h1>
-      <p>Terminal truecolor / 256-color lab. Explore the xterm 256-color cube, visualize RGB quantization error, and build terminal themes with live preview and export.</p>
-    </header>
+<div class="tk-page tk-page--head">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">ANSI Palette Lab</h1>
+      <p class="tk-head__lede">Explore the xterm 256-colour palette, see how truecolour gets rounded on terminals that only support 256 colours, and build a 16-colour terminal theme you can export to Alacritty, Kitty or JSON.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
+</div>
+  <div class="page tk-frame tk-frame--flush-top">
+    <div class="tk-seg" id="ansi-tabs" aria-label="Lab sections" style="margin-bottom:1.25rem">
+      <button type="button" data-value="palette">256-colour palette</button>
+      <button type="button" data-value="quant">Quantization</button>
+      <button type="button" data-value="theme">Theme builder</button>
+    </div>
 
     <main>
-      <h2 class="section-title">xterm 256-Color Palette</h2>
-      <div class="panel grid-2" id="palette-section">
+      <h2 class="section-title tk-sr" data-panel="palette">xterm 256-Color Palette</h2>
+      <div class="panel grid-2" id="palette-section" data-panel="palette">
         <div>
           <div class="cube-container" id="palette-grid">
             <!-- 256 grid injected by JS -->
@@ -421,8 +431,8 @@
         </div>
       </div>
 
-      <h2 class="section-title">RGB Quantization Error</h2>
-      <div class="panel" id="quantization-section">
+      <h2 class="section-title tk-sr" data-panel="quant">RGB Quantization Error</h2>
+      <div class="panel" id="quantization-section" data-panel="quant">
         <p>Enter any Hex or RGB color to see how it quantizes to the nearest xterm 256-color when truecolor is not available.</p>
         <div class="quant-controls">
           <input type="color" id="quant-color-picker" value="#ff8800" aria-label="Choose truecolor to quantize">
@@ -442,8 +452,8 @@
         </div>
       </div>
 
-      <h2 class="section-title">Theme Builder</h2>
-      <div class="panel grid-2" id="theme-builder-section">
+      <h2 class="section-title tk-sr" data-panel="theme">Theme Builder</h2>
+      <div class="panel grid-2" id="theme-builder-section" data-panel="theme">
         <div id="theme-inputs">
           <h3>Colors</h3>
           <div class="theme-grid">
@@ -612,12 +622,13 @@
 
     // Build Grid
     xtermColors.forEach((hex, i) => {
-      const cell = document.createElement('div');
+      const cell = document.createElement('button');
+      cell.type = 'button';
       cell.className = 'color-cell';
       cell.style.backgroundColor = hex;
       cell.title = `Index: ${i} | ${hex}`;
       cell.tabIndex = 0;
-      cell.setAttribute('aria-label', `Color ${i} ${hex}`);
+      cell.setAttribute('aria-label', `Color ${i} ${hex}`); cell.style.border = '0'; cell.style.padding = '0';
 
       cell.addEventListener('click', () => selectColor(i));
       cell.addEventListener('keydown', (e) => {
@@ -871,5 +882,8 @@ color15 ${currentTheme.c15}`;
     });
 
   </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => TK.seg("#ansi-tabs", { panels: document.querySelector(".page"), key: "tab" }));
+</script>
 </body>
 </html>

@@ -1,44 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>Regex Visualizer and Tester</title>
-    <style>
-        
-        
-        * { box-sizing: border-box; }
-        body { font-family: "Outfit", system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: var(--bg); color: var(--ink); max-width: 900px; margin: 0 auto; padding: 2rem; }
-        h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 0.5rem; }
-        :focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
-        p { color: var(--mut); }
-        .input-group { margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-        .input-group strong { font-family: "JetBrains Mono", monospace; color: var(--faint); }
-        input[type="text"] { flex-grow: 1; min-width: 0; padding: 0.5rem 0.6rem; font-family: "JetBrains Mono", monospace; font-size: 1.05rem; background: var(--panel2); color: var(--ink); border: 1px solid var(--line2); border-radius: 9px; }
-        input[type="text"].flags { flex-grow: 0; width: 60px; }
-        input:focus, textarea:focus { border-color: var(--acc); outline: none; }
-        textarea { width: 100%; height: 150px; font-family: "JetBrains Mono", monospace; font-size: 0.9rem; padding: 0.6rem; background: var(--panel2); color: var(--ink); border: 1px solid var(--line2); border-radius: 9px; }
-        .match-box { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 1rem; border-radius: 14px; font-family: "JetBrains Mono", monospace; font-size: 0.9rem; margin-top: 1rem; white-space: pre-wrap; word-break: break-all; }
-        /* Match highlighting is content (highlight semantics) — hues kept deliberately */
-        .highlight { background: #ffff00; color: #000; border-radius: 2px; }
-        .group-highlight { background: #ffcc00; }
-        .error { color: var(--err-ink); background: var(--err-bg); border: 1px solid var(--err-line); border-radius: 9px; padding: 0.5rem 0.75rem; font-weight: 600; margin-top: 0.5rem; }
-        .error:empty { display: none; }
-        .table-scroll { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--panel); border-radius: 14px; }
-        th, td { border: 1px solid var(--line); padding: 0.5rem; text-align: left; }
-        th { background: var(--chip); color: var(--mut); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
-        td { font-size: 0.9rem; }
-        code { font-family: "JetBrains Mono", monospace; }
-        .explain-box { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 14px; padding: 0.6rem 1rem; margin-top: 0.5rem; }
-        .explain-row { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.32rem 0; border-bottom: 1px solid var(--line); }
-        .explain-row:last-child { border-bottom: none; }
-        .explain-token { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; background: var(--chip); border: 1px solid var(--line); border-radius: 6px; padding: 0.05rem 0.45rem; overflow-wrap: anywhere; }
-        .explain-desc { font-size: 0.92rem; min-width: 0; }
-        .explain-note { color: var(--mut); font-size: 0.9rem; padding: 0.3rem 0; }
-    </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Regex Visualizer & Tester · The BlackCat</title>
 <meta name="description" content="A visual debugger and tester for regular expressions, explaining each part of the match.">
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/regex-visualizer/">
 <meta property="og:title" content="Regex Visualizer · The BlackCat">
@@ -46,511 +12,608 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/regex-visualizer/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/regex-visualizer-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Regex Visualizer", "description": "A visual debugger and tester for regular expressions, explaining each part of the match.", "url": "https://theblackcat98.github.io/TheBlackCat/regex-visualizer/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/regex-visualizer-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="regex-visualizer"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="regex-visualizer"></script>
+<style>
+  .re-bar {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--tk-rule-2);
+    border-radius: 11px;
+    background: light-dark(#ffffff, #201c17);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .re-bar:focus-within { border-color: var(--tk-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tk-accent) 20%, transparent); }
+  .re-bar[data-invalid] { border-color: var(--danger); }
+  .re-slash { display: grid; place-items: center; padding: 0 .55rem; font: 500 1.25rem/1 var(--tk-mono); color: var(--tk-ink-3); user-select: none; }
+  .re-input {
+    flex: 1; min-width: 0;
+    padding: .8rem 0;
+    border: 0; background: none; outline: none;
+    color: var(--tk-ink);
+    font: 500 1.05rem/1.3 var(--tk-mono);
+  }
+  .re-flags-text { align-self: center; padding-right: .9rem; font: 500 1.05rem/1 var(--tk-mono); color: var(--tk-accent); min-width: 1ch; }
+  .flag-chip b { font-family: var(--tk-mono); color: var(--tk-accent); }
+  .hl {
+    margin: 0;
+    min-height: 6rem;
+    max-height: 26rem;
+    overflow: auto;
+    padding: .85rem 1rem;
+    border: 1px solid var(--tk-rule);
+    border-radius: 10px;
+    background: light-dark(#fffdf8, #171410);
+    font: 400 .9rem/1.75 var(--tk-mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .hl .tk-mark { cursor: default; }
+  .hl .zw { display: inline-block; width: 2px; height: 1.1em; vertical-align: -.2em; background: var(--tk-accent); }
+  .explain-row { display: grid; grid-template-columns: auto 1fr; gap: .25rem .7rem; align-items: baseline; padding: .4rem 0; border-top: 1px solid var(--tk-rule); }
+  .explain-row:first-child { border-top: 0; }
+  .explain-token {
+    font: 500 .8rem/1.4 var(--tk-mono);
+    padding: .1rem .4rem;
+    border-radius: 5px;
+    background: var(--tk-paper-3);
+    color: var(--tk-ink);
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .explain-row.is-group .explain-token { background: var(--tk-accent-wash); color: var(--tk-accent-2); }
+  .explain-desc { font-size: .86rem; line-height: 1.45; color: var(--tk-ink-2); }
+  .grp { display: block; font: 400 .8rem/1.5 var(--tk-mono); }
+  .grp i { font-style: normal; color: var(--tk-accent); }
+  .muted { color: var(--tk-ink-3); }
+</style>
 </head>
-<body>
+<body class="tk-body">
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-    <h1>Regex Visualizer and Tester</h1>
-    <p>Test JavaScript regular expressions against target text.</p>
+<main class="tk-page">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Regex Visualizer</h1>
+      <p class="tk-head__lede">Write a JavaScript regular expression, see every match and group light up in your text, read a plain-English breakdown of the pattern, and preview a replacement.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
 
-    <div class="input-group">
-        <strong>/</strong>
-        <input type="text" id="regex" value="([a-zA-Z0-9._-]+)@([a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)" placeholder="Expression">
-        <strong>/</strong>
-        <input type="text" id="flags" class="flags" value="g" placeholder="Flags (g,i,m)">
+  <section class="tk-panel tk-stack tk-stack--sm" style="margin-bottom:1rem">
+    <div class="tk-row tk-row--between">
+      <h2 class="tk-label"><label for="regex">Pattern</label></h2>
+      <div class="tk-row">
+        <label class="tk-sr" for="preset">Common patterns</label>
+        <select id="preset" class="tk-select" style="width:auto;min-height:1.85rem;padding-block:.3rem;font-size:.82rem">
+          <option value="">Common patterns…</option>
+        </select>
+        <button class="tk-btn tk-btn--sm" type="button" id="copy-lit">Copy as /…/</button>
+        <button class="tk-btn tk-btn--sm" type="button" id="share">Copy link</button>
+      </div>
+    </div>
+    <div class="re-bar" id="re-bar">
+      <span class="re-slash" aria-hidden="true">/</span>
+      <input id="regex" class="re-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="re-err">
+      <span class="re-slash" aria-hidden="true">/</span>
+      <span class="re-flags-text" id="flags-text" aria-hidden="true"></span>
+    </div>
+    <div class="tk-row tk-row--between">
+      <div class="tk-chips" id="flags" role="group" aria-label="Flags"></div>
+      <span class="tk-badge" id="count" aria-live="polite"></span>
+    </div>
+    <p class="tk-msg tk-msg--err" id="re-err" role="alert"></p>
+  </section>
+
+  <div class="tk-split--end tk-split" style="--tk-side-w: 25rem">
+    <div class="tk-stack">
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label"><label for="text">Test string</label></h2>
+          <span class="tk-note" id="text-meta"></span>
+        </div>
+        <textarea id="text" class="tk-textarea tk-mono" spellcheck="false" style="min-height:7rem"></textarea>
+      </section>
+
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label">Matches in context</h2>
+          <span class="tk-note">Hover a highlight for its index and groups.</span>
+        </div>
+        <pre class="hl" id="hl"></pre>
+      </section>
+
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label">Match list</h2>
+          <button class="tk-btn tk-btn--sm" type="button" id="copy-json">Copy as JSON</button>
+        </div>
+        <div class="tk-table-wrap" style="max-height:22rem" tabindex="0" aria-label="Match list">
+          <table class="tk-table">
+            <thead><tr><th>#</th><th>Match</th><th>Groups</th><th>Index</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tk-panel tk-stack tk-stack--sm">
+        <div class="tk-panel__head" style="margin:0">
+          <h2 class="tk-label"><label for="replace">Replace with</label></h2>
+          <button class="tk-btn tk-btn--sm" type="button" data-tk-copy="#replaced" data-tk-what="replaced text">Copy result</button>
+        </div>
+        <input id="replace" class="tk-input tk-mono" spellcheck="false" placeholder="$1, $<name>, $& and $$ work as in String.replace">
+        <pre class="tk-out tk-out--scroll" id="replaced" style="--tk-out-max:16rem" data-empty="Type a replacement to preview the result."></pre>
+      </section>
     </div>
 
-    <h3>Pattern Explanation:</h3>
-    <div id="explain" class="explain-box"></div>
+    <aside class="tk-panel tk-sticky" aria-labelledby="explain-h">
+      <div class="tk-panel__head"><h2 class="tk-label" id="explain-h">What the pattern says</h2></div>
+      <div id="explain"></div>
+    </aside>
+  </div>
+</main>
 
-    <label for="test-text"><strong>Test String:</strong></label>
-    <textarea id="test-text">Please contact support@example.com or sales@test-domain.org for help.</textarea>
+<script>
+function explainPattern(src) {
+    let i = 0;
+    let groupCount = 0;
+    let incomplete = false;
+    const n = src.length;
 
-    <div id="error-msg" class="error"></div>
+    const CHAR_ESCAPES = {
+        d: 'a digit (0–9)',
+        D: 'any character that is not a digit',
+        w: 'a word character (a letter, digit or underscore)',
+        W: 'any character that is not a word character',
+        s: 'a whitespace character (space, tab or newline)',
+        S: 'any character that is not whitespace',
+        b: 'a word boundary — the position where a word character meets a non-word character',
+        B: 'a position that is not a word boundary',
+        n: 'a newline character (line feed)',
+        r: 'a carriage return character',
+        t: 'a tab character',
+        f: 'a form feed character',
+        v: 'a vertical tab character',
+        '0': 'a null character (U+0000)'
+    };
+    const CLASS_ESCAPES = {
+        d: 'digits', D: 'non-digits',
+        w: 'word characters', W: 'non-word characters',
+        s: 'whitespace', S: 'non-whitespace',
+        b: 'a backspace', n: 'a newline', r: 'a carriage return',
+        t: 'a tab', f: 'a form feed', v: 'a vertical tab',
+        '0': 'a null character'
+    };
 
-    <h3>Matches:</h3>
-    <div id="highlighted" class="match-box"></div>
+    function isHex(ch) { return ch !== undefined && /[0-9a-fA-F]/.test(ch); }
+    function isPrintable(ch) {
+        const code = ch.codePointAt(0);
+        return code >= 32 && code !== 127;
+    }
+    function codeDesc(ch, label) {
+        return isPrintable(ch) ? `the character '${ch}' (${label})` : `the character with code ${label}`;
+    }
 
-    <div class="table-scroll">
-    <table id="match-table" style="display: none;">
-        <thead>
-            <tr>
-                <th>Match #</th>
-                <th>Full Match</th>
-                <th>Groups</th>
-                <th>Index</th>
-            </tr>
-        </thead>
-        <tbody id="match-tbody"></tbody>
-    </table>
-    </div>
-
-    <script>
-        const regexEl = document.getElementById('regex');
-        const flagsEl = document.getElementById('flags');
-        const textEl = document.getElementById('test-text');
-        const highlightEl = document.getElementById('highlighted');
-        const errorEl = document.getElementById('error-msg');
-        const tableEl = document.getElementById('match-table');
-        const tbodyEl = document.getElementById('match-tbody');
-        const explainEl = document.getElementById('explain');
-
-        function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g,
-                tag => ({
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    "'": '&#39;',
-                    '"': '&quot;'
-                }[tag] || tag)
-            );
+    // Escape starting at src[i] === '\\'. Returns {src, desc} for a
+    // standalone token, or {src, ch} when it is just a literal char.
+    function parseEscape() {
+        const start = i;
+        i++; // consume the backslash
+        if (i >= n) {
+            incomplete = true;
+            return { src: '\\', desc: 'a trailing backslash — the escape is incomplete' };
         }
-
-        // ---------- Token-by-token pattern explanation ----------
-        // A small recursive-descent tokenizer. It never throws: an incomplete
-        // or invalid pattern yields the rows parsed so far plus a note.
-        function explainPattern(src) {
-            let i = 0;
-            let groupCount = 0;
-            let incomplete = false;
-            const n = src.length;
-
-            const CHAR_ESCAPES = {
-                d: 'a digit (0–9)',
-                D: 'any character that is not a digit',
-                w: 'a word character (a letter, digit or underscore)',
-                W: 'any character that is not a word character',
-                s: 'a whitespace character (space, tab or newline)',
-                S: 'any character that is not whitespace',
-                b: 'a word boundary — the position where a word character meets a non-word character',
-                B: 'a position that is not a word boundary',
-                n: 'a newline character (line feed)',
-                r: 'a carriage return character',
-                t: 'a tab character',
-                f: 'a form feed character',
-                v: 'a vertical tab character',
-                '0': 'a null character (U+0000)'
-            };
-            const CLASS_ESCAPES = {
-                d: 'digits', D: 'non-digits',
-                w: 'word characters', W: 'non-word characters',
-                s: 'whitespace', S: 'non-whitespace',
-                b: 'a backspace', n: 'a newline', r: 'a carriage return',
-                t: 'a tab', f: 'a form feed', v: 'a vertical tab',
-                '0': 'a null character'
-            };
-
-            function isHex(ch) { return ch !== undefined && /[0-9a-fA-F]/.test(ch); }
-            function isPrintable(ch) {
-                const code = ch.codePointAt(0);
-                return code >= 32 && code !== 127;
+        const c = src[i];
+        if (Object.prototype.hasOwnProperty.call(CHAR_ESCAPES, c)) {
+            i++;
+            return { src: src.slice(start, i), desc: CHAR_ESCAPES[c] };
+        }
+        if (c >= '1' && c <= '9') {
+            i++;
+            return { src: src.slice(start, i), desc: `a backreference — the same text matched by group ${c}` };
+        }
+        if (c === 'x' && isHex(src[i + 1]) && isHex(src[i + 2])) {
+            const hex = src.slice(i + 1, i + 3).toUpperCase();
+            const ch = String.fromCharCode(parseInt(hex, 16));
+            i += 3;
+            return { src: src.slice(start, i), desc: codeDesc(ch, 'U+00' + hex) };
+        }
+        if (c === 'u' && src[i + 1] === '{') {
+            const close = src.indexOf('}', i + 2);
+            if (close > 0 && /^[0-9a-fA-F]+$/.test(src.slice(i + 2, close))) {
+                const hex = src.slice(i + 2, close).toUpperCase();
+                const ch = String.fromCodePoint(parseInt(hex, 16));
+                i = close + 1;
+                return { src: src.slice(start, i), desc: codeDesc(ch, 'U+' + hex) };
             }
-            function codeDesc(ch, label) {
-                return isPrintable(ch) ? `the character '${ch}' (${label})` : `the character with code ${label}`;
+            i++;
+            return { src: src.slice(start, i), ch: 'u' };
+        }
+        if (c === 'u' && isHex(src[i + 1]) && isHex(src[i + 2]) && isHex(src[i + 3]) && isHex(src[i + 4])) {
+            const hex = src.slice(i + 1, i + 5).toUpperCase();
+            const ch = String.fromCharCode(parseInt(hex, 16));
+            i += 5;
+            return { src: src.slice(start, i), desc: codeDesc(ch, 'U+' + hex) };
+        }
+        if (c === 'k' && src[i + 1] === '<') {
+            const close = src.indexOf('>', i + 2);
+            if (close > 0) {
+                const name = src.slice(i + 2, close);
+                i = close + 1;
+                return { src: src.slice(start, i), desc: `a backreference — the same text matched by the group named '${name}'` };
             }
+            i++;
+            return { src: src.slice(start, i), ch: 'k' };
+        }
+        // Any other escaped character stands for the character itself.
+        i++;
+        return { src: src.slice(start, i), ch: c };
+    }
 
-            // Escape starting at src[i] === '\\'. Returns {src, desc} for a
-            // standalone token, or {src, ch} when it is just a literal char.
-            function parseEscape() {
-                const start = i;
-                i++; // consume the backslash
-                if (i >= n) {
-                    incomplete = true;
-                    return { src: '\\', desc: 'a trailing backslash — the escape is incomplete' };
-                }
-                const c = src[i];
-                if (Object.prototype.hasOwnProperty.call(CHAR_ESCAPES, c)) {
-                    i++;
-                    return { src: src.slice(start, i), desc: CHAR_ESCAPES[c] };
-                }
-                if (c >= '1' && c <= '9') {
-                    i++;
-                    return { src: src.slice(start, i), desc: `a backreference — the same text matched by group ${c}` };
-                }
-                if (c === 'x' && isHex(src[i + 1]) && isHex(src[i + 2])) {
-                    const hex = src.slice(i + 1, i + 3).toUpperCase();
-                    const ch = String.fromCharCode(parseInt(hex, 16));
-                    i += 3;
-                    return { src: src.slice(start, i), desc: codeDesc(ch, 'U+00' + hex) };
-                }
-                if (c === 'u' && src[i + 1] === '{') {
-                    const close = src.indexOf('}', i + 2);
-                    if (close > 0 && /^[0-9a-fA-F]+$/.test(src.slice(i + 2, close))) {
-                        const hex = src.slice(i + 2, close).toUpperCase();
-                        const ch = String.fromCodePoint(parseInt(hex, 16));
-                        i = close + 1;
-                        return { src: src.slice(start, i), desc: codeDesc(ch, 'U+' + hex) };
-                    }
-                    i++;
-                    return { src: src.slice(start, i), ch: 'u' };
-                }
-                if (c === 'u' && isHex(src[i + 1]) && isHex(src[i + 2]) && isHex(src[i + 3]) && isHex(src[i + 4])) {
-                    const hex = src.slice(i + 1, i + 5).toUpperCase();
-                    const ch = String.fromCharCode(parseInt(hex, 16));
-                    i += 5;
-                    return { src: src.slice(start, i), desc: codeDesc(ch, 'U+' + hex) };
-                }
-                if (c === 'k' && src[i + 1] === '<') {
-                    const close = src.indexOf('>', i + 2);
-                    if (close > 0) {
-                        const name = src.slice(i + 2, close);
-                        i = close + 1;
-                        return { src: src.slice(start, i), desc: `a backreference — the same text matched by the group named '${name}'` };
-                    }
-                    i++;
-                    return { src: src.slice(start, i), ch: 'k' };
-                }
-                // Any other escaped character stands for the character itself.
-                i++;
-                return { src: src.slice(start, i), ch: c };
-            }
+    function classCharDisplay(ch) {
+        return /[A-Za-z0-9]/.test(ch) ? ch : `'${ch}'`;
+    }
 
-            function classCharDisplay(ch) {
-                return /[A-Za-z0-9]/.test(ch) ? ch : `'${ch}'`;
-            }
-
-            // One item inside a character class: {part} for a set-like item,
-            // {part, ch} for a single character (a possible range endpoint).
-            function parseClassItem() {
-                if (src[i] === '\\') {
-                    i++;
-                    if (i >= n) { incomplete = true; return { part: 'an incomplete escape' }; }
-                    const c = src[i];
-                    i++;
-                    if (Object.prototype.hasOwnProperty.call(CLASS_ESCAPES, c)) return { part: CLASS_ESCAPES[c] };
-                    if (c === 'x' && isHex(src[i]) && isHex(src[i + 1])) {
-                        const ch = String.fromCharCode(parseInt(src.slice(i, i + 2), 16));
-                        i += 2;
-                        return { part: classCharDisplay(ch), ch };
-                    }
-                    return { part: classCharDisplay(c), ch: c };
-                }
-                const ch = src[i];
-                i++;
+    // One item inside a character class: {part} for a set-like item,
+    // {part, ch} for a single character (a possible range endpoint).
+    function parseClassItem() {
+        if (src[i] === '\\') {
+            i++;
+            if (i >= n) { incomplete = true; return { part: 'an incomplete escape' }; }
+            const c = src[i];
+            i++;
+            if (Object.prototype.hasOwnProperty.call(CLASS_ESCAPES, c)) return { part: CLASS_ESCAPES[c] };
+            if (c === 'x' && isHex(src[i]) && isHex(src[i + 1])) {
+                const ch = String.fromCharCode(parseInt(src.slice(i, i + 2), 16));
+                i += 2;
                 return { part: classCharDisplay(ch), ch };
             }
+            return { part: classCharDisplay(c), ch: c };
+        }
+        const ch = src[i];
+        i++;
+        return { part: classCharDisplay(ch), ch };
+    }
 
-            function parseClass(depth) {
-                const start = i;
-                i++; // consume '['
-                let negated = false;
-                if (src[i] === '^') { negated = true; i++; }
-                const parts = [];
-                let first = true;
-                let closed = false;
-                while (i < n) {
-                    if (src[i] === ']' && !first) { i++; closed = true; break; }
-                    first = false;
-                    const item = parseClassItem();
-                    // A range: '-' with a real character on each side.
-                    if (item.ch !== undefined && src[i] === '-' && i + 1 < n && src[i + 1] !== ']') {
-                        i++; // consume '-'
-                        const end = parseClassItem();
-                        if (end.ch !== undefined) {
-                            parts.push(`${item.ch}–${end.ch}`);
-                        } else {
-                            parts.push(item.part, `'-'`, end.part);
-                        }
-                    } else {
-                        parts.push(item.part);
-                    }
-                }
-                if (!closed) incomplete = true;
-                let list = '';
-                if (parts.length === 1) list = parts[0];
-                else if (parts.length === 2) list = parts.join(' or ');
-                else if (parts.length > 2) list = parts.slice(0, -1).join(', ') + ' or ' + parts[parts.length - 1];
-                const desc = parts.length
-                    ? `a character class — any character ${negated ? 'NOT ' : ''}in ${list}`
-                    : 'a character class with nothing in it';
-                return { token: src.slice(start, i), desc, depth };
-            }
-
-            function parseGroup(depth, rows) {
-                let opener = '(', kind = 'capture', name = null;
-                if (src.startsWith('(?:', i)) { kind = 'noncapture'; opener = '(?:'; i += 3; }
-                else if (src.startsWith('(?=', i)) { kind = 'ahead'; opener = '(?='; i += 3; }
-                else if (src.startsWith('(?!', i)) { kind = 'negahead'; opener = '(?!'; i += 3; }
-                else if (src.startsWith('(?<=', i)) { kind = 'behind'; opener = '(?<='; i += 4; }
-                else if (src.startsWith('(?<!', i)) { kind = 'negbehind'; opener = '(?<!'; i += 4; }
-                else if (src.startsWith('(?<', i)) {
-                    const m = /^\(\?<([A-Za-z_$][A-Za-z0-9_$]*)>/.exec(src.slice(i));
-                    if (m) { kind = 'named'; name = m[1]; opener = m[0]; i += m[0].length; }
-                    else { i += 1; }
-                } else { i += 1; }
-
-                let desc;
-                if (kind === 'capture') {
-                    groupCount++;
-                    desc = `capturing group ${groupCount} — its match is saved and can be referenced as \\${groupCount}`;
-                } else if (kind === 'named') {
-                    groupCount++;
-                    desc = `capturing group ${groupCount}, named '${name}' — its match is saved under that name`;
-                } else if (kind === 'noncapture') {
-                    desc = 'a non-capturing group — groups its contents without saving a match';
-                } else if (kind === 'ahead') {
-                    desc = 'a lookahead — the text that follows must match the contents, but they are not consumed';
-                } else if (kind === 'negahead') {
-                    desc = 'a negative lookahead — the text that follows must NOT match the contents';
-                } else if (kind === 'behind') {
-                    desc = 'a lookbehind — the text just before must match the contents, but they are not consumed';
+    function parseClass(depth) {
+        const start = i;
+        i++; // consume '['
+        let negated = false;
+        if (src[i] === '^') { negated = true; i++; }
+        const parts = [];
+        let first = true;
+        let closed = false;
+        while (i < n) {
+            if (src[i] === ']' && !first) { i++; closed = true; break; }
+            first = false;
+            const item = parseClassItem();
+            // A range: '-' with a real character on each side.
+            if (item.ch !== undefined && src[i] === '-' && i + 1 < n && src[i + 1] !== ']') {
+                i++; // consume '-'
+                const end = parseClassItem();
+                if (end.ch !== undefined) {
+                    parts.push(`${item.ch}–${end.ch}`);
                 } else {
-                    desc = 'a negative lookbehind — the text just before must NOT match the contents';
+                    parts.push(item.part, `'-'`, end.part);
                 }
-
-                const header = { token: opener, desc, depth, isGroup: true };
-                rows.push(header);
-                const inner = parseSequence(depth + 1, true);
-                rows.push(...inner.rows);
-                if (!inner.closed) incomplete = true;
-                return header;
+            } else {
+                parts.push(item.part);
             }
+        }
+        if (!closed) incomplete = true;
+        let list = '';
+        if (parts.length === 1) list = parts[0];
+        else if (parts.length === 2) list = parts.join(' or ');
+        else if (parts.length > 2) list = parts.slice(0, -1).join(', ') + ' or ' + parts[parts.length - 1];
+        const desc = parts.length
+            ? `a character class — any character ${negated ? 'NOT ' : ''}in ${list}`
+            : 'a character class with nothing in it';
+        return { token: src.slice(start, i), desc, depth };
+    }
 
-            function parseSequence(depth, inGroup) {
-                const rows = [];
-                let lit = [];
-                let lastRow = null;
+    function parseGroup(depth, rows) {
+        let opener = '(', kind = 'capture', name = null;
+        if (src.startsWith('(?:', i)) { kind = 'noncapture'; opener = '(?:'; i += 3; }
+        else if (src.startsWith('(?=', i)) { kind = 'ahead'; opener = '(?='; i += 3; }
+        else if (src.startsWith('(?!', i)) { kind = 'negahead'; opener = '(?!'; i += 3; }
+        else if (src.startsWith('(?<=', i)) { kind = 'behind'; opener = '(?<='; i += 4; }
+        else if (src.startsWith('(?<!', i)) { kind = 'negbehind'; opener = '(?<!'; i += 4; }
+        else if (src.startsWith('(?<', i)) {
+            const m = /^\(\?<([A-Za-z_$][A-Za-z0-9_$]*)>/.exec(src.slice(i));
+            if (m) { kind = 'named'; name = m[1]; opener = m[0]; i += m[0].length; }
+            else { i += 1; }
+        } else { i += 1; }
 
-                function flushLit() {
-                    if (!lit.length) return;
-                    const token = lit.map(u => u.src).join('');
-                    const text = lit.map(u => u.ch).join('');
-                    const row = {
-                        token,
-                        desc: text.length === 1 ? `the literal character '${text}'` : `the literal text '${text}'`,
-                        depth
-                    };
+        let desc;
+        if (kind === 'capture') {
+            groupCount++;
+            desc = `capturing group ${groupCount} — its match is saved and can be referenced as \\${groupCount}`;
+        } else if (kind === 'named') {
+            groupCount++;
+            desc = `capturing group ${groupCount}, named '${name}' — its match is saved under that name`;
+        } else if (kind === 'noncapture') {
+            desc = 'a non-capturing group — groups its contents without saving a match';
+        } else if (kind === 'ahead') {
+            desc = 'a lookahead — the text that follows must match the contents, but they are not consumed';
+        } else if (kind === 'negahead') {
+            desc = 'a negative lookahead — the text that follows must NOT match the contents';
+        } else if (kind === 'behind') {
+            desc = 'a lookbehind — the text just before must match the contents, but they are not consumed';
+        } else {
+            desc = 'a negative lookbehind — the text just before must NOT match the contents';
+        }
+
+        const header = { token: opener, desc, depth, isGroup: true };
+        rows.push(header);
+        const inner = parseSequence(depth + 1, true);
+        rows.push(...inner.rows);
+        if (!inner.closed) incomplete = true;
+        return header;
+    }
+
+    function parseSequence(depth, inGroup) {
+        const rows = [];
+        let lit = [];
+        let lastRow = null;
+
+        function flushLit() {
+            if (!lit.length) return;
+            const token = lit.map(u => u.src).join('');
+            const text = lit.map(u => u.ch).join('');
+            const row = {
+                token,
+                desc: text.length === 1 ? `the literal character '${text}'` : `the literal text '${text}'`,
+                depth
+            };
+            rows.push(row);
+            lastRow = row;
+            lit = [];
+        }
+
+        // The row a quantifier applies to. A quantifier after a run of
+        // literals repeats only the last character, so split the run.
+        function quantifierTarget() {
+            if (lit.length > 1) {
+                const last = lit.pop();
+                flushLit();
+                lit = [last];
+                flushLit();
+            } else if (lit.length === 1) {
+                flushLit();
+            }
+            return lastRow;
+        }
+
+        function applyQuantifier(qSrc, phrase) {
+            let lazy = false;
+            if (src[i] === '?') { lazy = true; i++; }
+            const lazyNote = lazy ? ', lazily (as few as possible)' : '';
+            const target = quantifierTarget();
+            if (!target) {
+                const row = { token: qSrc + (lazy ? '?' : ''), desc: `a quantifier (${phrase}) with nothing before it to repeat`, depth };
+                rows.push(row);
+                lastRow = row;
+                return;
+            }
+            if (target.isGroup) {
+                target.desc += ` — the group is repeated ${phrase}${lazyNote}`;
+            } else {
+                target.token += qSrc + (lazy ? '?' : '');
+                target.desc += ` — repeated ${phrase}${lazyNote}`;
+            }
+        }
+
+        let closed = false;
+        while (i < n) {
+            const c = src[i];
+            if (c === ')' && inGroup) { i++; closed = true; break; }
+            if (c === '(') {
+                flushLit();
+                lastRow = parseGroup(depth, rows);
+            } else if (c === '[') {
+                flushLit();
+                const row = parseClass(depth);
+                rows.push(row);
+                lastRow = row;
+            } else if (c === '\\') {
+                const esc = parseEscape();
+                if (esc.ch !== undefined) {
+                    lit.push({ src: esc.src, ch: esc.ch });
+                } else {
+                    flushLit();
+                    const row = { token: esc.src, desc: esc.desc, depth };
                     rows.push(row);
                     lastRow = row;
-                    lit = [];
                 }
-
-                // The row a quantifier applies to. A quantifier after a run of
-                // literals repeats only the last character, so split the run.
-                function quantifierTarget() {
-                    if (lit.length > 1) {
-                        const last = lit.pop();
-                        flushLit();
-                        lit = [last];
-                        flushLit();
-                    } else if (lit.length === 1) {
-                        flushLit();
-                    }
-                    return lastRow;
-                }
-
-                function applyQuantifier(qSrc, phrase) {
-                    let lazy = false;
-                    if (src[i] === '?') { lazy = true; i++; }
-                    const lazyNote = lazy ? ', lazily (as few as possible)' : '';
-                    const target = quantifierTarget();
-                    if (!target) {
-                        const row = { token: qSrc + (lazy ? '?' : ''), desc: `a quantifier (${phrase}) with nothing before it to repeat`, depth };
-                        rows.push(row);
-                        lastRow = row;
-                        return;
-                    }
-                    if (target.isGroup) {
-                        target.desc += ` — the group is repeated ${phrase}${lazyNote}`;
-                    } else {
-                        target.token += qSrc + (lazy ? '?' : '');
-                        target.desc += ` — repeated ${phrase}${lazyNote}`;
-                    }
-                }
-
-                let closed = false;
-                while (i < n) {
-                    const c = src[i];
-                    if (c === ')' && inGroup) { i++; closed = true; break; }
-                    if (c === '(') {
-                        flushLit();
-                        lastRow = parseGroup(depth, rows);
-                    } else if (c === '[') {
-                        flushLit();
-                        const row = parseClass(depth);
-                        rows.push(row);
-                        lastRow = row;
-                    } else if (c === '\\') {
-                        const esc = parseEscape();
-                        if (esc.ch !== undefined) {
-                            lit.push({ src: esc.src, ch: esc.ch });
-                        } else {
-                            flushLit();
-                            const row = { token: esc.src, desc: esc.desc, depth };
-                            rows.push(row);
-                            lastRow = row;
-                        }
-                    } else if (c === '|') {
-                        flushLit();
-                        rows.push({ token: '|', desc: 'alternation — or: the pattern can match the part before or the part after this bar', depth });
-                        lastRow = null;
-                        i++;
-                    } else if (c === '^') {
-                        flushLit();
-                        const row = { token: '^', desc: 'start of string (an anchor — or the start of a line, with the m flag)', depth };
-                        rows.push(row);
-                        lastRow = row;
-                        i++;
-                    } else if (c === '$') {
-                        flushLit();
-                        const row = { token: '$', desc: 'end of string (an anchor — or the end of a line, with the m flag)', depth };
-                        rows.push(row);
-                        lastRow = row;
-                        i++;
-                    } else if (c === '.') {
-                        flushLit();
-                        const row = { token: '.', desc: 'any character except a newline', depth };
-                        rows.push(row);
-                        lastRow = row;
-                        i++;
-                    } else if (c === '*' || c === '+' || c === '?') {
-                        i++;
-                        applyQuantifier(c, c === '*' ? 'zero or more times' : c === '+' ? 'one or more times' : 'zero or one time (optional)');
-                    } else if (c === '{') {
-                        const m = /^\{(\d+)(?:,(\d*))?\}/.exec(src.slice(i));
-                        if (m) {
-                            i += m[0].length;
-                            let phrase;
-                            if (m[2] === undefined) phrase = `exactly ${m[1]} time${m[1] === '1' ? '' : 's'}`;
-                            else if (m[2] === '') phrase = `${m[1]} or more times`;
-                            else phrase = `between ${m[1]} and ${m[2]} times`;
-                            applyQuantifier(m[0], phrase);
-                        } else {
-                            lit.push({ src: '{', ch: '{' });
-                            i++;
-                        }
-                    } else if (c === ')') {
-                        flushLit();
-                        incomplete = true;
-                        const row = { token: ')', desc: 'an unmatched closing parenthesis', depth };
-                        rows.push(row);
-                        lastRow = row;
-                        i++;
-                    } else {
-                        lit.push({ src: c, ch: c });
-                        i++;
-                    }
-                }
+            } else if (c === '|') {
                 flushLit();
-                return { rows, closed };
-            }
-
-            const top = parseSequence(0, false);
-            return { rows: top.rows, incomplete };
-        }
-
-        function renderExplain() {
-            const pattern = regexEl.value;
-            if (!pattern) {
-                explainEl.innerHTML = '<div class="explain-note">Type a pattern above to see a token-by-token breakdown.</div>';
-                return;
-            }
-            const result = explainPattern(pattern);
-            let html = result.rows.map(r =>
-                `<div class="explain-row" style="margin-left:${(r.depth * 1.4).toFixed(1)}rem"><code class="explain-token">${escapeHTML(r.token)}</code><span class="explain-desc">${escapeHTML(r.desc)}</span></div>`
-            ).join('');
-            if (result.incomplete) {
-                html += '<div class="explain-note">The pattern is incomplete or invalid, so this breakdown may stop early.</div>';
-            }
-            explainEl.innerHTML = html || '<div class="explain-note">Nothing to explain yet.</div>';
-        }
-
-        function runRegex() {
-            renderExplain();
-            const pattern = regexEl.value;
-            const flags = flagsEl.value;
-            const text = textEl.value;
-
-            errorEl.textContent = '';
-            tableEl.style.display = 'none';
-            tbodyEl.innerHTML = '';
-
-            if (!pattern) {
-                highlightEl.textContent = text;
-                return;
-            }
-
-            let re;
-            try {
-                // Ensure 'g' flag is present if we want to find all matches,
-                // but respect user input if it's there
-                const safeFlags = flags.includes('g') ? flags : flags + 'g';
-                re = new RegExp(pattern, safeFlags);
-            } catch (e) {
-                errorEl.textContent = e.message;
-                highlightEl.textContent = text;
-                return;
-            }
-
-            const matches = [];
-            let match;
-            // Prevent infinite loops with zero-length matches
-            let lastIndex = -1;
-
-            while ((match = re.exec(text)) !== null) {
-                if (match.index === lastIndex) {
-                    re.lastIndex++;
+                rows.push({ token: '|', desc: 'alternation — or: the pattern can match the part before or the part after this bar', depth });
+                lastRow = null;
+                i++;
+            } else if (c === '^') {
+                flushLit();
+                const row = { token: '^', desc: 'start of string (an anchor — or the start of a line, with the m flag)', depth };
+                rows.push(row);
+                lastRow = row;
+                i++;
+            } else if (c === '$') {
+                flushLit();
+                const row = { token: '$', desc: 'end of string (an anchor — or the end of a line, with the m flag)', depth };
+                rows.push(row);
+                lastRow = row;
+                i++;
+            } else if (c === '.') {
+                flushLit();
+                const row = { token: '.', desc: 'any character except a newline', depth };
+                rows.push(row);
+                lastRow = row;
+                i++;
+            } else if (c === '*' || c === '+' || c === '?') {
+                i++;
+                applyQuantifier(c, c === '*' ? 'zero or more times' : c === '+' ? 'one or more times' : 'zero or one time (optional)');
+            } else if (c === '{') {
+                const m = /^\{(\d+)(?:,(\d*))?\}/.exec(src.slice(i));
+                if (m) {
+                    i += m[0].length;
+                    let phrase;
+                    if (m[2] === undefined) phrase = `exactly ${m[1]} time${m[1] === '1' ? '' : 's'}`;
+                    else if (m[2] === '') phrase = `${m[1]} or more times`;
+                    else phrase = `between ${m[1]} and ${m[2]} times`;
+                    applyQuantifier(m[0], phrase);
                 } else {
-                    matches.push(match);
-                    lastIndex = match.index;
+                    lit.push({ src: '{', ch: '{' });
+                    i++;
                 }
+            } else if (c === ')') {
+                flushLit();
+                incomplete = true;
+                const row = { token: ')', desc: 'an unmatched closing parenthesis', depth };
+                rows.push(row);
+                lastRow = row;
+                i++;
+            } else {
+                lit.push({ src: c, ch: c });
+                i++;
             }
-
-            if (matches.length === 0) {
-                highlightEl.textContent = text;
-                return;
-            }
-
-            // Build highlighted HTML
-            let html = '';
-            let cursor = 0;
-
-            matches.forEach(m => {
-                html += escapeHTML(text.substring(cursor, m.index));
-                html += `<span class="highlight">${escapeHTML(m[0])}</span>`;
-                cursor = m.index + m[0].length;
-            });
-            html += escapeHTML(text.substring(cursor));
-            highlightEl.innerHTML = html;
-
-            // Build table
-            matches.forEach((m, i) => {
-                const tr = document.createElement('tr');
-
-                const tdNum = document.createElement('td');
-                tdNum.textContent = i + 1;
-
-                const tdFull = document.createElement('td');
-                tdFull.innerHTML = `<code>${escapeHTML(m[0])}</code>`;
-
-                const tdGroups = document.createElement('td');
-                if (m.length > 1) {
-                    const groups = Array.from(m).slice(1).map((g, gi) => `<strong>$${gi+1}:</strong> <code>${escapeHTML(g || '')}</code>`);
-                    tdGroups.innerHTML = groups.join('<br>');
-                } else {
-                    tdGroups.textContent = '-';
-                }
-
-                const tdIndex = document.createElement('td');
-                tdIndex.textContent = m.index;
-
-                tr.appendChild(tdNum);
-                tr.appendChild(tdFull);
-                tr.appendChild(tdGroups);
-                tr.appendChild(tdIndex);
-                tbodyEl.appendChild(tr);
-            });
-
-            tableEl.style.display = 'table';
         }
+        flushLit();
+        return { rows, closed };
+    }
 
-        regexEl.addEventListener('input', runRegex);
-        flagsEl.addEventListener('input', runRegex);
-        textEl.addEventListener('input', runRegex);
+    const top = parseSequence(0, false);
+    return { rows: top.rows, incomplete };
+}
 
-        runRegex();
-    </script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = TK.esc;
+  const regexEl = $("regex"), textEl = $("text"), replaceEl = $("replace");
+
+  const FLAGS = [
+    ["g", "global", "find every match, not just the first"],
+    ["i", "ignore case", "match upper and lower case alike"],
+    ["m", "multiline", "^ and $ match at each line"],
+    ["s", "dotAll", ". also matches newlines"],
+    ["u", "unicode", "full Unicode, \\p{…} classes"],
+    ["y", "sticky", "match only at lastIndex"],
+  ];
+  const PRESETS = [
+    ["Email address", "([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})", "g"],
+    ["URL", "https?:\\/\\/(?<host>[\\w.-]+)(?<path>\\/[^\\s]*)?", "gi"],
+    ["ISO date (YYYY-MM-DD)", "(?<year>\\d{4})-(?<month>0[1-9]|1[0-2])-(?<day>0[1-9]|[12]\\d|3[01])", "g"],
+    ["IPv4 address", "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b", "g"],
+    ["Hex colour", "#(?:[0-9a-fA-F]{3}){1,2}\\b", "g"],
+    ["UUID", "\\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\b", "gi"],
+    ["Duplicate word", "\\b(\\w+)\\s+\\1\\b", "gi"],
+    ["Trailing whitespace", "[ \\t]+$", "gm"],
+  ];
+  const SAMPLE = "Please contact support@example.com or sales@test-domain.org for help.\nVisit https://example.com/docs on 2026-11-30 from 192.168.0.12.\nBrand colours: #9a4707 and #eba74f — the the typo is on purpose.";
+
+  // Flag chips
+  let flags = new Set();
+  $("flags").innerHTML = FLAGS.map(([f, name, tip]) => `<button type="button" class="tk-chip flag-chip" data-flag="${f}" aria-pressed="false" title="${esc(tip)}"><b>${f}</b> ${name}</button>`).join("");
+  $("flags").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-flag]"); if (!b) return;
+    flags.has(b.dataset.flag) ? flags.delete(b.dataset.flag) : flags.add(b.dataset.flag);
+    run();
+  });
+  $("preset").innerHTML += PRESETS.map((p, i) => `<option value="${i}">${esc(p[0])}</option>`).join("");
+  $("preset").addEventListener("change", (e) => {
+    const p = PRESETS[e.target.value]; if (!p) return;
+    regexEl.value = p[1]; flags = new Set(p[2]); e.target.value = ""; run(); regexEl.focus();
+  });
+
+  const flagStr = () => FLAGS.map(([f]) => f).filter((f) => flags.has(f)).join("");
+
+  // State: URL hash first (shareable), then last session, then sample
+  const fromHash = () => {
+    try { const p = new URLSearchParams(location.hash.slice(1)); if (p.has("re")) return { re: p.get("re"), f: p.get("f") || "", t: p.get("t") ?? "", r: p.get("r") ?? "" }; } catch (_) {}
+    return null;
+  };
+  const st = fromHash() || TK.store.get("state") || { re: PRESETS[0][1], f: "g", t: SAMPLE, r: "" };
+  regexEl.value = st.re; flags = new Set(st.f); textEl.value = st.t; replaceEl.value = st.r || "";
+
+  const save = TK.debounce(() => TK.store.set("state", { re: regexEl.value, f: flagStr(), t: textEl.value, r: replaceEl.value }), 300);
+
+  function renderExplain() {
+    const el = $("explain");
+    const pattern = regexEl.value;
+    if (!pattern) { el.innerHTML = '<p class="tk-note">Type a pattern to see a token-by-token breakdown.</p>'; return; }
+    const result = explainPattern(pattern);
+    el.innerHTML = result.rows.map((r) =>
+      `<div class="explain-row${r.isGroup ? " is-group" : ""}" style="margin-left:${(r.depth * 1.1).toFixed(1)}rem"><code class="explain-token">${esc(r.token)}</code><span class="explain-desc">${esc(r.desc)}</span></div>`
+    ).join("") + (result.incomplete ? '<p class="tk-msg tk-msg--warn" style="margin-top:.6rem">The pattern is incomplete or invalid, so this breakdown may stop early.</p>' : "");
+  }
+
+  let lastMatches = [];
+  function run() {
+    const pattern = regexEl.value, f = flagStr(), text = textEl.value;
+    document.querySelectorAll("[data-flag]").forEach((b) => b.setAttribute("aria-pressed", String(flags.has(b.dataset.flag))));
+    $("flags-text").textContent = f;
+    $("text-meta").textContent = `${text.length} chars · ${text ? text.split("\n").length : 0} lines`;
+    renderExplain();
+    save();
+    const err = $("re-err"), bar = $("re-bar"), count = $("count");
+    err.textContent = ""; bar.removeAttribute("data-invalid"); regexEl.removeAttribute("aria-invalid");
+    lastMatches = [];
+    if (!pattern) { $("hl").textContent = text; $("rows").innerHTML = ""; count.textContent = "No pattern"; count.className = "tk-badge"; $("replaced").textContent = ""; return; }
+    let re;
+    try { re = new RegExp(pattern, f.includes("g") ? f : f + "g"); }
+    catch (e) {
+      err.textContent = e.message.replace(/^Invalid regular expression: /, "");
+      bar.setAttribute("data-invalid", ""); regexEl.setAttribute("aria-invalid", "true");
+      $("hl").textContent = text; $("rows").innerHTML = ""; count.textContent = "Invalid"; count.className = "tk-badge tk-badge--err"; $("replaced").textContent = "";
+      return;
+    }
+    // Collect matches (bounded, and safe against zero-width loops)
+    const t0 = performance.now();
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      lastMatches.push(m);
+      if (m[0] === "") re.lastIndex++;
+      if (!f.includes("g") || lastMatches.length >= 5000 || performance.now() - t0 > 400) break;
+    }
+    const n = lastMatches.length;
+    count.textContent = n ? `${n}${n >= 5000 ? "+" : ""} match${n === 1 ? "" : "es"}` : "No matches";
+    count.className = "tk-badge " + (n ? "tk-badge--ok" : "tk-badge--warn");
+
+    // Highlight
+    let html = "", pos = 0;
+    lastMatches.forEach((mm, i) => {
+      html += esc(text.slice(pos, mm.index));
+      const groups = mm.slice(1).map((g, k) => `$${k + 1}: ${g ?? "∅"}`).join("\n");
+      const title = `Match ${i + 1} at ${mm.index}${groups ? "\n" + groups : ""}`;
+      html += mm[0] === "" ? `<span class="zw" title="${esc(title)}"></span>` : `<mark class="tk-mark${i % 2 ? " tk-mark--alt" : ""}" title="${esc(title)}">${esc(mm[0])}</mark>`;
+      pos = mm.index + mm[0].length;
+    });
+    html += esc(text.slice(pos));
+    $("hl").innerHTML = html || '<span class="muted">Add some text to test against.</span>';
+
+    // Table
+    $("rows").innerHTML = n ? lastMatches.slice(0, 500).map((mm, i) => {
+      const named = mm.groups ? Object.entries(mm.groups).map(([k, v]) => `<span class="grp"><i>${esc(k)}</i> ${esc(v ?? "∅")}</span>`).join("") : "";
+      const numbered = named ? "" : mm.slice(1).map((g, k) => `<span class="grp"><i>$${k + 1}</i> ${esc(g ?? "∅")}</span>`).join("");
+      return `<tr><td class="tk-mono">${i + 1}</td><td class="tk-mono">${esc(mm[0]) || '<span class="muted">(empty)</span>'}</td><td>${named || numbered || '<span class="muted">—</span>'}</td><td class="tk-mono">${mm.index}</td></tr>`;
+    }).join("") : `<tr><td colspan="4" class="muted" style="text-align:center;padding:1.2rem">No matches. Try toggling <b>i</b> or loosening the pattern.</td></tr>`;
+
+    // Replace preview
+    if (replaceEl.value) {
+      try { $("replaced").textContent = text.replace(new RegExp(pattern, f), replaceEl.value); } catch (_) { $("replaced").textContent = ""; }
+    } else $("replaced").textContent = "";
+  }
+
+  [regexEl, textEl, replaceEl].forEach((el) => el.addEventListener("input", run));
+  $("copy-lit").addEventListener("click", (e) => TK.copy(`/${regexEl.value.replace(/\//g, "\\/")}/${flagStr()}`, e.currentTarget, "regex literal"));
+  $("copy-json").addEventListener("click", (e) => TK.copy(JSON.stringify(lastMatches.map((m) => ({ match: m[0], index: m.index, groups: m.groups || m.slice(1) })), null, 2), e.currentTarget, "matches as JSON"));
+  $("share").addEventListener("click", (e) => {
+    const p = new URLSearchParams({ re: regexEl.value, f: flagStr(), t: textEl.value.slice(0, 1500) });
+    if (replaceEl.value) p.set("r", replaceEl.value);
+    history.replaceState(null, "", "#" + p.toString());
+    TK.copy(location.href, e.currentTarget, "shareable link");
+  });
+  TK.key("mod+shift+f", "Focus the pattern", () => regexEl.focus());
+  TK.key("mod+shift+l", "Copy a shareable link", () => $("share").click());
+  run();
+});
+</script>
 </body>
 </html>

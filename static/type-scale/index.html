@@ -312,22 +312,35 @@
 
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/type-scale/">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Typography Studio", "description": "A typography studio with two modes: a modular type scale with curated font pairings, and a fluid type generator producing clamp() values with a modular scale table and a WCAG zoom check. Both export CSS custom properties.", "url": "https://theblackcat98.github.io/TheBlackCat/type-scale/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/type-scale-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="type-scale"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="type-scale"></script>
+<style data-tk-v2>
+.layout { gap: 1rem; min-height: 0; align-items: start; padding-bottom: 2.5rem; }
+.layout > .sidebar { border: 1px solid var(--rule); border-radius: 14px; padding: 1.25rem; gap: 1.25rem; position: sticky; top: calc(var(--tk-bar-h) + 1rem); }
+.layout > :not(.sidebar) { border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-2); }
+@media (max-width: 900px) { .layout > .sidebar { position: static; } }
+.sidebar label { font: 600 .7rem/1.3 var(--tk-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tk-ink-3); }
+#mode-fluid { padding-bottom: 2.5rem; }
+</style>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
 
-  <header>
-    <h1>Typography Studio</h1>
-    <div class="seg" role="group" aria-label="Typography mode">
+<div class="tk-page tk-page--head tk-page--wide">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Typography Studio</h1>
+      <p class="tk-head__lede">Build a modular type scale from a base size and ratio with curated font pairings, or switch to Fluid to generate clamp() sizes that grow smoothly between two screen widths.</p>
+    </div>
+    <div class="tk-head__aside"><div class="tk-seg" role="group" aria-label="Typography mode">
       <button type="button" id="mode-btn-scale" aria-pressed="true">Scale</button>
       <button type="button" id="mode-btn-fluid" aria-pressed="false">Fluid</button>
-    </div>
+    </div></div>
   </header>
+</div>
 
   <div id="mode-scale">
-  <div class="layout">
+  <div class="layout tk-frame tk-frame--wide">
     <aside class="sidebar">
       <div class="control-group">
         <label for="base-size">Base Size (px)</label>
@@ -401,7 +414,7 @@ function calculateScale(base, ratio, steps) {
   </div>
   </div><!-- /#mode-scale -->
 
-  <div id="mode-fluid" hidden>
+  <div id="mode-fluid" class="tk-frame tk-frame--wide" hidden>
 <p style="margin:0;color:var(--muted)">Set a size range and the viewport range it should scale across, and get a clamp() value that uses rem plus vw so browser zoom and text-size preferences still work.</p>
 <section class="card" aria-labelledby="h-set">
   <h2 id="h-set">Range</h2>

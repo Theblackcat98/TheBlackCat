@@ -1,322 +1,512 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Design layered box-shadows, custom border-radius blobs, clip-path shapes and glassmorphism effects with a live preview and copy-ready CSS. Runs in the browser.">
+<title>Shadow & Shape Generator · The BlackCat</title>
+<meta name="description" content="Design layered box-shadows with a light-direction control and a five-step elevation scale, drag organic border-radius blobs, pick clip-path shapes and build glass panels, with a live preview and copy-ready CSS or Tailwind. Runs in the browser.">
 <link rel="icon" href="data:,">
-<title>Shadow & Shape Generator</title>
-<style>
-
-
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--ui-font);font-size:15px;line-height:1.45;background:var(--bg);color:var(--ink)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-[hidden]{display:none!important}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-a{color:var(--accent-strong)}
-header.site{padding:1rem 1.25rem;background:var(--surface);border-bottom:1px solid var(--line)}
-header.site .top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-header.site h1{margin:0;font-size:1.35rem;font-weight:600;line-height:1.2}
-header.site .back{font-size:.8125rem;color:var(--muted);text-decoration:none}
-header.site .back:hover{color:var(--accent-strong);text-decoration:underline}
-header.site p{margin:.35rem 0 0;color:var(--muted);max-width:60rem}
-main.wrap{max-width:1180px;margin:0 auto;padding:1rem 1.25rem 3rem;display:grid;gap:1rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:1rem}
-.card>h2,.lbl{margin:0 0 .6rem;font-size:.6875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.lbl{display:block;margin:0 0 .25rem}
-.cols{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
-.row.center{align-items:center}
-.field{display:flex;flex-direction:column;gap:.15rem;min-width:0}
-.field.grow{flex:1 1 180px}
-input[type=text],input[type=number],input[type=search],input[type=url],input[type=date],select,textarea{
-  font:inherit;font-size:.875rem;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2);border-radius:9px;padding:.4rem .6rem;min-width:0;width:100%}
-input[type=number]{font-family:var(--mono-font);font-size:.8125rem}
-textarea{font-family:var(--mono-font);font-size:.8125rem;line-height:1.5;resize:vertical;tab-size:2}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
-input[type=color]{width:2.4rem;height:2rem;padding:0;border:1px solid var(--line-2);border-radius:8px;background:none;cursor:pointer}
-input[type=range]{width:100%;accent-color:var(--accent)}
-input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:1rem;height:1rem;margin:0}
-label.chk{display:inline-flex;gap:.4rem;align-items:center;font-size:.875rem;cursor:pointer}
-button,.btn{font:inherit;font-size:.875rem;padding:.4rem .85rem;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;line-height:1.2}
-button:hover,.btn:hover{border-color:var(--accent)}
-button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-button.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.sm{padding:.2rem .6rem;font-size:.75rem}
-.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--surface-2)}
-.seg button{border:0;border-radius:0;background:transparent;padding:.35rem .8rem}
-.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.out{position:relative;margin:0;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.75rem 3.6rem .75rem .85rem;font-family:var(--mono-font);font-size:.8125rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:26rem}
-.out>button.copy{position:absolute;top:.4rem;right:.4rem}
-.note{font-size:.8125rem;color:var(--muted);margin:.5rem 0 0}
-.msg{border-radius:9px;padding:.5rem .75rem;font-size:.8125rem;border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn)}
-.msg.bad{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger)}
-.msg:empty{display:none}
-.pill{display:inline-block;font-size:.6875rem;font-weight:600;padding:.1rem .5rem;border-radius:999px;background:var(--chip);color:var(--muted);border:1px solid var(--line)}
-.pill.ok{color:var(--ok)} .pill.bad{color:var(--danger)}
-table.t{width:100%;border-collapse:collapse;font-size:.8125rem}
-table.t th,table.t td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-table.t th{font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-table.t td.m,.mono{font-family:var(--mono-font)}
-.scroll{overflow:auto}
-.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.45rem .9rem;border-radius:999px;font-size:.8125rem;opacity:0;pointer-events:none;transition:opacity .15s;z-index:50}
-.toast.show{opacity:1}
-.drop{border:2px dashed var(--line-2);border-radius:12px;padding:1.4rem;text-align:center;color:var(--muted);background:var(--surface-2);cursor:pointer}
-.drop.over,.drop:hover{border-color:var(--accent);color:var(--ink)}
-kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:.05rem .4rem}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation-duration:.001ms!important;animation-iteration-count:1!important}}
-
-
-.stage{border:1px solid var(--line);border-radius:12px;min-height:20rem;display:grid;place-items:center;padding:2rem;position:relative;overflow:hidden}
-.stage .pv{transition:none}
-.layer{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:.7rem;display:grid;gap:.5rem}
-.layer .sl{display:grid;grid-template-columns:4.2rem 1fr 3.4rem;gap:.5rem;align-items:center;font-size:.8125rem}
-.layer .sl span:last-child,.sl2 span:last-child{font-family:var(--mono-font);text-align:right;color:var(--muted)}
-.sl2{display:grid;grid-template-columns:7rem 1fr 4rem;gap:.5rem;align-items:center;font-size:.8125rem;margin-bottom:.3rem}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.glassbg{position:absolute;inset:0;background:linear-gradient(135deg,#ff6a88,#ffa24c 35%,#3b82f6 70%,#8b5cf6)}
-.glassbg i{position:absolute;border-radius:50%;display:block}
-
-</style>
-
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/shadow-shape/">
 <meta property="og:title" content="Shadow & Shape Generator · The BlackCat">
-<meta property="og:description" content="Layered box-shadows, border-radius and blob shapes, and glass effects, with copy-ready CSS.">
+<meta property="og:description" content="Layered box-shadows, elevation scales, draggable blob shapes, clip-paths and glass effects, with copy-ready CSS.">
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/shadow-shape/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/shadow-shape-light.webp">
-<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shadow & Shape Generator", "description": "Layered box-shadows, border-radius and blob shapes, and glass effects, with copy-ready CSS.", "url": "https://theblackcat98.github.io/TheBlackCat/shadow-shape/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/shadow-shape-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="shadow-shape"></script>
+<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shadow & Shape Generator", "description": "Layered box-shadows, elevation scales, draggable blob shapes, clip-paths and glass effects, with copy-ready CSS.", "url": "https://theblackcat98.github.io/TheBlackCat/shadow-shape/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/shadow-shape-light.webp", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="shadow-shape"></script>
+<style>
+  /* Stage */
+  .stage {
+    position: relative; overflow: hidden;
+    display: grid; place-items: center;
+    min-height: 22rem; padding: 2.5rem 1.5rem;
+    border: 1px solid var(--tk-rule); border-radius: 12px;
+    background: var(--stage-bg, #e9eaed);
+  }
+  .stage--checker { background: repeating-conic-gradient(light-dark(#e8e4dc, #2a2622) 0 25%, light-dark(#f6f3ec, #1f1c19) 0 50%) 0 0 / 22px 22px; }
+  .pv { position: relative; width: 11.5rem; height: 11.5rem; }
+  .pv--card { display: grid; align-content: end; gap: .45rem; padding: 1.1rem; }
+  .pv--card i { display: block; height: .5rem; border-radius: 99px; background: currentColor; opacity: .14; }
+  .pv--card i:first-child { width: 60%; height: .7rem; opacity: .3; }
+  .pv--card i:last-child { width: 75%; }
+  .scene { position: absolute; inset: 0; background: linear-gradient(135deg, #ff6a88, #ffa24c 35%, #3b82f6 70%, #8b5cf6); }
+  .scene i { position: absolute; display: block; border-radius: 50%; }
+  .scene--text { background: light-dark(#f4f1ea, #171410); color: var(--tk-ink); padding: 1rem 1.25rem; font: 600 1.9rem/1.1 var(--tk-serif); overflow: hidden; }
+  .glass-label { position: absolute; left: 1rem; bottom: .9rem; font: 600 .8rem var(--tk-sans); color: rgba(255,255,255,.92); text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+
+  /* Blob handles */
+  .hd {
+    position: absolute; width: 1.15rem; height: 1.15rem; margin: -.575rem 0 0 -.575rem;
+    border: 2px solid #fff; border-radius: 50%; background: var(--tk-accent);
+    box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: grab; touch-action: none; z-index: 2;
+  }
+  .hd:focus-visible { outline: 3px solid var(--tk-ink); outline-offset: 2px; }
+  .frame { position: absolute; inset: 0; border: 1px dashed rgba(0,0,0,.25); pointer-events: none; }
+
+  /* Elevation strip */
+  .elev { overflow: hidden; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; padding: 1.25rem 1rem; border-radius: 12px; border: 1px solid var(--tk-rule); background: var(--stage-bg, #e9eaed); }
+  .elev div { aspect-ratio: 1; border-radius: 10px; display: grid; place-items: end start; padding: .4rem .5rem; font: 600 .7rem var(--tk-mono); color: rgba(0,0,0,.45); }
+
+  /* Layers */
+  .layer { border: 1px solid var(--tk-rule); border-radius: 10px; background: light-dark(#fffdf8, #171410); }
+  .layer > summary { display: flex; align-items: center; gap: .55rem; padding: .55rem .75rem; cursor: pointer; list-style: none; }
+  .layer > summary::-webkit-details-marker { display: none; }
+  .layer > summary::after { content: "›"; margin-left: .25rem; color: var(--tk-ink-3); transition: transform .15s; }
+  .layer[open] > summary::after { transform: rotate(90deg); }
+  .layer .dot { width: .9rem; height: .9rem; border-radius: 4px; border: 1px solid var(--tk-rule-2); flex: none; }
+  .layer .sum { margin-left: auto; font: 500 .74rem var(--tk-mono); color: var(--tk-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .layer__body { display: grid; gap: .55rem; padding: .2rem .75rem .8rem; }
+  .sl { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) 3.6rem; align-items: center; gap: .6rem; font-size: .84rem; color: var(--tk-ink-2); }
+  .sl .tk-input { padding: .3rem .4rem; text-align: right; font-family: var(--tk-mono); font-size: .8rem; }
+
+  /* Light pad */
+  .light { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .pad { position: relative; width: 6.5rem; height: 6.5rem; border-radius: 50%; border: 1px solid var(--tk-rule-2); background: radial-gradient(circle, var(--tk-paper-2) 0 18%, transparent 19%), var(--tk-paper-3); touch-action: none; cursor: crosshair; }
+  .pad::before, .pad::after { content: ""; position: absolute; background: var(--tk-rule); }
+  .pad::before { left: 50%; top: 8%; bottom: 8%; width: 1px; }
+  .pad::after { top: 50%; left: 8%; right: 8%; height: 1px; }
+  .sun { position: absolute; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; border-radius: 50%; background: #f5b400; border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(245,180,0,.25); z-index: 1; }
+
+  /* Shape thumbnails */
+  .shapes { display: grid; gap: .45rem; grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); }
+  .shp { display: grid; justify-items: center; gap: .3rem; padding: .5rem .3rem .4rem; border: 1px solid var(--tk-rule); border-radius: 9px; background: transparent; color: var(--tk-ink-2); font: 500 .7rem var(--tk-mono); cursor: pointer; }
+  .shp:hover { border-color: var(--tk-accent); }
+  .shp[aria-pressed="true"] { border-color: var(--tk-accent); background: var(--tk-accent-wash); color: var(--tk-ink); }
+  .shp span.s { width: 2rem; height: 2rem; background: var(--tk-accent); }
+  .swatches { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+  .sw { width: 1.75rem; height: 1.75rem; border-radius: 7px; border: 1px solid var(--tk-rule-2); cursor: pointer; padding: 0; }
+  .sw[aria-pressed="true"] { outline: 2px solid var(--tk-accent); outline-offset: 2px; }
+</style>
 </head>
-<body>
-<header class="site">
-  <div class="top"><h1>Shadow & Shape Generator</h1><a class="back" href="../tools/">&larr; All tools</a></div>
-  <p>Build layered box-shadows, organic border-radius shapes, clip-path polygons and frosted-glass panels, watch the result live, and copy the CSS. Nothing leaves your browser.</p>
-</header>
-<main class="wrap">
-
-<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-  <section class="card" aria-labelledby="h-ctl">
-    <div class="seg" role="tablist" aria-label="Generator" style="margin-bottom:.8rem">
-      <button role="tab" id="tab-shadow" aria-selected="true" aria-controls="p-shadow">Shadow</button>
-      <button role="tab" id="tab-shape" aria-selected="false" aria-controls="p-shape">Shape</button>
-      <button role="tab" id="tab-glass" aria-selected="false" aria-controls="p-glass">Glass</button>
+<body class="tk-body">
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+<main class="tk-page tk-page--wide">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Shadow &amp; Shape</h1>
+      <p class="tk-head__lede">Layer soft shadows and turn them all with one light source, get a five-step elevation scale for free, drag organic blob shapes straight on the preview, or build a frosted-glass panel. The CSS updates as you go.</p>
     </div>
-    <h2 id="h-ctl" class="sr-only">Controls</h2>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
 
-    <div id="p-shadow" role="tabpanel" aria-labelledby="tab-shadow">
-      <div class="row center"><span class="lbl" style="margin:0">Presets</span><div class="chips" id="sh-presets"></div></div>
-      <div id="sh-layers" style="display:grid;gap:.6rem;margin-top:.8rem"></div>
-      <div class="row center" style="margin-top:.7rem"><button id="sh-add">Add layer</button></div>
-      <div class="row" style="margin-top:.8rem">
-        <div class="field"><label class="lbl" for="sh-box">Box</label><input id="sh-box" type="color" value="#ffffff"></div>
-        <div class="field"><label class="lbl" for="sh-bg">Background</label><input id="sh-bg" type="color" value="#e9eaed"></div>
-        <div class="field grow"><label class="lbl" for="sh-rad">Corner radius: <span id="sh-radv"></span></label><input id="sh-rad" type="range" min="0" max="100" value="16"></div>
+  <div class="tk-row" style="margin-bottom:1rem">
+    <div class="tk-seg" id="tab" role="group" aria-label="Generator">
+      <button type="button" data-value="shadow">Shadow</button>
+      <button type="button" data-value="shape">Shape</button>
+      <button type="button" data-value="glass">Glass</button>
+    </div>
+  </div>
+
+  <div class="tk-split" style="--tk-side-w: 26rem">
+    <!-- Controls -->
+    <div class="tk-stack">
+      <!-- SHADOW -->
+      <section class="tk-panel" data-panel="shadow" aria-labelledby="h-sh">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-sh">Shadow layers</h2>
+          <button class="tk-btn tk-btn--sm" type="button" id="sh-add">Add layer</button>
+        </div>
+        <div class="tk-chips" id="sh-presets" role="group" aria-label="Shadow presets" style="margin-bottom:.8rem"></div>
+        <div class="tk-stack tk-stack--sm" id="sh-layers"></div>
+      </section>
+      <section class="tk-panel" data-panel="shadow" aria-labelledby="h-light">
+        <div class="tk-panel__head"><h2 class="tk-label" id="h-light">Light source</h2></div>
+        <div class="light">
+          <div class="pad" id="pad" role="slider" tabindex="0" aria-label="Light direction" aria-valuemin="0" aria-valuemax="359"><span class="sun" id="sun"></span></div>
+          <div class="tk-stack tk-stack--sm">
+            <p class="tk-note" style="margin:0">Drag the sun to turn every layer at once. Each layer keeps its own distance; only the direction changes. Arrow keys rotate by 15°.</p>
+            <div class="tk-field">
+              <label for="sh-tint">Shadow colour for all layers</label>
+              <div class="tk-row"><input id="sh-tint" class="tk-color" type="color" value="#000000"><button class="tk-btn tk-btn--sm" type="button" id="sh-tint-bg">Tint from background</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHAPE -->
+      <section class="tk-panel" data-panel="shape" hidden aria-labelledby="h-shape">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-shape">Corners</h2>
+          <div class="tk-seg tk-seg--sm" id="sp-mode" role="group" aria-label="Corner mode">
+            <button type="button" data-value="blob">Blob</button>
+            <button type="button" data-value="radius">Radius</button>
+          </div>
+        </div>
+        <div data-panel="blob" class="tk-stack tk-stack--sm">
+          <p class="tk-note" style="margin:0">Drag the four handles on the preview. Each one trades curve between the two corners it sits between.</p>
+          <div class="tk-row"><button class="tk-btn tk-btn--primary" type="button" id="sp-random">Random blob</button><button class="tk-btn" type="button" id="sp-reset">Circle</button></div>
+          <div class="tk-cols" style="--tk-col-min: 9rem" id="blob-nums"></div>
+        </div>
+        <div data-panel="radius" hidden class="tk-stack tk-stack--sm">
+          <label class="tk-check"><input type="checkbox" id="sp-link" checked> Same on every corner</label>
+          <div class="tk-stack tk-stack--sm" id="rad-sliders"></div>
+        </div>
+      </section>
+      <section class="tk-panel" data-panel="shape" hidden aria-labelledby="h-clip">
+        <div class="tk-panel__head"><h2 class="tk-label" id="h-clip">Clip-path</h2></div>
+        <div class="shapes" id="clips"></div>
+        <p class="tk-note" style="margin-top:.6rem">clip-path cuts away everything outside the shape, box-shadow included. Put <code>filter: drop-shadow()</code> on a wrapper if it needs a shadow.</p>
+      </section>
+
+      <!-- GLASS -->
+      <section class="tk-panel" data-panel="glass" hidden aria-labelledby="h-glass">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-glass">Glass</h2>
+          <div class="tk-seg tk-seg--sm" id="gl-mode" role="group" aria-label="Glass preset">
+            <button type="button" data-value="light">Light</button>
+            <button type="button" data-value="dark">Dark</button>
+          </div>
+        </div>
+        <div class="tk-stack tk-stack--sm" id="gl-sliders"></div>
+        <div class="tk-field" style="margin-top:.6rem"><label for="gl-tint">Tint</label><input id="gl-tint" class="tk-color" type="color"></div>
+        <p class="tk-note" style="margin-top:.6rem">backdrop-filter only shows when the panel is see-through and something sits behind it. A large blur on a big area costs real GPU time on phones.</p>
+      </section>
+    </div>
+
+    <!-- Preview + code -->
+    <div class="tk-stack tk-sticky" style="order:-1">
+      <section class="tk-panel" aria-labelledby="h-pv">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-pv">Preview</h2>
+          <div class="swatches" id="bgs" role="group" aria-label="Preview background"></div>
+        </div>
+        <div class="stage" id="stage"></div>
+        <div class="tk-row" style="margin-top:.7rem" data-panel="shadow">
+          <div class="tk-field"><label for="sh-box">Box</label><input id="sh-box" class="tk-color" type="color"></div>
+          <div class="tk-field tk-grow" style="min-width:8rem"><label for="sh-rad">Radius <span class="tk-field__value" id="sh-radv"></span></label><input id="sh-rad" class="tk-range" type="range" min="0" max="80"></div>
+          <label class="tk-check" style="align-self:end"><input type="checkbox" id="sh-card"> Card content</label>
+        </div>
+      </section>
+      <section class="tk-panel" data-panel="shadow" aria-labelledby="h-elev">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-elev">Elevation scale</h2>
+          <span class="tk-note">Your shadow is level 3</span>
+        </div>
+        <div class="elev" id="elev"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="tk-panel" style="margin-top:1rem" aria-labelledby="h-css">
+    <div class="tk-panel__head">
+      <h2 class="tk-label" id="h-css">Code</h2>
+      <div class="tk-row">
+        <div class="tk-seg tk-seg--sm" id="fmt" role="group" aria-label="Code format">
+          <button type="button" data-value="css">CSS</button>
+          <button type="button" data-value="tw">Tailwind</button>
+          <button type="button" data-value="vars">Variables</button>
+        </div>
+        <button class="tk-btn tk-btn--sm" type="button" data-tk-copy="#code" data-tk-what="CSS">Copy</button>
       </div>
     </div>
-
-    <div id="p-shape" role="tabpanel" aria-labelledby="tab-shape" hidden>
-      <div class="row center">
-        <div class="seg" id="sp-unit" role="group" aria-label="Unit"><button aria-pressed="true" data-u="%">%</button><button aria-pressed="false" data-u="px">px</button></div>
-        <label class="chk"><input type="checkbox" id="sp-link" checked> Same on every corner</label>
-        <button id="sp-blob" class="primary">Random blob</button>
-      </div>
-      <div id="sp-sliders" style="margin-top:.8rem"></div>
-      <span class="lbl" style="margin-top:1rem">Clip-path shape</span>
-      <div class="chips" id="sp-clips"></div>
-    </div>
-
-    <div id="p-glass" role="tabpanel" aria-labelledby="tab-glass" hidden>
-      <div class="sl2"><label for="gl-blur">Blur</label><input id="gl-blur" type="range" min="0" max="40" value="16"><span></span></div>
-      <div class="sl2"><label for="gl-alpha">Tint opacity</label><input id="gl-alpha" type="range" min="0" max="100" value="22"><span></span></div>
-      <div class="sl2"><label for="gl-sat">Saturation</label><input id="gl-sat" type="range" min="100" max="220" value="140"><span></span></div>
-      <div class="sl2"><label for="gl-bd">Border opacity</label><input id="gl-bd" type="range" min="0" max="100" value="35"><span></span></div>
-      <div class="sl2"><label for="gl-rad">Radius</label><input id="gl-rad" type="range" min="0" max="60" value="20"><span></span></div>
-      <div class="row center"><div class="field"><label class="lbl" for="gl-tint">Tint</label><input id="gl-tint" type="color" value="#ffffff"></div></div>
-    </div>
+    <pre class="tk-out tk-out--scroll" id="code" tabindex="0"></pre>
   </section>
-
-  <section class="card" aria-labelledby="h-pv">
-    <h2 id="h-pv">Preview</h2>
-    <div class="stage" id="stage"><div class="pv" id="pv" role="img" aria-label="Preview of the generated CSS"></div></div>
-  </section>
-</div>
-
-<section class="card" aria-labelledby="h-css">
-  <h2 id="h-css">CSS</h2>
-  <pre class="out"><button class="copy sm" data-copy-from="css-out">Copy</button><span id="css-out"></span></pre>
-  <p class="note" id="css-note"></p>
-</section>
-
-
 </main>
+
 <script>
-const TOOL="shadow-shape";
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = TK.esc;
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+  const r1 = (n) => Math.round(n * 10) / 10;
 
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
-const store={
-  get(k,d){try{const v=localStorage.getItem('bc:'+TOOL+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-  set(k,v){try{localStorage.setItem('bc:'+TOOL+':'+k,JSON.stringify(v))}catch(e){}}
-};
-let _toastT;
-function toast(msg){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
-  t.textContent=msg;t.classList.add('show');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('show'),1400)}
-async function copyText(text,label){
-  try{await navigator.clipboard.writeText(text)}catch(e){
-    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy')}catch(_){}ta.remove()}
-  toast((label||'Copied')+' to clipboard')}
-function download(name,data,type){
-  const blob=data instanceof Blob?data:new Blob([data],{type:type||'text/plain'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
-document.addEventListener('click',e=>{const b=e.target.closest('button.copy[data-copy-from]');
-  if(b){const el=document.getElementById(b.dataset.copyFrom);if(el)copyText(el.value!==undefined&&el.tagName==='TEXTAREA'?el.value:el.textContent)}});
+  const hex2rgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const rgba = (h, a) => { const [r, g, b] = hex2rgb(h); return `rgba(${r}, ${g}, ${b}, ${Math.round(a * 1000) / 1000})`; };
+  const lum = (h) => { const [r, g, b] = hex2rgb(h).map((v) => v / 255); return .2126 * r + .7152 * g + .0722 * b; };
+  // A darker, slightly more saturated version of the background: shadows that sit in their scene.
+  const shadowFromBg = (h) => {
+    const [r, g, b] = hex2rgb(h);
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    let hue = 0; const d = mx - mn;
+    if (d) hue = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    hue = (hue * 60 + 360) % 360;
+    const c = .45 * .3, x = c * (1 - Math.abs((hue / 60) % 2 - 1)), m = .3 - c / 2;
+    const [rr, gg, bb] = hue < 60 ? [c, x, 0] : hue < 120 ? [x, c, 0] : hue < 180 ? [0, c, x] : hue < 240 ? [0, x, c] : hue < 300 ? [x, 0, c] : [c, 0, x];
+    return "#" + [rr, gg, bb].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("");
+  };
 
-
-</script>
-<script>
-
-(() => {
-  const hex2rgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-  const rgba = (h, a) => { const [r, g, b] = hex2rgb(h); return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + (Math.round(a * 1000) / 1000) + ')'; };
-  const L = (x, y, blur, spread, color, alpha, inset) => ({ x, y, blur, spread, color: color || '#000000', alpha, inset: !!inset });
+  /* ---------- State ---------- */
+  const L = (x, y, blur, spread, alpha, color = "#000000", inset = false) => ({ x, y, blur, spread, alpha, color, inset });
   const PRES = {
-    Soft: { l: [L(0, 4, 12, 0, 0, 10)] },
-    Layered: { l: [L(0, 1, 1, 0, 0, 7.5), L(0, 2, 2, 0, 0, 7.5), L(0, 4, 4, 0, 0, 7.5), L(0, 8, 8, 0, 0, 7.5), L(0, 16, 16, 0, 0, 7.5)] },
-    Floating: { l: [L(0, 20, 25, -5, 0, 10), L(0, 8, 10, -6, 0, 10)] },
-    Hard: { l: [L(6, 6, 0, 0, 0, 100)] },
-    Inset: { l: [L(0, 2, 6, 0, 0, 25, true)] },
-    Glow: { l: [L(0, 0, 24, 4, '#2f6db3', 60)] },
-    Neumorphic: { l: [L(-8, -8, 16, 0, '#ffffff', 80), L(8, 8, 16, 0, '#000000', 15)], box: '#e0e5ec', bg: '#e0e5ec' }
+    Soft: { l: [L(0, 4, 12, 0, 10)] },
+    Layered: { l: [L(0, 1, 1, 0, 7.5), L(0, 2, 2, 0, 7.5), L(0, 4, 4, 0, 7.5), L(0, 8, 8, 0, 7.5), L(0, 16, 16, 0, 7.5)] },
+    Floating: { l: [L(0, 20, 25, -5, 10), L(0, 8, 10, -6, 10)] },
+    Crisp: { l: [L(0, 0, 0, 1, 8), L(0, 1, 2, 0, 6), L(0, 6, 16, -2, 12)] },
+    Hard: { l: [L(6, 6, 0, 0, 100)] },
+    Inset: { l: [L(0, 2, 6, 0, 25, "#000000", true)] },
+    Glow: { l: [L(0, 0, 24, 4, 60, "#2f6db3")] },
+    Neumorphic: { l: [L(-8, -8, 16, 0, 80, "#ffffff"), L(8, 8, 16, 0, 15)], box: "#e0e5ec", bg: "#e0e5ec" },
   };
-  const S = store.get('s', null) || { layers: PRES.Layered.l, box: '#ffffff', bg: '#e9eaed', rad: 16 };
-  const SP = store.get('sp', null) || { unit: '%', link: true, r: [[16, 16], [16, 16], [16, 16], [16, 16]], clip: 'none' };
-  const GL = store.get('gl', null) || { blur: 16, alpha: 22, sat: 140, bd: 35, rad: 20, tint: '#ffffff' };
-  let tab = 'shadow';
-  const pv = $('#pv'), stage = $('#stage'), out = $('#css-out'), note = $('#css-note');
+  const BGS = ["#f4f1ea", "#ffffff", "#e9eaed", "#e0e5ec", "#dce8f5", "#1d1b18", "checker"];
+  const S = Object.assign({ layers: PRES.Layered.l, box: "#ffffff", bg: "#e9eaed", rad: 16, card: true }, TK.store.get("s2", {}));
+  const SP = Object.assign({ mode: "blob", blob: [30, 35, 60, 40], link: true, r: [24, 24, 24, 24], clip: "none" }, TK.store.get("sp2", {}));
+  const GL = Object.assign({ blur: 16, alpha: 22, sat: 140, bd: 35, rad: 20, tint: "#ffffff" }, TK.store.get("gl2", {}));
+  const save = () => { TK.store.set("s2", S); TK.store.set("sp2", SP); TK.store.set("gl2", GL); };
+  let tab = "shadow";
 
-  /* ---------- shadow ---------- */
-  const SL = [['x', 'X offset', -100, 100], ['y', 'Y offset', -100, 100], ['blur', 'Blur', 0, 200], ['spread', 'Spread', -100, 100], ['alpha', 'Opacity %', 0, 100]];
-  function shadowCss() { return S.layers.map(l => (l.inset ? 'inset ' : '') + l.x + 'px ' + l.y + 'px ' + l.blur + 'px ' + l.spread + 'px ' + rgba(l.color, l.alpha / 100)).join(',\n    '); }
-  function renderLayers() {
-    $('#sh-layers').innerHTML = S.layers.map((l, i) =>
-      '<div class="layer" data-i="' + i + '"><div class="row center"><strong style="font-size:.8125rem">Layer ' + (i + 1) + '</strong>' +
-      '<input type="color" data-k="color" value="' + l.color + '" aria-label="Layer ' + (i + 1) + ' color">' +
-      '<label class="chk"><input type="checkbox" data-k="inset"' + (l.inset ? ' checked' : '') + '> inset</label><span style="margin-left:auto"></span>' +
-      '<button class="sm" data-rm aria-label="Remove layer ' + (i + 1) + '"' + (S.layers.length < 2 ? ' disabled' : '') + '>Remove</button></div>' +
-      SL.map(([k, n, a, b]) => '<div class="sl"><label for="l' + i + k + '">' + n + '</label><input id="l' + i + k + '" type="range" data-k="' + k + '" min="' + a + '" max="' + b + '" step="' + (k === 'alpha' ? 0.5 : 1) + '" value="' + l[k] + '"><span>' + l[k] + '</span></div>').join('') + '</div>').join('');
-  }
-  $('#sh-presets').innerHTML = Object.keys(PRES).map(n => '<button class="sm" data-p="' + n + '">' + n + '</button>').join('');
-  $('#sh-presets').addEventListener('click', e => {
-    const b = e.target.closest('[data-p]'); if (!b) return; const p = PRES[b.dataset.p];
-    S.layers = p.l.map(x => ({ ...x })); if (p.box) { S.box = p.box; S.bg = p.bg; $('#sh-box').value = p.box; $('#sh-bg').value = p.bg; } renderLayers(); draw();
-  });
-  $('#sh-layers').addEventListener('input', e => {
-    const row = e.target.closest('.layer'); if (!row) return; const l = S.layers[+row.dataset.i], k = e.target.dataset.k; if (!k) return;
-    l[k] = e.target.type === 'checkbox' ? e.target.checked : (e.target.type === 'range' ? parseFloat(e.target.value) : e.target.value);
-    if (e.target.type === 'range') e.target.nextElementSibling.textContent = l[k]; draw();
-  });
-  $('#sh-layers').addEventListener('click', e => { if (e.target.closest('[data-rm]') && S.layers.length > 1) { S.layers.splice(+e.target.closest('.layer').dataset.i, 1); renderLayers(); draw(); } });
-  $('#sh-add').addEventListener('click', () => { if (S.layers.length >= 8) { toast('Eight layers is plenty'); return; } S.layers.push(L(0, 8, 16, 0, 0, 15)); renderLayers(); draw(); });
-  ['#sh-box', '#sh-bg', '#sh-rad'].forEach(id => $(id).addEventListener('input', () => { S.box = $('#sh-box').value; S.bg = $('#sh-bg').value; S.rad = +$('#sh-rad').value; draw(); }));
+  /* ---------- Shadow CSS ---------- */
+  const layerCss = (l, k = 1) => `${l.inset ? "inset " : ""}${r1(l.x * k)}px ${r1(l.y * k)}px ${r1(l.blur * k)}px ${r1(l.spread * (k < 1 ? k : 1))}px ${rgba(l.color, Math.min(1, l.alpha / 100 * (k < 1 ? 1 : Math.sqrt(k) * .85 + .15)))}`;
+  const shadowCss = (k = 1, sep = ",\n    ") => S.layers.map((l) => layerCss(l, k)).join(sep);
+  const LEVELS = [.25, .5, 1, 1.75, 3];
 
-  /* ---------- shape ---------- */
-  const CORN = ['Top left', 'Top right', 'Bottom right', 'Bottom left'];
+  /* ---------- Shape CSS ---------- */
+  const blobRadius = () => {
+    const [a, b, c, d] = SP.blob.map(Math.round);
+    return `${a}% ${100 - a}% ${100 - c}% ${c}% / ${d}% ${b}% ${100 - b}% ${100 - d}%`;
+  };
+  const cornerRadius = () => {
+    const r = SP.link ? [SP.r[0]] : SP.r;
+    return r.every((v) => v === r[0]) ? `${r[0]}px` : r.map((v) => v + "px").join(" ");
+  };
+  const shapeRadius = () => SP.mode === "blob" ? blobRadius() : cornerRadius();
   const CLIPS = {
-    none: '', circle: 'circle(50% at 50% 50%)', ellipse: 'ellipse(50% 38% at 50% 50%)',
-    triangle: 'polygon(50% 0, 100% 100%, 0 100%)', diamond: 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)',
-    pentagon: 'polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%)', hexagon: 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)',
-    octagon: 'polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)',
-    star: 'polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)',
-    chevron: 'polygon(75% 0, 100% 50%, 75% 100%, 0 100%, 25% 50%, 0 0)'
+    none: "", circle: "circle(50% at 50% 50%)", ellipse: "ellipse(50% 36% at 50% 50%)",
+    triangle: "polygon(50% 0, 100% 100%, 0 100%)", diamond: "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)",
+    pentagon: "polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%)", hexagon: "polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)",
+    octagon: "polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)",
+    star: "polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)",
+    chevron: "polygon(75% 0, 100% 50%, 75% 100%, 0 100%, 25% 50%, 0 0)",
+    arrow: "polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%)",
+    message: "polygon(0 0, 100% 0, 100% 75%, 35% 75%, 15% 100%, 20% 75%, 0 75%)",
+    ticket: "polygon(0 0, 100% 0, 100% 40%, 92% 50%, 100% 60%, 100% 100%, 0 100%, 0 60%, 8% 50%, 0 40%)",
+    notch: "polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%)",
   };
-  $('#sp-clips').innerHTML = Object.keys(CLIPS).map(n => '<button class="sm" data-c="' + n + '">' + n + '</button>').join('');
-  const maxV = () => SP.unit === '%' ? 100 : 200;
-  function renderShape() {
-    const ml = SP.link ? 1 : 4; let h = '';
-    for (let i = 0; i < ml; i++) {
-      const name = SP.link ? 'All corners' : CORN[i];
-      h += '<div class="sl2"><label for="sp' + i + 'h">' + name + ' ↔</label><input id="sp' + i + 'h" type="range" data-i="' + i + '" data-a="0" min="0" max="' + maxV() + '" value="' + SP.r[i][0] + '"><span>' + SP.r[i][0] + SP.unit + '</span></div>' +
-           '<div class="sl2"><label for="sp' + i + 'v">' + name + ' ↕</label><input id="sp' + i + 'v" type="range" data-i="' + i + '" data-a="1" min="0" max="' + maxV() + '" value="' + SP.r[i][1] + '"><span>' + SP.r[i][1] + SP.unit + '</span></div>';
-    }
-    $('#sp-sliders').innerHTML = h;
-    $$('#sp-unit button').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === SP.unit));
-    $$('#sp-clips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === SP.clip));
-  }
-  $('#sp-sliders').addEventListener('input', e => {
-    const i = +e.target.dataset.i, a = +e.target.dataset.a, v = +e.target.value;
-    if (SP.link) for (let k = 0; k < 4; k++) SP.r[k][a] = v; else SP.r[i][a] = v;
-    e.target.nextElementSibling.textContent = v + SP.unit; draw();
-  });
-  $('#sp-link').addEventListener('change', e => { SP.link = e.target.checked; if (SP.link) for (let k = 1; k < 4; k++) SP.r[k] = SP.r[0].slice(); renderShape(); draw(); });
-  $('#sp-unit').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || b.dataset.u === SP.unit) return;
-    const f = b.dataset.u === 'px' ? 2 : 0.5; SP.unit = b.dataset.u; SP.r = SP.r.map(p => p.map(v => clamp(Math.round(v * f), 0, maxV()))); renderShape(); draw();
-  });
-  $('#sp-blob').addEventListener('click', () => {
-    const r = () => 30 + Math.floor(Math.random() * 41), a = r(), b = r(), c = r(), d = r();
-    SP.unit = '%'; SP.link = false; $('#sp-link').checked = false;
-    SP.r = [[a, c], [100 - a, d], [b, 100 - d], [100 - b, 100 - c]]; renderShape(); draw();
-  });
-  $('#sp-clips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { SP.clip = b.dataset.c; renderShape(); draw(); } });
-  function radiusCss() {
-    const u = SP.unit, hs = SP.r.map(p => p[0] + u), vs = SP.r.map(p => p[1] + u);
-    const same = a => a.every(x => x === a[0]);
-    if (same(hs) && same(vs) && hs[0] === vs[0]) return hs[0];
-    if (same(hs) && same(vs)) return hs[0] + ' / ' + vs[0];
-    return hs.join(' ') + ' / ' + vs.join(' ');
-  }
 
-  /* ---------- glass ---------- */
-  const GS = [['blur', 'gl-blur', 'px'], ['alpha', 'gl-alpha', '%'], ['sat', 'gl-sat', '%'], ['bd', 'gl-bd', '%'], ['rad', 'gl-rad', 'px']];
-  GS.forEach(([k, id, u]) => { const el = $('#' + id); el.value = GL[k]; el.nextElementSibling.textContent = GL[k] + u; el.addEventListener('input', () => { GL[k] = +el.value; el.nextElementSibling.textContent = GL[k] + u; draw(); }); });
-  $('#gl-tint').value = GL.tint; $('#gl-tint').addEventListener('input', e => { GL.tint = e.target.value; draw(); });
+  /* ---------- Glass CSS ---------- */
+  const GS = [["blur", "Blur", 0, 40, "px"], ["alpha", "Tint opacity", 0, 100, "%"], ["sat", "Saturation", 100, 220, "%"], ["bd", "Border", 0, 100, "%"], ["rad", "Radius", 0, 60, "px"]];
+  const glass = () => {
+    const bg = rgba(GL.tint, GL.alpha / 100), bd = rgba(lum(GL.tint) > .5 ? "#ffffff" : "#ffffff", GL.bd / 100 * (lum(GL.tint) > .5 ? 1 : .5));
+    const f = `blur(${GL.blur}px) saturate(${GL.sat}%)`;
+    return { bg, bd, f };
+  };
 
-  /* ---------- draw ---------- */
-  function draw() {
-    pv.removeAttribute('style'); stage.style.background = ''; stage.innerHTML = ''; stage.appendChild(pv);
-    if (tab === 'shadow') {
-      stage.style.background = S.bg;
-      pv.style.cssText = 'width:180px;height:180px;background:' + S.box + ';border-radius:' + S.rad + 'px;box-shadow:' + shadowCss().replace(/\n\s*/g, ' ');
-      out.textContent = 'box-shadow:\n    ' + shadowCss() + ';' + (S.rad ? '\nborder-radius: ' + S.rad + 'px;' : '');
-      note.textContent = 'Several soft layers usually look more natural than one large blur. Keep opacity low, and test on your real background color.';
-    } else if (tab === 'shape') {
-      stage.style.background = 'var(--surface-2)';
+  /* ---------- Preview ---------- */
+  const stage = $("stage");
+  let pv;
+  const drawStage = () => {
+    stage.classList.toggle("stage--checker", tab !== "glass" && S.bg === "checker");
+    stage.style.setProperty("--stage-bg", S.bg === "checker" ? "transparent" : S.bg);
+    $("elev").style.setProperty("--stage-bg", S.bg === "checker" ? "#e9eaed" : S.bg);
+    if (tab === "shadow") {
+      stage.innerHTML = `<div class="pv${S.card ? " pv--card" : ""}" id="pv">${S.card ? "<i></i><i></i><i></i>" : ""}</div>`;
+      pv = $("pv");
+      Object.assign(pv.style, { background: S.box, borderRadius: S.rad + "px", boxShadow: shadowCss(1, ", "), color: lum(S.box) > .5 ? "#000" : "#fff" });
+      $("elev").innerHTML = LEVELS.map((k, i) => `<div style="background:${S.box};border-radius:${Math.min(S.rad, 12)}px;box-shadow:${shadowCss(k, ", ")};color:${lum(S.box) > .5 ? "rgba(0,0,0,.45)" : "rgba(255,255,255,.6)"}">${i + 1}</div>`).join("");
+    } else if (tab === "shape") {
+      stage.innerHTML = `<div class="pv" id="pv"><span class="frame"></span></div>`;
+      pv = $("pv");
       const clip = CLIPS[SP.clip];
-      pv.style.cssText = 'width:200px;height:200px;background:linear-gradient(135deg,var(--accent),#8b5cf6);border-radius:' + radiusCss() + (clip ? ';clip-path:' + clip : '');
-      out.textContent = 'border-radius: ' + radiusCss() + ';' + (clip ? '\nclip-path: ' + clip + ';' : '');
-      note.textContent = clip ? 'clip-path cuts away everything outside the shape, including borders and box-shadow. Use filter: drop-shadow() on a wrapper if you need a shadow.' : 'The slash syntax sets horizontal radii before it and vertical radii after it, in the order top-left, top-right, bottom-right, bottom-left.';
+      Object.assign(pv.style, { width: "13rem", height: "13rem" });
+      const fill = document.createElement("div");
+      Object.assign(fill.style, { position: "absolute", inset: "0", background: "linear-gradient(135deg, var(--tk-accent), #8b5cf6)", borderRadius: shapeRadius(), clipPath: clip || "none" });
+      pv.prepend(fill);
+      if (SP.mode === "blob" && !clip) {
+        const [a, b, c, d] = SP.blob;
+        [["top", a, 0], ["right", 100, b], ["bottom", c, 100], ["left", 0, d]].forEach(([n, x, y], i) => {
+          const h = document.createElement("span");
+          h.className = "hd"; h.tabIndex = 0; h.dataset.i = i; h.setAttribute("role", "slider");
+          h.setAttribute("aria-label", `${n} handle`); h.setAttribute("aria-valuenow", Math.round(SP.blob[i])); h.setAttribute("aria-valuemin", 0); h.setAttribute("aria-valuemax", 100);
+          h.style.left = x + "%"; h.style.top = y + "%";
+          pv.appendChild(h);
+        });
+      }
     } else {
-      stage.innerHTML = '<div class="glassbg"><i style="width:140px;height:140px;left:12%;top:14%;background:#fde047"></i><i style="width:110px;height:110px;right:14%;bottom:12%;background:#22d3ee"></i><i style="width:80px;height:80px;right:30%;top:10%;background:#34d399"></i></div>';
-      stage.appendChild(pv);
-      const bg = rgba(GL.tint, GL.alpha / 100), bd = rgba('#ffffff', GL.bd / 100), f = 'blur(' + GL.blur + 'px) saturate(' + GL.sat + '%)';
-      pv.style.cssText = 'position:relative;width:240px;height:150px;background:' + bg + ';backdrop-filter:' + f + ';-webkit-backdrop-filter:' + f + ';border:1px solid ' + bd + ';border-radius:' + GL.rad + 'px;box-shadow:0 8px 32px rgba(0,0,0,0.18)';
-      out.textContent = 'background: ' + bg + ';\nbackdrop-filter: ' + f + ';\n-webkit-backdrop-filter: ' + f + ';\nborder: 1px solid ' + bd + ';\nborder-radius: ' + GL.rad + 'px;\nbox-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);\n\n/* Fallback where backdrop-filter is unsupported */\n@supports not (backdrop-filter: blur(1px)) {\n  .glass { background: ' + rgba(GL.tint, Math.min(1, GL.alpha / 100 + 0.5)) + '; }\n}';
-      note.textContent = 'backdrop-filter only shows through if the element has a translucent background and something behind it. Heavy blur can be costly on large areas.';
+      const g = glass();
+      stage.innerHTML = `<div class="scene"><i style="width:9rem;height:9rem;left:10%;top:12%;background:#fde047"></i><i style="width:7rem;height:7rem;right:12%;bottom:10%;background:#22d3ee"></i><i style="width:5rem;height:5rem;right:32%;top:8%;background:#34d399"></i></div><div class="pv" id="pv"><span class="glass-label">Frosted panel</span></div>`;
+      pv = $("pv");
+      Object.assign(pv.style, { width: "15rem", height: "9.5rem", background: g.bg, backdropFilter: g.f, webkitBackdropFilter: g.f, border: "1px solid " + g.bd, borderRadius: GL.rad + "px", boxShadow: "0 8px 32px rgba(0, 0, 0, .18)" });
     }
-    $('#sh-radv').textContent = S.rad + 'px';
-    store.set('s', S); store.set('sp', SP); store.set('gl', GL);
-  }
+  };
 
-  /* ---------- tabs ---------- */
-  function setTab(t) {
-    tab = t;
-    ['shadow', 'shape', 'glass'].forEach(n => { $('#tab-' + n).setAttribute('aria-selected', n === t); $('#p-' + n).hidden = n !== t; });
-    draw();
-  }
-  ['shadow', 'shape', 'glass'].forEach(n => $('#tab-' + n).addEventListener('click', () => setTab(n)));
-  $('#sh-box').value = S.box; $('#sh-bg').value = S.bg; $('#sh-rad').value = S.rad; $('#sp-link').checked = SP.link;
-  renderLayers(); renderShape(); draw();
-})();
+  /* ---------- Code ---------- */
+  const code = () => {
+    const f = fmt.get();
+    if (tab === "shadow") {
+      if (f === "tw") return `<!-- Tailwind arbitrary value -->\n<div class="shadow-[${S.layers.map((l) => layerCss(l).replace(/, /g, ",").replace(/ /g, "_")).join(",")}] rounded-[${S.rad}px]">…</div>`;
+      if (f === "vars") return `:root {\n${LEVELS.map((k, i) => `  --shadow-${i + 1}:\n    ${shadowCss(k, ",\n    ")};`).join("\n")}\n}\n\n.card { box-shadow: var(--shadow-3); }\n.card:hover { box-shadow: var(--shadow-4); }`;
+      return `box-shadow:\n    ${shadowCss()};${S.rad ? `\nborder-radius: ${S.rad}px;` : ""}`;
+    }
+    if (tab === "shape") {
+      const clip = CLIPS[SP.clip];
+      if (f === "tw") return `<div class="rounded-[${shapeRadius().replace(/ /g, "_")}]${clip ? ` [clip-path:${clip.replace(/ /g, "_")}]` : ""}">…</div>`;
+      if (f === "vars") return `:root {\n  --shape-radius: ${shapeRadius()};${clip ? `\n  --shape-clip: ${clip};` : ""}\n}\n.shape {\n  border-radius: var(--shape-radius);${clip ? "\n  clip-path: var(--shape-clip);" : ""}\n}`;
+      return `border-radius: ${shapeRadius()};${clip ? `\nclip-path: ${clip};` : ""}`;
+    }
+    const g = glass();
+    const css = `background: ${g.bg};\nbackdrop-filter: ${g.f};\n-webkit-backdrop-filter: ${g.f};\nborder: 1px solid ${g.bd};\nborder-radius: ${GL.rad}px;\nbox-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);`;
+    if (f === "tw") return `<div class="bg-[${g.bg.replace(/ /g, "")}] backdrop-blur-[${GL.blur}px] backdrop-saturate-[${GL.sat / 100}] border border-[${g.bd.replace(/ /g, "")}] rounded-[${GL.rad}px] shadow-[0_8px_32px_rgba(0,0,0,0.18)]">…</div>`;
+    return `.glass {\n${css.split("\n").map((l) => "  " + l).join("\n")}\n}\n\n/* Where backdrop-filter is unsupported, make the panel more opaque instead */\n@supports not (backdrop-filter: blur(1px)) {\n  .glass { background: ${rgba(GL.tint, Math.min(1, GL.alpha / 100 + .55))}; }\n}`;
+  };
 
+  const render = () => { drawStage(); $("code").textContent = code(); save(); };
+
+  /* ---------- Shadow controls ---------- */
+  const SL = [["x", "X offset", -100, 100, 1], ["y", "Y offset", -100, 100, 1], ["blur", "Blur", 0, 200, 1], ["spread", "Spread", -100, 100, 1], ["alpha", "Opacity %", 0, 100, .5]];
+  const open = new Set([0]);
+  const sum = (l) => `${l.inset ? "inset " : ""}${l.x} ${l.y} ${l.blur} ${l.spread} · ${l.alpha}%`;
+  const renderLayers = () => {
+    $("sh-layers").innerHTML = S.layers.map((l, i) => `
+      <details class="layer" data-i="${i}"${open.has(i) ? " open" : ""}>
+        <summary><span class="dot" style="background:${l.color}"></span><strong>Layer ${i + 1}</strong><span class="sum">${sum(l)}</span></summary>
+        <div class="layer__body">
+          <div class="tk-row">
+            <input class="tk-color" type="color" data-k="color" value="${l.color}" aria-label="Layer ${i + 1} colour">
+            <label class="tk-check"><input type="checkbox" data-k="inset"${l.inset ? " checked" : ""}> Inset</label>
+            <span class="tk-grow"></span>
+            <button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" data-act="dup">Duplicate</button>
+            <button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" data-act="rm"${S.layers.length < 2 ? " disabled" : ""}>Remove</button>
+          </div>
+          ${SL.map(([k, n, a, b, s]) => `<div class="sl"><label for="l${i}${k}">${n}</label><input id="l${i}${k}" class="tk-range" type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${l[k]}"><input class="tk-input" type="number" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${l[k]}" aria-label="Layer ${i + 1} ${n}"></div>`).join("")}
+        </div>
+      </details>`).join("");
+  };
+  $("sh-layers").addEventListener("toggle", (e) => { const d = e.target.closest(".layer"); if (d) d.open ? open.add(+d.dataset.i) : open.delete(+d.dataset.i); }, true);
+  $("sh-layers").addEventListener("input", (e) => {
+    const row = e.target.closest(".layer"), k = e.target.dataset.k; if (!row || !k) return;
+    const l = S.layers[+row.dataset.i];
+    if (e.target.type === "checkbox") l[k] = e.target.checked;
+    else if (k === "color") l[k] = e.target.value;
+    else { const v = parseFloat(e.target.value); if (!isFinite(v)) return; l[k] = v; row.querySelectorAll(`[data-k="${k}"]`).forEach((x) => { if (x !== e.target) x.value = v; }); }
+    row.querySelector(".sum").textContent = sum(l); row.querySelector(".dot").style.background = l.color;
+    syncSun(); render();
+  });
+  $("sh-layers").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const i = +b.closest(".layer").dataset.i;
+    if (b.dataset.act === "rm" && S.layers.length > 1) { S.layers.splice(i, 1); open.clear(); }
+    if (b.dataset.act === "dup" && S.layers.length < 8) { S.layers.splice(i + 1, 0, { ...S.layers[i] }); open.clear(); open.add(i + 1); }
+    renderLayers(); render();
+  });
+  $("sh-add").addEventListener("click", () => {
+    if (S.layers.length >= 8) return TK.toast("Eight layers is plenty", { tone: "warn" });
+    S.layers.push(L(0, 8, 16, 0, 12, S.layers[0]?.color || "#000000")); open.clear(); open.add(S.layers.length - 1); renderLayers(); render();
+  });
+  $("sh-presets").innerHTML = Object.keys(PRES).map((n) => `<button class="tk-chip" type="button" data-p="${n}">${n}</button>`).join("");
+  $("sh-presets").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-p]"); if (!b) return; const p = PRES[b.dataset.p];
+    S.layers = p.l.map((x) => ({ ...x })); if (p.box) { S.box = p.box; S.bg = p.bg; }
+    open.clear(); open.add(0); renderLayers(); syncBox(); syncSun(); render();
+  });
+  $("sh-tint").addEventListener("input", (e) => { S.layers.forEach((l) => { if (l.color !== "#ffffff") l.color = e.target.value; }); renderLayers(); render(); });
+  $("sh-tint-bg").addEventListener("click", () => {
+    if (S.bg === "checker") return TK.toast("Pick a solid background first", { tone: "warn" });
+    const c = shadowFromBg(S.bg); $("sh-tint").value = c;
+    S.layers.forEach((l) => { if (l.color !== "#ffffff") { l.color = c; l.alpha = Math.min(100, Math.round(l.alpha * 1.6 * 2) / 2); } });
+    renderLayers(); render(); TK.toast("Shadows tinted to match the background");
+  });
+  const syncBox = () => {
+    $("sh-box").value = S.box; $("sh-rad").value = S.rad; $("sh-radv").textContent = S.rad + "px"; $("sh-card").checked = S.card;
+    $("bgs").querySelectorAll(".sw").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.bg === S.bg)));
+  };
+  $("sh-box").addEventListener("input", (e) => { S.box = e.target.value; render(); });
+  $("sh-rad").addEventListener("input", (e) => { S.rad = +e.target.value; $("sh-radv").textContent = S.rad + "px"; render(); });
+  $("sh-card").addEventListener("change", (e) => { S.card = e.target.checked; render(); });
+  $("bgs").innerHTML = BGS.map((c) => `<button type="button" class="sw${c === "checker" ? " stage--checker" : ""}" data-bg="${c}" aria-label="Background ${c === "checker" ? "transparent" : c}"${c !== "checker" ? ` style="background:${c}"` : ""}></button>`).join("") +
+    `<input type="color" class="tk-color" id="bg-custom" aria-label="Custom background" style="width:1.75rem;height:1.75rem">`;
+  $("bgs").addEventListener("click", (e) => { const b = e.target.closest("[data-bg]"); if (b) { S.bg = b.dataset.bg; syncBox(); render(); } });
+  $("bg-custom").addEventListener("input", (e) => { S.bg = e.target.value; syncBox(); render(); });
+
+  /* Light pad: direction of the dominant (largest offset) layer. */
+  const pad = $("pad"), sun = $("sun");
+  const lightAngle = () => {
+    const dark = S.layers.filter((x) => lum(x.color) <= .8);
+    const l = (dark.length ? dark : S.layers).reduce((m, x) => Math.hypot(x.x, x.y) > Math.hypot(m.x, m.y) ? x : m);
+    return Math.hypot(l.x, l.y) < .01 ? null : Math.atan2(-l.y, -l.x); // light sits opposite the shadow
+  };
+  const syncSun = () => {
+    const a = lightAngle();
+    const r = a == null ? 0 : 40;
+    sun.style.left = 50 + (a == null ? 0 : Math.cos(a) * r) + "%";
+    sun.style.top = 50 + (a == null ? 0 : Math.sin(a) * r) + "%";
+    pad.setAttribute("aria-valuenow", a == null ? 0 : Math.round(((a * 180 / Math.PI) + 450) % 360));
+  };
+  const turn = (a) => {
+    S.layers.forEach((l) => {
+      const m = Math.hypot(l.x, l.y); if (m < .01) return;
+      const k = lum(l.color) > .8 ? 1 : -1; // highlights face the light, shadows fall away from it
+      l.x = Math.round(k * Math.cos(a) * m); l.y = Math.round(k * Math.sin(a) * m);
+    });
+    renderLayers(); syncSun(); render();
+  };
+  let padDrag = false;
+  const padMove = (e) => { const r = pad.getBoundingClientRect(); turn(Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2)); };
+  pad.addEventListener("pointerdown", (e) => { padDrag = true; pad.setPointerCapture(e.pointerId); padMove(e); });
+  pad.addEventListener("pointermove", (e) => { if (padDrag) padMove(e); });
+  pad.addEventListener("pointerup", () => { padDrag = false; });
+  pad.addEventListener("keydown", (e) => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); turn((lightAngle() ?? -Math.PI / 2) + d * Math.PI / 12);
+  });
+
+  /* ---------- Shape controls ---------- */
+  const blobNames = ["Top", "Right", "Bottom", "Left"];
+  const renderBlobNums = () => {
+    $("blob-nums").innerHTML = SP.blob.map((v, i) => `<div class="tk-field"><label for="bn${i}">${blobNames[i]} <span class="tk-field__value">${Math.round(v)}%</span></label><input id="bn${i}" class="tk-range" type="range" min="0" max="100" value="${Math.round(v)}" data-i="${i}"></div>`).join("");
+  };
+  $("blob-nums").addEventListener("input", (e) => { const i = +e.target.dataset.i; SP.blob[i] = +e.target.value; e.target.previousElementSibling.querySelector("span").textContent = SP.blob[i] + "%"; render(); });
+  $("sp-random").addEventListener("click", () => { const r = () => 20 + Math.round(Math.random() * 60); SP.blob = [r(), r(), r(), r()]; SP.clip = "none"; renderBlobNums(); syncClips(); render(); });
+  $("sp-reset").addEventListener("click", () => { SP.blob = [50, 50, 50, 50]; renderBlobNums(); render(); });
+  // Drag handles on the preview.
+  let hdrag = -1;
+  stage.addEventListener("pointerdown", (e) => { const h = e.target.closest(".hd"); if (!h) return; e.preventDefault(); hdrag = +h.dataset.i; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", (e) => {
+    if (hdrag < 0) return;
+    const r = pv.getBoundingClientRect();
+    const v = hdrag % 2 === 0 ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height;
+    SP.blob[hdrag] = clamp(Math.round(v * 100), 0, 100);
+    const i = hdrag; render(); renderBlobNums(); stage.querySelectorAll(".hd")[i]?.focus({ preventScroll: true });
+  });
+  const endH = () => { hdrag = -1; };
+  stage.addEventListener("pointerup", endH); stage.addEventListener("pointercancel", endH);
+  stage.addEventListener("keydown", (e) => {
+    const h = e.target.closest(".hd"); if (!h) return;
+    const i = +h.dataset.i, d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); SP.blob[i] = clamp(SP.blob[i] + d * (e.shiftKey ? 10 : 1), 0, 100); render(); renderBlobNums(); stage.querySelectorAll(".hd")[i]?.focus();
+  });
+  const CORN = ["Top left", "Top right", "Bottom right", "Bottom left"];
+  const renderRad = () => {
+    const n = SP.link ? 1 : 4;
+    $("rad-sliders").innerHTML = Array.from({ length: n }, (_, i) => `<div class="tk-field"><label for="rr${i}">${SP.link ? "All corners" : CORN[i]} <span class="tk-field__value">${SP.r[i]}px</span></label><input id="rr${i}" class="tk-range" type="range" min="0" max="120" value="${SP.r[i]}" data-i="${i}"></div>`).join("");
+  };
+  $("rad-sliders").addEventListener("input", (e) => {
+    const i = +e.target.dataset.i, v = +e.target.value;
+    if (SP.link) SP.r = [v, v, v, v]; else SP.r[i] = v;
+    e.target.previousElementSibling.querySelector("span").textContent = v + "px"; render();
+  });
+  $("sp-link").addEventListener("change", (e) => { SP.link = e.target.checked; if (SP.link) SP.r = SP.r.map(() => SP.r[0]); renderRad(); render(); });
+  $("clips").innerHTML = Object.entries(CLIPS).map(([n, c]) => `<button type="button" class="shp" data-c="${n}"><span class="s" style="${c ? `clip-path:${c}` : "border-radius:6px"}"></span>${n}</button>`).join("");
+  const syncClips = () => $("clips").querySelectorAll(".shp").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === SP.clip)));
+  $("clips").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) { SP.clip = b.dataset.c; syncClips(); render(); } });
+  TK.seg("#sp-mode", { panels: $("sp-mode").closest("section"), value: SP.mode, emitInitial: false, onChange: (v) => { SP.mode = v; render(); } }).set(SP.mode, false);
+
+  /* ---------- Glass controls ---------- */
+  const renderGlass = () => {
+    $("gl-sliders").innerHTML = GS.map(([k, n, a, b, u]) => `<div class="tk-field"><label for="g-${k}">${n} <span class="tk-field__value">${GL[k]}${u}</span></label><input id="g-${k}" class="tk-range" type="range" min="${a}" max="${b}" value="${GL[k]}" data-k="${k}" data-u="${u}"></div>`).join("");
+    $("gl-tint").value = GL.tint;
+  };
+  $("gl-sliders").addEventListener("input", (e) => { const k = e.target.dataset.k; GL[k] = +e.target.value; e.target.previousElementSibling.querySelector("span").textContent = GL[k] + e.target.dataset.u; render(); });
+  $("gl-tint").addEventListener("input", (e) => { GL.tint = e.target.value; render(); });
+  TK.seg("#gl-mode", { emitInitial: false, onChange: (v) => {
+    Object.assign(GL, v === "dark" ? { tint: "#111111", alpha: 35, bd: 18, sat: 160 } : { tint: "#ffffff", alpha: 22, bd: 35, sat: 140 });
+    renderGlass(); render();
+  } });
+
+  /* ---------- Tabs and format ---------- */
+  const fmt = TK.seg("#fmt", { key: "fmt", emitInitial: false, onChange: () => { $("code").textContent = code(); } });
+  TK.seg("#tab", { key: "tab", onChange: (v) => {
+    tab = v;
+    document.querySelectorAll(".tk-split [data-panel]").forEach((p) => { if (["shadow", "shape", "glass"].includes(p.dataset.panel)) p.hidden = p.dataset.panel !== v; });
+    $("fmt").querySelector('[data-value="vars"]').textContent = v === "shadow" ? "Elevation vars" : "Variables";
+    $("fmt").querySelector('[data-value="vars"]').hidden = v === "glass";
+    if (v === "glass" && fmt.get() === "vars") fmt.set("css", false);
+    $("bgs").hidden = v === "glass";
+    render();
+  } });
+
+  renderLayers(); syncBox(); syncSun(); renderBlobNums(); renderRad(); $("sp-link").checked = SP.link; syncClips(); renderGlass();
+  render();
+});
 </script>
 </body>
 </html>

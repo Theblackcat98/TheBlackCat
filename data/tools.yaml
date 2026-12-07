@@ -79,7 +79,7 @@ tools:
     category: color-design
     kind: utility
     short: Layered box-shadows, border-radius, organic blobs and glass CSS effects.
-    desc: Layered box-shadows, border-radius and blob shapes, and glass effects, with copy-ready CSS.
+    desc: Layered box-shadows, elevation scales, draggable blob shapes, clip-paths and glass effects, with copy-ready CSS.
     tags: [css, design, shadows]
     related: [easing-playground, css-layout-generator]
     added: "2026-10-30"
@@ -91,7 +91,7 @@ tools:
     category: color-design
     kind: utility
     short: Edit cubic-bezier curves and springs, preview live, and copy keyframe CSS.
-    desc: Edit cubic-bezier curves or springs, preview them live, and copy transition or keyframe CSS.
+    desc: Edit cubic-bezier curves or springs, compare and scrub them live, and copy CSS, Tailwind, JS or Motion code.
     tags: [css, animation, design]
     related: [shadow-shape, css-layout-generator]
     added: "2026-10-30"
@@ -188,7 +188,7 @@ tools:
     category: text-data
     kind: app
     short: Convert binary, octal, decimal and hex at 8–64 bits, flip bits, calc chmod.
-    desc: Convert between binary, octal, decimal and hex at 8 to 64 bits, try bitwise operations, and work out chmod and umask values.
+    desc: Edit any base and the rest follow, paint bits, read them as float or bytes, evaluate bitwise expressions, and work out chmod and umask.
     tags: [binary, hex, calculator, bitwise, chmod]
     related: [unicode-explorer, time-id-toolkit]
     added: "2026-10-30"
@@ -225,7 +225,7 @@ tools:
     category: web-publishing
     kind: app
     short: Build robots.txt with crawler presets and generate sitemap.xml from URLs.
-    desc: Build robots.txt with crawler presets and a rule tester, and generate sitemap.xml from a list of URLs.
+    desc: Build robots.txt rule by rule with AI-crawler toggles and a multi-path tester, and generate sitemap.xml from a list of URLs.
     tags: [seo, robots, sitemap, web]
     related: [meta-generator, csp-builder]
     added: "2026-09-15"
@@ -298,7 +298,7 @@ tools:
     category: developer-utilities
     kind: utility
     short: Press any key combination to inspect event properties and copy handler JS.
-    desc: Press any key to see key, code, keyCode and modifiers, with a ready-to-paste event handler.
+    desc: Press any key to see key, code, keyCode and modifiers, with a keyboard map, key tester and ready-to-paste handlers.
     tags: [keyboard, events, javascript, dom]
     related: [unicode-explorer]
     added: "2026-09-15"

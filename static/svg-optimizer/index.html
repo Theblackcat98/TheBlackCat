@@ -240,14 +240,24 @@
 
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/svg-optimizer/">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "SVG Optimizer", "description": "An in-browser SVG optimizer and previewer. Remove metadata, fix precision, minify IDs, and preview on multiple backgrounds.", "url": "https://theblackcat98.github.io/TheBlackCat/svg-optimizer/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/svg-optimizer-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="svg-optimizer"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="svg-optimizer"></script>
+<style data-tk-v2>
+body { max-width: none !important; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; min-height: 100vh; } body > .tk-foot { margin-top: auto; }
+</style>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-  <header>
-    <h1>SVG Optimizer & Previewer</h1>
+<main class="tk-page">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">SVG Optimizer</h1>
+      <p class="tk-head__lede">Paste or drop an SVG to strip editor cruft, round coordinates and shrink the file, then check the result on light, dark and transparent backgrounds before you copy or download it.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
   </header>
+
+
 
   <div class="grid">
     <!-- Input Panel -->
@@ -255,8 +265,9 @@
       <h2>
         Input SVG
         <div class="actions">
+          <button type="button" class="button-like" id="svg-sample" style="background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 8px 16px; border-radius: var(--radius-md); font-family: var(--font-ui); font-size: 14px; font-weight: 500; cursor: pointer; margin-right: 6px;">Sample</button>
           <label for="file-upload" class="button-like" style="background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); padding: 8px 16px; border-radius: var(--radius-md); font-family: var(--font-ui); font-size: 14px; font-weight: 500; cursor: pointer;">Upload</label>
-          <input type="file" id="file-upload" accept=".svg" />
+          <input type="file" id="file-upload" accept=".svg" class="tk-sr" />
         </div>
       </h2>
       <textarea id="input-svg" placeholder="Paste SVG code here..."></textarea>
@@ -283,7 +294,7 @@
           <button id="download-btn" class="primary">Download</button>
         </div>
       </h2>
-      <textarea id="output-svg" readonly></textarea>
+      <textarea id="output-svg" readonly aria-label="Optimized SVG code" placeholder="The optimized SVG appears here."></textarea>
 
       <div class="stats">
         <div class="stat">Before: <span id="size-before">0 B</span></div>
@@ -316,7 +327,8 @@
     </div>
   </div>
 
-  <script>
+  </main>
+<script>
     const inputSvg = document.getElementById("input-svg");
     const outputSvg = document.getElementById("output-svg");
     const precisionSlider = document.getElementById("precision");
@@ -618,6 +630,22 @@
 
     /* Event Listeners */
     inputSvg.addEventListener("input", render);
+    document.getElementById("svg-sample").addEventListener("click", () => {
+      inputSvg.value = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generator: Adobe Illustrator 27.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" width="120px" height="120px" viewBox="0 0 120 120" enable-background="new 0 0 120 120" xml:space="preserve">
+  <metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"></rdf:RDF></metadata>
+  <g id="cat">
+    <path fill="#1C1915" d="M24.000000,22.000000 L44.000000,38.000000 Q60.000000,33.500000 76.000000,38.000000 L96.000000,22.000000 L99.500000,54.000000 Q106.000000,63.000000 106.000000,74.000000 C106.000000,96.000000 84.000000,108.000000 60.000000,108.000000 S14.000000,96.000000 14.000000,74.000000 Q14.000000,63.000000 20.500000,54.000000 Z"/>
+    <ellipse fill="#EBA74F" cx="45.000000" cy="70.000000" rx="9.000000" ry="11.000000"/>
+    <ellipse fill="#EBA74F" cx="75.000000" cy="70.000000" rx="9.000000" ry="11.000000"/>
+    <rect fill="#1C1915" x="42.500000" y="61.000000" width="5.000000" height="18.000000" rx="2.500000"/>
+    <rect fill="#1C1915" x="72.500000" y="61.000000" width="5.000000" height="18.000000" rx="2.500000"/>
+  </g>
+</svg>`;
+      render();
+      TK.toast("Loaded a sample SVG with editor cruft to strip");
+    });
 
     precisionSlider.addEventListener("input", (e) => {
       precisionVal.textContent = e.target.value;

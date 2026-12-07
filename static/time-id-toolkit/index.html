@@ -367,17 +367,27 @@
 <script src="https://unpkg.com/cronstrue@2.47.0/dist/cronstrue.min.js"></script>
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/time-id-toolkit/">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Time & ID Toolkit", "description": "Timestamp Toolkit for epoch/ISO conversions and relative math, paired with a UUID/ULID Studio for bulk generation and deep inspection of modern IDs.", "url": "https://theblackcat98.github.io/TheBlackCat/time-id-toolkit/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/time-id-toolkit-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="time-id-toolkit"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="time-id-toolkit"></script>
+<style data-tk-v2>
+body { max-width: none !important; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; min-height: 100vh; } body > .tk-foot { margin-top: auto; }
+.tabs.tk-seg { margin-bottom: 1.25rem; } .tk-seg > .tab::after { display: none !important; }
+</style>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-  <header>
-    <h1>Time & ID Toolkit</h1>
-    <p class="subtitle">Timestamp processing, relative time math, and ID generation/inspection.</p>
+<main class="tk-page">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Time &amp; ID Toolkit</h1>
+      <p class="tk-head__lede">Convert Unix timestamps and ISO dates across time zones, do date maths like “+3d -2h”, generate and inspect UUIDs and ULIDs, and test cron expressions.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
   </header>
 
-  <div class="tabs" role="tablist" aria-label="Toolkit tabs">
+
+
+  <div class="tabs tk-seg" role="tablist" aria-label="Toolkit tabs">
     <button class="tab" role="tab" aria-selected="true" aria-controls="panel-time" id="tab-time">Timestamp Toolkit</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="panel-id" id="tab-id">UUID/ULID Studio</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="panel-cron" id="tab-cron">Cron</button>
@@ -533,7 +543,8 @@
     </div>
   </div>
 
-  <script>
+  </main>
+<script>
     // Tab switching logic
     const tabs = document.querySelectorAll('.tab');
     const panels = document.querySelectorAll('.tab-panel');

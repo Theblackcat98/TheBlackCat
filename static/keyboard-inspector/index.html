@@ -1,233 +1,447 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Press any key to see its key, code, keyCode, location and modifier state, with a live event log and a ready-to-paste event handler snippet. Runs entirely in the browser.">
+<title>Keyboard Inspector · The BlackCat</title>
+<meta name="description" content="Press any key to see its key, code, keyCode, location and modifiers, light it up on a keyboard map, test every key, and copy the shortcut as a JS handler, React handler, VS Code or Electron binding.">
 <link rel="icon" href="data:,">
-<title>Keyboard Event Inspector</title>
-<style>
-
-
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--ui-font);font-size:15px;line-height:1.45;background:var(--bg);color:var(--ink)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-[hidden]{display:none!important}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-a{color:var(--accent-strong)}
-header.site{padding:1rem 1.25rem;background:var(--surface);border-bottom:1px solid var(--line)}
-header.site .top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-header.site h1{margin:0;font-size:1.35rem;font-weight:600;line-height:1.2}
-header.site .back{font-size:.8125rem;color:var(--muted);text-decoration:none}
-header.site .back:hover{color:var(--accent-strong);text-decoration:underline}
-header.site p{margin:.35rem 0 0;color:var(--muted);max-width:60rem}
-main.wrap{max-width:1180px;margin:0 auto;padding:1rem 1.25rem 3rem;display:grid;gap:1rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:1rem}
-.card>h2,.lbl{margin:0 0 .6rem;font-size:.6875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.lbl{display:block;margin:0 0 .25rem}
-.cols{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
-.row.center{align-items:center}
-.field{display:flex;flex-direction:column;gap:.15rem;min-width:0}
-.field.grow{flex:1 1 180px}
-input[type=text],input[type=number],input[type=search],input[type=url],input[type=date],select,textarea{
-  font:inherit;font-size:.875rem;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2);border-radius:9px;padding:.4rem .6rem;min-width:0;width:100%}
-input[type=number]{font-family:var(--mono-font);font-size:.8125rem}
-textarea{font-family:var(--mono-font);font-size:.8125rem;line-height:1.5;resize:vertical;tab-size:2}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
-input[type=color]{width:2.4rem;height:2rem;padding:0;border:1px solid var(--line-2);border-radius:8px;background:none;cursor:pointer}
-input[type=range]{width:100%;accent-color:var(--accent)}
-input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:1rem;height:1rem;margin:0}
-label.chk{display:inline-flex;gap:.4rem;align-items:center;font-size:.875rem;cursor:pointer}
-button,.btn{font:inherit;font-size:.875rem;padding:.4rem .85rem;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;line-height:1.2}
-button:hover,.btn:hover{border-color:var(--accent)}
-button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-button.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.sm{padding:.2rem .6rem;font-size:.75rem}
-.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--surface-2)}
-.seg button{border:0;border-radius:0;background:transparent;padding:.35rem .8rem}
-.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.out{position:relative;margin:0;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.75rem 3.6rem .75rem .85rem;font-family:var(--mono-font);font-size:.8125rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:26rem}
-.out>button.copy{position:absolute;top:.4rem;right:.4rem}
-.note{font-size:.8125rem;color:var(--muted);margin:.5rem 0 0}
-.msg{border-radius:9px;padding:.5rem .75rem;font-size:.8125rem;border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn)}
-.msg.bad{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger)}
-.msg:empty{display:none}
-.pill{display:inline-block;font-size:.6875rem;font-weight:600;padding:.1rem .5rem;border-radius:999px;background:var(--chip);color:var(--muted);border:1px solid var(--line)}
-.pill.ok{color:var(--ok)} .pill.bad{color:var(--danger)}
-table.t{width:100%;border-collapse:collapse;font-size:.8125rem}
-table.t th,table.t td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-table.t th{font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-table.t td.m,.mono{font-family:var(--mono-font)}
-.scroll{overflow:auto}
-.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.45rem .9rem;border-radius:999px;font-size:.8125rem;opacity:0;pointer-events:none;transition:opacity .15s;z-index:50}
-.toast.show{opacity:1}
-.drop{border:2px dashed var(--line-2);border-radius:12px;padding:1.4rem;text-align:center;color:var(--muted);background:var(--surface-2);cursor:pointer}
-.drop.over,.drop:hover{border-color:var(--accent);color:var(--ink)}
-kbd{font-family:var(--mono-font);font-size:.75rem;background:var(--chip);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:.05rem .4rem}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation-duration:.001ms!important;animation-iteration-count:1!important}}
-
-
-#k-pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;min-height:9rem;border:2px dashed var(--line-2);border-radius:14px;background:var(--surface-2);text-align:center;padding:1rem;cursor:text}
-#k-pad:focus{border-style:solid;border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-#k-big{font-family:var(--mono-font);font-size:2.6rem;font-weight:600;line-height:1.1;min-height:3rem;word-break:break-all}
-#k-hint{color:var(--muted);font-size:.875rem}
-.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.6rem}
-.kv div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;min-width:0}
-.kv .k{display:block;font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.kv .v{display:block;font-family:var(--mono-font);font-size:.9375rem;word-break:break-all;min-height:1.4em}
-.kv .dep{font-size:.625rem;font-family:var(--ui-font);color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:0 .35rem;margin-left:.3rem;text-transform:none;letter-spacing:0}
-.mods{display:flex;flex-wrap:wrap;gap:.4rem}
-.mods .pill.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-
-</style>
-
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/keyboard-inspector/">
 <meta property="og:title" content="Keyboard Inspector · The BlackCat">
-<meta property="og:description" content="Press any key to see key, code, keyCode and modifiers, with a ready-to-paste event handler.">
+<meta property="og:description" content="Press any key to see key, code, keyCode and modifiers, with a keyboard map, key tester and ready-to-paste handlers.">
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/keyboard-inspector/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/keyboard-inspector-light.webp">
-<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Keyboard Inspector", "description": "Press any key to see key, code, keyCode and modifiers, with a ready-to-paste event handler.", "url": "https://theblackcat98.github.io/TheBlackCat/keyboard-inspector/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/keyboard-inspector-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="keyboard-inspector"></script>
+<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Keyboard Inspector", "description": "Press any key to see key, code, keyCode and modifiers, with a keyboard map, key tester and ready-to-paste handlers.", "url": "https://theblackcat98.github.io/TheBlackCat/keyboard-inspector/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/keyboard-inspector-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="keyboard-inspector"></script>
+<style>
+  /* Capture pad */
+  .pad {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: .55rem;
+    min-height: 11rem;
+    padding: 1.25rem 1rem;
+    border: 2px dashed var(--tk-rule-2);
+    border-radius: 14px;
+    background: light-dark(#fffdf8, #171410);
+    text-align: center;
+    cursor: text;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .pad:focus { outline: none; border-style: solid; border-color: var(--tk-accent); box-shadow: 0 0 0 4px var(--tk-accent-wash); }
+  .pad__state {
+    position: absolute; top: .6rem; left: .75rem;
+    display: inline-flex; align-items: center; gap: .4rem;
+    font: 600 .68rem/1 var(--tk-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tk-ink-3);
+  }
+  .pad__state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--tk-ink-3); }
+  .pad:focus .pad__state { color: var(--tk-accent); }
+  .pad:focus .pad__state::before { background: var(--tk-accent); animation: kpulse 1.6s ease-in-out infinite; }
+  @keyframes kpulse { 50% { opacity: .3; } }
+  .combo { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem; min-height: 3.6rem; }
+  .cap {
+    display: inline-grid; place-items: center;
+    min-width: 3.2rem; height: 3.4rem; padding: 0 .8rem;
+    border: 1px solid var(--tk-rule-2); border-bottom-width: 4px; border-radius: 10px;
+    background: var(--tk-paper-2); color: var(--tk-ink);
+    font: 600 1.45rem/1 var(--tk-mono);
+  }
+  .cap--mod { font-size: 1rem; color: var(--tk-ink-2); }
+  .cap--main { border-color: var(--tk-accent); color: var(--tk-ink); }
+  .combo__plus { color: var(--tk-ink-3); font: 500 1rem/1 var(--tk-mono); }
+  .pad__hint { margin: 0; color: var(--tk-ink-3); font-size: .86rem; max-width: 34rem; }
+
+  /* Keyboard map */
+  .kb { container-type: inline-size; }
+  .kb__inner { --u: calc(100cqi / 18.75); display: flex; gap: calc(var(--u) * .5); }
+  .kb__block { display: grid; gap: calc(var(--u) * .12); align-content: start; }
+  .kb__main { width: calc(var(--u) * 15); }
+  .kb__nav { width: calc(var(--u) * 3.25); }
+  .kb__row { display: flex; gap: calc(var(--u) * .12); height: calc(var(--u) * .9); }
+  .kb__row--fn { margin-bottom: calc(var(--u) * .2); }
+  .kb__gap { flex: var(--w, 1) 1 0; }
+  .k {
+    flex: var(--w, 1) 1 0;
+    min-width: 0;
+    display: flex; align-items: flex-end; justify-content: flex-start;
+    padding: 0 0 calc(var(--u) * .1) calc(var(--u) * .14);
+    border: 1px solid var(--tk-rule); border-bottom-width: 2px; border-radius: calc(var(--u) * .14);
+    background: var(--tk-paper-2); color: var(--tk-ink-3);
+    font: 500 clamp(.45rem, calc(var(--u) * .26), .74rem)/1 var(--tk-mono);
+    white-space: nowrap; overflow: hidden;
+    transition: background .2s, color .2s, border-color .2s, transform .05s;
+  }
+  .k.is-seen { background: var(--tk-accent-wash); border-color: color-mix(in srgb, var(--tk-accent) 45%, var(--tk-rule)); color: var(--tk-ink-2); }
+  .k.is-down { background: var(--tk-accent); border-color: var(--tk-accent); color: var(--tk-accent-ink); transform: translateY(1px); transition: none; }
+  .kb[data-tester="off"] .k.is-seen:not(.is-down) { background: var(--tk-paper-2); border-color: var(--tk-rule); color: var(--tk-ink-3); }
+  @container (max-width: 34rem) {
+    .kb__inner { --u: calc(100cqi / 15); }
+    .kb__nav { display: none; }
+  }
+  .other { min-height: 1.85rem; }
+
+  /* Facts */
+  .facts .tk-kv__v .dep { margin-left: .4rem; font: 500 .66rem/1 var(--tk-sans); color: var(--tk-ink-3); }
+  .facts button.tk-btn { justify-self: end; }
+  .mods { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .mods .tk-chip { cursor: default; }
+  .mods .tk-chip[data-on="true"], .other .tk-chip[data-on="true"] { background: var(--tk-accent); border-color: var(--tk-accent); color: var(--tk-accent-ink); }
+
+  /* Log */
+  .log { --tk-out-max: 20rem; max-height: 20rem; }
+  .log td { font-family: var(--tk-mono); font-size: .78rem; white-space: nowrap; }
+  .log td.t { color: var(--tk-ink-3); }
+  .log tr.up td { color: var(--tk-ink-3); }
+</style>
 </head>
-<body>
-<header class="site">
-  <div class="top"><h1>Keyboard Event Inspector</h1><a class="back" href="../tools/">&larr; All tools</a></div>
-  <p>Click the capture area and press keys to see exactly what the browser reports: key, code, legacy keyCode, location, modifiers and lock state. Nothing leaves your browser.</p>
-</header>
-<main class="wrap">
-
-<section class="card" aria-labelledby="h-cap">
-  <h2 id="h-cap">Capture</h2>
-  <div id="k-pad" tabindex="0" role="textbox" aria-readonly="true" aria-label="Key capture area. Focus here and press any key.">
-    <div id="k-big" aria-hidden="true">&nbsp;</div>
-    <div id="k-hint">Click here, then press a key. Tab always moves focus on, so you can leave.</div>
-  </div>
-  <div class="row center" style="margin-top:.8rem">
-    <label class="chk"><input type="checkbox" id="o-down" checked> keydown</label>
-    <label class="chk"><input type="checkbox" id="o-up" checked> keyup</label>
-    <label class="chk"><input type="checkbox" id="o-rep"> Ignore auto-repeat</label>
-    <label class="chk"><input type="checkbox" id="o-prevent" checked> Prevent default (stops Space and arrows scrolling the page)</label>
-    <span style="margin-left:auto"></span>
-    <button id="k-copy">Copy event as JSON</button>
-    <button id="k-clear">Clear log</button>
-  </div>
-  <p class="note">The operating system or browser keeps some shortcuts (for example Cmd+Q, Ctrl+W, the Windows key) and never lets a page see them.</p>
-</section>
-
-<section class="card" aria-labelledby="h-last">
-  <h2 id="h-last">Last event</h2>
-  <div class="kv" id="k-kv" aria-live="polite"></div>
-  <div class="mods" id="k-mods" style="margin-top:.7rem"></div>
-</section>
-
-<div class="cols">
-  <section class="card" aria-labelledby="h-snip">
-    <h2 id="h-snip">Handler snippet</h2>
-    <pre class="out" id="k-snip"></pre>
-    <p class="note"><code>key</code> is the character produced and changes with layout and Shift; <code>code</code> is the physical key position and does not. Use <code>code</code> for game-style controls and <code>key</code> for shortcuts that depend on a letter.</p>
-  </section>
-  <section class="card" aria-labelledby="h-log">
-    <h2 id="h-log">Event log</h2>
-    <div class="scroll" style="max-height:22rem">
-      <table class="t" id="k-log"><thead><tr><th>Type</th><th>key</th><th>code</th><th>keyCode</th><th>Mods</th></tr></thead><tbody></tbody></table>
+<body class="tk-body">
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+<main class="tk-page">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Keyboard Inspector</h1>
+      <p class="tk-head__lede">Press any key to see exactly what the browser reports, watch it light up on the keyboard map, and copy the shortcut as a ready-made handler. Leave tester mode on to check that every key on a keyboard works.</p>
     </div>
-  </section>
-</div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
 
+  <div class="tk-stack">
+    <div class="tk-split tk-split--end" style="--tk-side-w: 25rem">
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label">Capture</h2>
+          <div class="tk-chips" role="group" aria-label="Capture options">
+            <button class="tk-chip" type="button" data-opt="keyup" aria-pressed="true">keyup</button>
+            <button class="tk-chip" type="button" data-opt="repeat" aria-pressed="false" title="Log auto-repeat events while a key is held">Auto-repeat</button>
+            <button class="tk-chip" type="button" data-opt="prevent" aria-pressed="true" title="Stop Space, arrows and browser shortcuts acting on the page">Block defaults</button>
+          </div>
+        </div>
+        <div class="pad" id="pad" tabindex="0" role="application" aria-roledescription="key capture area" aria-describedby="pad-hint" aria-label="Key capture area. Press any key. Tab moves on.">
+          <span class="pad__state" id="pad-state">Paused</span>
+          <div class="combo" id="combo" aria-hidden="true"><span class="cap cap--mod">…</span></div>
+          <p class="pad__hint" id="pad-hint">Click here, then press a key or a shortcut. Tab always moves focus on, so you can leave.</p>
+        </div>
+        <p class="tk-note" style="margin-top:.7rem">The operating system keeps some shortcuts (⌘Q, Ctrl+W, Alt+Tab, the Windows key) and never shows them to a page.</p>
+      </section>
 
+      <section class="tk-panel" aria-labelledby="h-last">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-last">Last event</h2>
+          <button class="tk-btn tk-btn--sm" type="button" id="copy-json">Copy JSON</button>
+        </div>
+        <div class="mods" id="mods" aria-label="Modifier and lock state"></div>
+        <div class="tk-kv facts" id="facts" style="margin-top:.6rem" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="tk-panel" aria-labelledby="h-map">
+      <div class="tk-panel__head">
+        <h2 class="tk-label" id="h-map">Keyboard map <span class="tk-note" id="seen-count" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
+        <div class="tk-row">
+          <label class="tk-check"><input type="checkbox" id="tester" checked> Tester: keep pressed keys marked</label>
+          <button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" id="reset-seen">Reset</button>
+        </div>
+      </div>
+      <div class="kb" id="kb" data-tester="on" aria-hidden="true"></div>
+      <div class="tk-row other" style="margin-top:.75rem">
+        <span class="tk-label" style="margin:0">Off the map</span>
+        <div class="tk-chips" id="other"><span class="tk-note">Numpad, media and other keys you press show up here.</span></div>
+      </div>
+    </section>
+
+    <div class="tk-cols" style="--tk-col-min: 22rem">
+      <section class="tk-panel" aria-labelledby="h-snip">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-snip">Use it in code</h2>
+          <div class="tk-seg tk-seg--sm" id="fmt" role="group" aria-label="Snippet format">
+            <button type="button" data-value="js">JS</button>
+            <button type="button" data-value="react">React</button>
+            <button type="button" data-value="bindings">Bindings</button>
+          </div>
+        </div>
+        <div data-panel="js"><pre class="tk-out tk-out--scroll tk-out--nowrap" id="snip-js" tabindex="0" data-empty="Press a key to generate a handler."></pre></div>
+        <div data-panel="react" hidden><pre class="tk-out tk-out--scroll tk-out--nowrap" id="snip-react" tabindex="0" data-empty="Press a key to generate a handler."></pre></div>
+        <div data-panel="bindings" hidden><div class="tk-kv" id="bindings"></div></div>
+        <p class="tk-note" style="margin-top:.6rem"><code>key</code> is the character produced and changes with layout and Shift. <code>code</code> is the physical key and doesn't. Use <code>code</code> for game-style controls and <code>key</code> for letter shortcuts.</p>
+        <div class="tk-row" style="margin-top:.4rem">
+          <button class="tk-btn tk-btn--sm" type="button" id="copy-snip">Copy snippet</button>
+        </div>
+      </section>
+
+      <section class="tk-panel" aria-labelledby="h-log">
+        <div class="tk-panel__head">
+          <h2 class="tk-label" id="h-log">Event log <span class="tk-note" id="log-count" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
+          <div class="tk-row">
+            <button class="tk-btn tk-btn--sm" type="button" id="dl-log">Download JSON</button>
+            <button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" id="clear-log">Clear</button>
+          </div>
+        </div>
+        <div class="tk-table-wrap log">
+          <table class="tk-table">
+            <thead><tr><th scope="col">+ms</th><th scope="col">Type</th><th scope="col">key</th><th scope="col">code</th><th scope="col">Mods</th></tr></thead>
+            <tbody id="log"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
 </main>
+
 <script>
-const TOOL="keyboard-inspector";
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = TK.esc;
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const pad = $("pad"), combo = $("combo"), padState = $("pad-state");
+  const factsEl = $("facts"), modsEl = $("mods"), kb = $("kb"), otherEl = $("other");
+  const logEl = $("log"), logCount = $("log-count"), seenCount = $("seen-count");
 
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
-const store={
-  get(k,d){try{const v=localStorage.getItem('bc:'+TOOL+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-  set(k,v){try{localStorage.setItem('bc:'+TOOL+':'+k,JSON.stringify(v))}catch(e){}}
-};
-let _toastT;
-function toast(msg){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
-  t.textContent=msg;t.classList.add('show');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('show'),1400)}
-async function copyText(text,label){
-  try{await navigator.clipboard.writeText(text)}catch(e){
-    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy')}catch(_){}ta.remove()}
-  toast((label||'Copied')+' to clipboard')}
-function download(name,data,type){
-  const blob=data instanceof Blob?data:new Blob([data],{type:type||'text/plain'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
-document.addEventListener('click',e=>{const b=e.target.closest('button.copy[data-copy-from]');
-  if(b){const el=document.getElementById(b.dataset.copyFrom);if(el)copyText(el.value!==undefined&&el.tagName==='TEXTAREA'?el.value:el.textContent)}});
+  /* ---------- Options (autosaved) ---------- */
+  const opts = Object.assign({ keyup: true, repeat: false, prevent: true }, TK.store.get("opts", {}));
+  document.querySelectorAll("[data-opt]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(!!opts[b.dataset.opt]));
+    b.addEventListener("click", () => {
+      opts[b.dataset.opt] = !opts[b.dataset.opt];
+      b.setAttribute("aria-pressed", String(opts[b.dataset.opt]));
+      TK.store.set("opts", opts);
+      pad.focus({ preventScroll: true });
+    });
+  });
 
+  /* ---------- Keyboard map (US ANSI + nav cluster) ---------- */
+  const L = {
+    Escape: "Esc", Backquote: "`", Minus: "-", Equal: "=", Backspace: "⌫", Tab: "Tab", BracketLeft: "[", BracketRight: "]",
+    Backslash: "\\", CapsLock: "Caps", Semicolon: ";", Quote: "'", Enter: "Enter", ShiftLeft: "Shift", ShiftRight: "Shift",
+    Comma: ",", Period: ".", Slash: "/", ControlLeft: "Ctrl", ControlRight: "Ctrl", MetaLeft: isMac ? "⌘" : "Win",
+    MetaRight: isMac ? "⌘" : "Win", AltLeft: isMac ? "⌥" : "Alt", AltRight: isMac ? "⌥" : "Alt", Space: "", ContextMenu: "Menu",
+    Insert: "Ins", Delete: "Del", Home: "Home", End: "End", PageUp: "PgUp", PageDown: "PgDn",
+    ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→", PrintScreen: "PrtSc", ScrollLock: "ScrLk", Pause: "Pause",
+  };
+  const label = (c) => L[c] ?? (c.startsWith("Key") ? c.slice(3) : c.startsWith("Digit") ? c.slice(5) : c);
+  const F = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => "F" + (a + i));
+  const keys = (s) => s.split(" ").map((t) => { const [c, w] = t.split(":"); return { c, w: +w || 1 }; });
+  const MAIN = [
+    [{ c: "Escape" }, { gap: 1 }, ...F(1, 4).map((c) => ({ c })), { gap: .5 }, ...F(5, 8).map((c) => ({ c })), { gap: .5 }, ...F(9, 12).map((c) => ({ c }))],
+    keys("Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal Backspace:2"),
+    keys("Tab:1.5 KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight Backslash:1.5"),
+    keys("CapsLock:1.75 KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote Enter:2.25"),
+    keys("ShiftLeft:2.25 KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash ShiftRight:2.75"),
+    keys("ControlLeft:1.25 MetaLeft:1.25 AltLeft:1.25 Space:6.25 AltRight:1.25 MetaRight:1.25 ContextMenu:1.25 ControlRight:1.25"),
+  ];
+  const NAV = [
+    keys("PrintScreen ScrollLock Pause"),
+    keys("Insert Home PageUp"),
+    keys("Delete End PageDown"),
+    [{ gap: 3 }],
+    [{ gap: 1 }, { c: "ArrowUp" }, { gap: 1 }],
+    keys("ArrowLeft ArrowDown ArrowRight"),
+  ];
+  const keyEls = new Map();
+  const block = (rows, cls) => `<div class="kb__block ${cls}">${rows.map((r, i) =>
+    `<div class="kb__row${i === 0 ? " kb__row--fn" : ""}">${r.map((k) => k.gap != null
+      ? `<span class="kb__gap" style="--w:${k.gap}"></span>`
+      : `<span class="k" data-code="${k.c}" style="--w:${k.w || 1}">${esc(label(k.c))}</span>`).join("")}</div>`).join("")}</div>`;
+  kb.innerHTML = `<div class="kb__inner">${block(MAIN, "kb__main")}${block(NAV, "kb__nav")}</div>`;
+  kb.querySelectorAll(".k").forEach((el) => keyEls.set(el.dataset.code, el));
+  const MAP_TOTAL = keyEls.size;
 
-</script>
-<script>
+  const seen = new Set(TK.store.get("seen", []));
+  const others = new Set();
+  const down = new Set();
+  const paintSeen = () => {
+    keyEls.forEach((el, c) => el.classList.toggle("is-seen", seen.has(c)));
+    const n = [...seen].filter((c) => keyEls.has(c)).length;
+    seenCount.textContent = n ? `· ${n} of ${MAP_TOTAL} keys pressed` : "";
+  };
+  const paintOthers = () => {
+    otherEl.innerHTML = others.size
+      ? [...others].map((c) => `<span class="tk-chip tk-chip--mono" data-on="${down.has(c)}">${esc(c)}</span>`).join("")
+      : '<span class="tk-note">Numpad, media and other keys you press show up here.</span>';
+  };
+  const setDown = (code, on) => {
+    if (!code) return;
+    on ? down.add(code) : down.delete(code);
+    const el = keyEls.get(code);
+    if (el) el.classList.toggle("is-down", on);
+    else { others.add(code); paintOthers(); }
+  };
+  $("tester").addEventListener("change", (e) => { kb.dataset.tester = e.target.checked ? "on" : "off"; TK.store.set("tester", e.target.checked); });
+  if (TK.store.get("tester") === false) { $("tester").checked = false; kb.dataset.tester = "off"; }
+  $("reset-seen").addEventListener("click", () => { seen.clear(); others.clear(); TK.store.del("seen"); paintSeen(); paintOthers(); TK.toast("Keyboard map reset"); });
+  paintSeen(); paintOthers();
 
-(() => {
-  const pad = $('#k-pad'), big = $('#k-big'), kv = $('#k-kv'), mods = $('#k-mods'), snip = $('#k-snip');
-  const body = $('#k-log tbody'); const LOC = ['Standard', 'Left', 'Right', 'Numpad'];
-  const MAX = 40; let last = null; let log = [];
-
-  const pretty = k => k === ' ' ? 'Space' : (k === '' ? '(empty)' : k);
-  const modStr = d => ['ctrlKey:Ctrl', 'shiftKey:Shift', 'altKey:Alt', 'metaKey:Meta'].filter(x => d[x.split(':')[0]]).map(x => x.split(':')[1]).join('+') || '–';
-
-  function describe(e) {
-    const gm = n => { try { return e.getModifierState(n); } catch (_) { return false; } };
+  /* ---------- Event description ---------- */
+  const LOC = ["Standard", "Left", "Right", "Numpad"];
+  const MODS = [["ctrlKey", "Ctrl", "⌃"], ["altKey", "Alt", "⌥"], ["shiftKey", "Shift", "⇧"], ["metaKey", isMac ? "Cmd" : "Meta", "⌘"]];
+  const MOD_CODES = /^(Shift|Control|Alt|Meta|OS)(Left|Right)?$/;
+  const describe = (e, dt) => {
+    const gm = (n) => { try { return e.getModifierState(n); } catch (_) { return false; } };
     return {
       type: e.type, key: e.key, code: e.code, keyCode: e.keyCode, which: e.which, location: e.location,
       ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey,
       repeat: e.repeat, isComposing: e.isComposing,
-      capsLock: gm('CapsLock'), numLock: gm('NumLock'), scrollLock: gm('ScrollLock')
+      capsLock: gm("CapsLock"), numLock: gm("NumLock"), altGraph: gm("AltGraph"),
+      dt,
     };
-  }
-  function cell(k, v, dep) { return '<div><span class="k">' + k + (dep ? '<span class="dep">deprecated</span>' : '') + '</span><span class="v">' + esc(v) + '</span></div>'; }
-  function show(d) {
-    big.textContent = pretty(d.key);
-    kv.innerHTML = cell('type', d.type) + cell('key', JSON.stringify(d.key)) + cell('code', d.code || '(none)') +
-      cell('keyCode', d.keyCode, true) + cell('which', d.which, true) + cell('location', d.location + ' · ' + LOC[d.location]) +
-      cell('repeat', d.repeat) + cell('isComposing', d.isComposing) +
-      cell('CapsLock', d.capsLock) + cell('NumLock', d.numLock) + cell('ScrollLock', d.scrollLock);
-    mods.innerHTML = [['ctrlKey', 'Ctrl'], ['shiftKey', 'Shift'], ['altKey', 'Alt'], ['metaKey', 'Meta']]
-      .map(([k, n]) => '<span class="pill' + (d[k] ? ' on' : '') + '">' + n + '</span>').join('');
-    const conds = k => [k].concat(['ctrlKey', 'shiftKey', 'altKey', 'metaKey'].filter(m => d[m]).map(m => 'e.' + m)).join(' && ');
-    const not = ['ctrlKey', 'shiftKey', 'altKey', 'metaKey'].filter(m => !d[m]);
-    snip.textContent =
-      "document.addEventListener('" + d.type + "', (e) => {\n" +
-      "  // by character (follows the keyboard layout)\n" +
-      "  if (" + conds('e.key === ' + JSON.stringify(d.key)) + ") {\n    // ...\n  }\n" +
-      "  // by physical key (same position on every layout)\n" +
-      "  if (" + conds('e.code === ' + JSON.stringify(d.code)) + ") {\n    // ...\n  }\n" +
-      "});" + (not.length && (d.ctrlKey || d.shiftKey || d.altKey || d.metaKey) ? "\n// Modifiers not pressed here: " + not.map(m => m.replace('Key', '')).join(', ') + ". Add !e." + not[0] + " to ignore extra modifiers." : '');
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>' + d.type.replace('key', '') + '</td><td class="m">' + esc(pretty(d.key)) + '</td><td class="m">' + esc(d.code) + '</td><td class="m">' + d.keyCode + '</td><td>' + esc(modStr(d)) + '</td>';
-    body.insertBefore(tr, body.firstChild);
-    while (body.children.length > MAX) body.removeChild(body.lastChild);
-  }
-  function handle(e) {
-    if (e.type === 'keydown' && !$('#o-down').checked) return;
-    if (e.type === 'keyup' && !$('#o-up').checked) return;
-    if (e.repeat && $('#o-rep').checked) return;
-    if ($('#o-prevent').checked && e.key !== 'Tab') e.preventDefault();
-    last = describe(e); log.push(last); if (log.length > 200) log.shift();
-    show(last);
-  }
-  pad.addEventListener('keydown', handle);
-  pad.addEventListener('keyup', handle);
-  $('#k-copy').addEventListener('click', () => { if (last) copyText(JSON.stringify(last, null, 2), 'Event JSON'); else toast('Press a key first'); });
-  $('#k-clear').addEventListener('click', () => { body.innerHTML = ''; log = []; });
-  kv.innerHTML = '<div><span class="k">Waiting</span><span class="v">Press a key in the capture area</span></div>';
-  snip.textContent = '// Press a key to generate a handler.';
-  mods.innerHTML = '<span class="pill">Ctrl</span><span class="pill">Shift</span><span class="pill">Alt</span><span class="pill">Meta</span>';
-})();
+  };
+  const prettyKey = (k) => k === " " ? "Space" : k === "" ? "(empty)" : k === "Dead" ? "Dead key" : k;
+  // The non-modifier part of a shortcut, named from the physical key where that is stable.
+  const mainName = (d) => {
+    if (MOD_CODES.test(d.code) || /^(Shift|Control|Alt|Meta|OS)$/.test(d.key)) return null;
+    const c = d.code;
+    if (/^Key[A-Z]$/.test(c)) return c.slice(3);
+    if (/^Digit\d$/.test(c)) return c.slice(5);
+    if (/^Numpad\d$/.test(c)) return "num" + c.slice(6);
+    if (/^Arrow/.test(c)) return c.slice(5);
+    if (/^F\d+$/.test(c) || c === "Space") return c;
+    return d.key.length === 1 ? d.key.toUpperCase() : (d.key || c);
+  };
+  const modsOf = (d) => MODS.filter(([k]) => d[k]);
 
+  /* ---------- Rendering ---------- */
+  let last = null;
+  const showMods = (d) => {
+    modsEl.innerHTML = MODS.map(([k, n]) => `<span class="tk-chip" data-on="${!!(d && d[k])}">${n}<span class="tk-sr">${d && d[k] ? " on" : " off"}</span></span>`).join("") +
+      [["capsLock", "Caps Lock"], ["numLock", "Num Lock"]].map(([k, n]) => `<span class="tk-chip" data-on="${!!(d && d[k])}">${n}<span class="tk-sr">${d && d[k] ? " on" : " off"}</span></span>`).join("");
+  };
+  const kvRow = (k, v, note, copyable) => `<span class="tk-kv__k">${k}</span><span class="tk-kv__v">${esc(v)}${note ? `<span class="dep">${note}</span>` : ""}</span>` +
+    (copyable ? `<button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" data-copy-val="${esc(v)}" aria-label="Copy ${k}">Copy</button>` : "<span></span>");
+  const showFacts = (d) => {
+    if (!d) { factsEl.innerHTML = kvRow("key", "Press any key") + kvRow("code", "–"); return; }
+    factsEl.innerHTML =
+      kvRow("key", JSON.stringify(d.key), "", true) +
+      kvRow("code", d.code || "(none)", "", !!d.code) +
+      kvRow("location", `${d.location} · ${LOC[d.location] || "?"}`) +
+      kvRow("keyCode", d.keyCode, "deprecated", true) +
+      kvRow("repeat", d.repeat) +
+      kvRow("isComposing", d.isComposing, d.isComposing ? "IME is composing" : "");
+  };
+  factsEl.addEventListener("click", (e) => { const b = e.target.closest("[data-copy-val]"); if (b) TK.copy(b.dataset.copyVal, b); });
+
+  const showCombo = (d) => {
+    const mods = modsOf(d);
+    const main = mainName(d);
+    const caps = mods.map(([, n, s]) => `<span class="cap cap--mod">${isMac ? s : n}</span>`);
+    if (main) caps.push(`<span class="cap cap--main">${esc(prettyKey(d.key).length <= 2 ? prettyKey(d.key) : main.length <= 3 ? main : prettyKey(d.key))}</span>`);
+    combo.innerHTML = caps.join('<span class="combo__plus">+</span>') || `<span class="cap cap--main">${esc(prettyKey(d.key))}</span>`;
+  };
+
+  const snippets = { js: "", react: "" };
+  const showSnippets = (d) => {
+    const on = modsOf(d).map(([k]) => "e." + k);
+    const off = MODS.filter(([k]) => !d[k] && k !== "shiftKey").map(([k]) => "!e." + k);
+    const cond = (first) => [first, ...on, ...(on.length ? off : [])].join(" && ");
+    const byKey = `e.key === ${JSON.stringify(d.key)}`;
+    const byCode = `e.code === ${JSON.stringify(d.code)}`;
+    snippets.js =
+`document.addEventListener("${d.type}", (e) => {
+  if (e.target.closest("input, textarea, [contenteditable]")) return;
+
+  // By character (follows the keyboard layout)
+  if (${cond(byKey)}) {
+    e.preventDefault();
+    // …
+  }
+
+  // Or by physical key (same position on every layout)
+  if (${cond(byCode)}) {
+    // …
+  }
+});`;
+    snippets.react =
+`function onKeyDown(e: React.KeyboardEvent) {
+  if (${cond(byKey)}) {
+    e.preventDefault();
+    // …
+  }
+}
+
+<div tabIndex={0} onKeyDown={onKeyDown}>…</div>`;
+    $("snip-js").textContent = snippets.js;
+    $("snip-react").textContent = snippets.react;
+
+    const main = mainName(d);
+    const mods = modsOf(d);
+    const join = (names, k, sep = "+") => [...names, ...(k ? [k] : [])].join(sep);
+    const vsMod = { ctrlKey: "ctrl", altKey: "alt", shiftKey: "shift", metaKey: "cmd" };
+    const elMod = { ctrlKey: "Control", altKey: "Alt", shiftKey: "Shift", metaKey: "Super" };
+    const elKey = main && ({ Up: "Up", Down: "Down", Left: "Left", Right: "Right", Space: "Space", Enter: "Return" }[main] || main);
+    const rows = [
+      ["Readable", join(mods.map(([, n]) => n), main)],
+      ["Mac symbols", mods.map(([, , s]) => s).join("") + (main || "")],
+      ["VS Code", JSON.stringify({ key: join(mods.map(([k]) => vsMod[k]), main && main.toLowerCase()), command: "…" })],
+      ["Electron", join(mods.map(([k]) => elMod[k]), elKey)],
+      ["hotkeys-js", join(mods.map(([k]) => vsMod[k] === "cmd" ? "command" : vsMod[k]), main && main.toLowerCase())],
+      ["aria-keyshortcuts", join(mods.map(([k]) => ({ ctrlKey: "Control", altKey: "Alt", shiftKey: "Shift", metaKey: "Meta" }[k])), main)],
+    ];
+    $("bindings").innerHTML = rows.map(([k, v]) =>
+      `<span class="tk-kv__k">${k}</span><span class="tk-kv__v">${esc(v || "–")}</span><button class="tk-btn tk-btn--sm tk-btn--ghost" type="button" data-copy-val="${esc(v)}" aria-label="Copy ${k}">Copy</button>`).join("");
+  };
+  $("bindings").addEventListener("click", (e) => { const b = e.target.closest("[data-copy-val]"); if (b) TK.copy(b.dataset.copyVal, b); });
+  const fmt = TK.seg("#fmt", { panels: $("fmt").closest("section"), key: "fmt" });
+  $("copy-snip").addEventListener("click", (e) => {
+    const f = fmt.get();
+    if (!last) return TK.toast("Press a key first", { tone: "warn" });
+    if (f === "bindings") return TK.copy([...$("bindings").querySelectorAll(".tk-kv__k")].map((dt) => dt.textContent + ": " + dt.nextElementSibling.textContent).join("\n"), e.currentTarget, "bindings");
+    TK.copy(snippets[f], e.currentTarget, "snippet");
+  });
+
+  /* ---------- Log ---------- */
+  let log = [];
+  let lastT = 0;
+  const addLog = (d) => {
+    log.push(d); if (log.length > 500) log.shift();
+    const tr = document.createElement("tr");
+    if (d.type === "keyup") tr.className = "up";
+    const mods = modsOf(d).map(([, n]) => n).join("+");
+    tr.innerHTML = `<td class="t">${d.dt == null ? "" : "+" + d.dt}</td><td>${d.type === "keyup" ? "up" : d.repeat ? "repeat" : "down"}</td><td>${esc(prettyKey(d.key))}</td><td>${esc(d.code)}</td><td>${esc(mods || "–")}</td>`;
+    logEl.prepend(tr);
+    while (logEl.children.length > 200) logEl.lastChild.remove();
+    logCount.textContent = `· ${log.length} event${log.length === 1 ? "" : "s"}`;
+  };
+  $("clear-log").addEventListener("click", () => { log = []; logEl.innerHTML = ""; logCount.textContent = ""; lastT = 0; });
+  $("dl-log").addEventListener("click", () => {
+    if (!log.length) return TK.toast("The log is empty", { tone: "warn" });
+    TK.download("keyboard-events.json", JSON.stringify(log, null, 2), "application/json");
+  });
+  $("copy-json").addEventListener("click", (e) => last ? TK.copy(JSON.stringify(last, null, 2), e.currentTarget, "event JSON") : TK.toast("Press a key first", { tone: "warn" }));
+
+  /* ---------- Capture ---------- */
+  const handle = (e) => {
+    e.stopPropagation(); // keep the workshop's own shortcuts ("?", ⌘K) out of the way while capturing
+    if (e.key === "Tab" && !e.ctrlKey && !e.altKey && !e.metaKey) { setDown(e.code, false); return; }
+    if (opts.prevent) e.preventDefault();
+    setDown(e.code, e.type === "keydown");
+    if (e.type === "keydown" && e.code) {
+      if (!seen.has(e.code)) { seen.add(e.code); TK.store.set("seen", [...seen]); paintSeen(); }
+      if (!keyEls.has(e.code)) paintOthers();
+    }
+    if (e.type === "keyup" && !opts.keyup) return;
+    if (e.repeat && !opts.repeat) return;
+    const now = performance.now();
+    const d = describe(e, lastT ? Math.round(now - lastT) : null);
+    lastT = now;
+    addLog(d);
+    if (e.type === "keyup" && last && last.type === "keydown") { showMods(d); return; } // keep the shortcut that was pressed on screen
+    last = d;
+    showCombo(d); showMods(d); showFacts(d); showSnippets(d);
+  };
+  pad.addEventListener("keydown", handle);
+  pad.addEventListener("keyup", handle);
+  const releaseAll = () => { [...down].forEach((c) => setDown(c, false)); paintOthers(); };
+  pad.addEventListener("focus", () => { padState.textContent = "Listening"; });
+  pad.addEventListener("blur", () => { padState.textContent = "Paused · click to resume"; releaseAll(); });
+  window.addEventListener("blur", releaseAll);
+  padState.textContent = "Paused · click to resume";
+
+  showMods(null); showFacts(null);
+  if (!matchMedia("(pointer: coarse)").matches) pad.focus({ preventScroll: true });
+  else $("pad-hint").textContent = "Phone keyboards only report most keys as “Unidentified”. Connect a hardware keyboard, then tap here and press a key.";
+});
 </script>
 </body>
 </html>

@@ -57,15 +57,25 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/hashes-encodings/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/hashes-encodings-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hashes & Encodings", "description": "Hash text or files with MD5, SHA-1, SHA-224/256/384/512, SHA3 and Keccak plus CRC checksums, and convert between Base64, Base32, Base58, hex, URL and HTML entity encodings — all in the browser.", "url": "https://theblackcat98.github.io/TheBlackCat/hashes-encodings/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/hashes-encodings-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="hashes-encodings"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="hashes-encodings"></script>
+<style data-tk-v2>
+body { max-width: none !important; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; min-height: 100vh; } body > .tk-foot { margin-top: auto; } .tk-seg { margin-bottom: 1rem; }
+</style>
 </head>
 <body>
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-    <h1>Hashes &amp; Encodings</h1>
-    <p>Hash text or a file, check CRC checksums, and convert between common encodings. <strong>Client-side only:</strong> nothing you type or drop here leaves the browser.</p>
+<main class="tk-page tk-page--narrow">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Hashes &amp; Encodings</h1>
+      <p class="tk-head__lede">Hash text or a file with MD5, SHA-1, SHA-2, SHA-3, Keccak and CRC, and convert between Base64, hex, URL, HTML and other encodings.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally</span></div>
+  </header>
 
-    <div class="tabs" role="tablist" aria-label="Hashes and encodings">
+
+    <div class="tabs tk-seg" role="tablist" aria-label="Hashes and encodings">
         <button class="tab" role="tab" id="tab-hash" aria-selected="true" aria-controls="panel-hash">Hash</button>
         <button class="tab" role="tab" id="tab-enc" aria-selected="false" aria-controls="panel-enc">Encodings</button>
     </div>
@@ -111,7 +121,8 @@
         </div>
     </section>
 
-    <script>
+    </main>
+<script>
     'use strict';
     const $ = (s) => document.querySelector(s);
     const utf8 = new TextEncoder();

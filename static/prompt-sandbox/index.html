@@ -1,37 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>Prompt Templating Sandbox</title>
-    <style>
-        
-        
-        * { box-sizing: border-box; }
-        body { font-family: "Outfit", system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: var(--bg); color: var(--ink); max-width: 800px; margin: 0 auto; padding: 2rem; }
-        h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 0.5rem; }
-        :focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
-        p { color: var(--mut); }
-        code { font-family: "JetBrains Mono", monospace; font-size: 0.9em; background: var(--chip); padding: 0.1em 0.35em; border-radius: 6px; color: var(--ink); }
-        label { font-weight: 600; }
-        textarea { width: 100%; height: 150px; margin-bottom: 1rem; font-family: "JetBrains Mono", monospace; font-size: 0.9rem; padding: 0.6rem; background: var(--panel2); color: var(--ink); border: 1px solid var(--line2); border-radius: 9px; }
-        textarea:focus, input:focus { border-color: var(--acc); outline: none; }
-        .variables { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-        .var-group { display: flex; flex-direction: column; }
-        .var-group label { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; color: var(--mut); }
-        input { padding: 0.5rem 0.6rem; margin-top: 0.25rem; background: var(--panel2); color: var(--ink); border: 1px solid var(--line2); border-radius: 9px; font: inherit; }
-        .output-box { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 1rem; border-radius: 14px; white-space: pre-wrap; font-family: "JetBrains Mono", monospace; font-size: 0.9rem; margin-top: 1rem; }
-        button { font: inherit; font-weight: 600; padding: 0.5rem 1rem; cursor: pointer; background: var(--acc); color: var(--acc-ink); border: none; border-radius: 9px; }
-        button:hover { background: var(--acc-strong); }
-
-        /* Phones: one column, tighter page margins */
-        @media (max-width: 720px) {
-            body { padding: 1rem; }
-            .variables { grid-template-columns: minmax(0, 1fr); }
-        }
-    </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Prompt Templating Sandbox · The BlackCat</title>
 <meta name="description" content="A testing ground to run and validate agent system prompts against different variable inputs.">
 <link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/prompt-sandbox/">
 <meta property="og:title" content="Prompt Sandbox · The BlackCat">
@@ -39,94 +12,173 @@
 <meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/prompt-sandbox/">
 <meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/prompt-sandbox-light.webp">
 <script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Prompt Sandbox", "description": "A testing ground to run and validate agent system prompts against different variable inputs.", "url": "https://theblackcat98.github.io/TheBlackCat/prompt-sandbox/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/prompt-sandbox-light.webp", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
-<script src="../toolkit/toolkit.js?v=1" defer data-tool="prompt-sandbox"></script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=2">
+<script src="../toolkit/toolkit.js?v=2" defer data-tool="prompt-sandbox"></script>
+<style>
+  .out .hole {
+    padding: 0 .15em;
+    border-radius: 4px;
+    background: var(--warn-bg);
+    color: var(--warn);
+    box-shadow: inset 0 0 0 1px var(--warn-line);
+  }
+  .out .fill { background: color-mix(in srgb, var(--tk-accent) 12%, transparent); border-radius: 3px; }
+  .vars { display: grid; gap: .85rem; }
+  .var textarea { min-height: 2.6rem; }
+  .var .uses { font: 500 .7rem/1 var(--tk-mono); color: var(--tk-ink-3); letter-spacing: 0; text-transform: none; }
+  #tpl { min-height: 16rem; }
+</style>
 </head>
-<body>
+<body class="tk-body">
 <a class="back tk-fallback" href="../tools/">&larr; All tools</a>
-    <h1>Prompt Templating Sandbox</h1>
-    <p>Test prompt templates with variables. Use <code>{{variable_name}}</code> syntax.</p>
+<main class="tk-page">
+  <header class="tk-head">
+    <div class="tk-head__text">
+      <h1 class="tk-head__title">Prompt Sandbox</h1>
+      <p class="tk-head__lede">Write a prompt template with <code>{{variables}}</code>, fill them in, and watch the final prompt assemble live, with gaps flagged and a rough token count.</p>
+    </div>
+    <div class="tk-head__aside"><span class="tk-local">Runs locally · autosaved</span></div>
+  </header>
 
-    <label for="template">Template:</label>
-    <textarea id="template">You are a helpful assistant. Please summarize the following text for a {{audience}} audience:
+  <div class="tk-cols" style="--tk-col-min: 24rem">
+    <div class="tk-stack">
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label"><label for="tpl">Template</label></h2>
+          <div class="tk-row">
+            <label class="tk-sr" for="starter">Starter templates</label>
+            <select id="starter" class="tk-select" style="width:auto;min-height:1.85rem;padding-block:.3rem;font-size:.82rem"><option value="">Starters…</option></select>
+          </div>
+        </div>
+        <textarea id="tpl" class="tk-textarea tk-mono" spellcheck="false"></textarea>
+        <p class="tk-note" style="margin-top:.6rem">Write <code>{{name}}</code> for a variable, or <code>{{name|default text}}</code> to give it a fallback. Spaces inside the braces are fine.</p>
+      </section>
 
-{{input_text}}</textarea>
-
-    <div id="variables-container" class="variables">
-        <!-- Variables will be auto-generated here -->
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label">Variables <span id="var-count" class="tk-field__value"></span></h2>
+          <div class="tk-row">
+            <button class="tk-btn tk-btn--sm" type="button" id="clear-vals">Clear values</button>
+          </div>
+        </div>
+        <div class="vars" id="vars"></div>
+      </section>
     </div>
 
-    <button onclick="renderTemplate()">Render Prompt</button>
+    <div class="tk-stack tk-sticky">
+      <section class="tk-panel">
+        <div class="tk-panel__head">
+          <h2 class="tk-label">Rendered prompt</h2>
+          <span class="tk-badge" id="status"></span>
+        </div>
+        <pre class="tk-out tk-out--scroll out" id="out" style="--tk-out-max: 34rem; font-size:.86rem"></pre>
+        <div class="tk-stats" id="stats" style="margin-top:.75rem;--tk-stat-min:6.5rem"></div>
+        <div class="tk-row" style="margin-top:.9rem">
+          <button class="tk-btn tk-btn--primary" type="button" id="copy">Copy prompt</button>
+          <button class="tk-btn" type="button" id="dl">Download .txt</button>
+          <button class="tk-btn" type="button" id="export">Copy as JSON</button>
+        </div>
+        <p class="tk-note" style="margin-top:.75rem">Token count is an estimate (about four characters per token for English); real tokenizers differ by model.</p>
+      </section>
+    </div>
+  </div>
+</main>
 
-    <h3>Output:</h3>
-    <div id="output" class="output-box"></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = TK.esc;
+  const tpl = $("tpl"), varsEl = $("vars"), out = $("out");
 
-    <script>
-        const templateEl = document.getElementById('template');
-        const varsContainer = document.getElementById('variables-container');
-        const outputEl = document.getElementById('output');
+  const STARTERS = {
+    "Summarise for an audience": "You are a careful editor. Summarise the text below for a {{audience|general}} audience in {{length|three}} sentences.\nKeep names and numbers exactly as written.\n\nText:\n\"\"\"\n{{input_text}}\n\"\"\"",
+    "Code review": "You are a senior {{language}} reviewer.\nReview this change for correctness, readability and security. List issues as bullet points ordered by severity, each with a suggested fix.\n\nContext: {{context|none}}\n\n```{{language}}\n{{code}}\n```",
+    "Extract to JSON": "Extract the following fields from the message and reply with JSON only, no prose:\n{{fields|name, email, company, request}}\n\nUse null for anything missing.\n\nMessage:\n{{message}}",
+    "System prompt with persona": "You are {{persona}}, an assistant for {{product}}.\nTone: {{tone|warm and direct}}.\nNever invent facts about {{product}}; if unsure, say so and suggest where to look.\n\nUser question: {{question}}",
+  };
+  $("starter").innerHTML += Object.keys(STARTERS).map((k) => `<option>${esc(k)}</option>`).join("");
 
-        let currentVars = new Set();
+  const saved = TK.store.get("state");
+  tpl.value = saved?.tpl ?? STARTERS["Summarise for an audience"];
+  let values = saved?.values ?? { input_text: "The BlackCat is a Git-native personal library: Markdown files are the archive and a static Hugo site is only a view of them." };
 
-        function extractVariables(text) {
-            const regex = /{{([\w_]+)}}/g;
-            const vars = new Set();
-            let match;
-            while ((match = regex.exec(text)) !== null) {
-                vars.add(match[1]);
-            }
-            return vars;
-        }
+  const RX = /\{\{\s*([A-Za-z_][\w.-]*)\s*(?:\|([^}]*))?\}\}/g;
+  const parse = (text) => {
+    const vars = new Map();
+    for (const m of text.matchAll(RX)) {
+      const v = vars.get(m[1]) || { name: m[1], uses: 0, def: undefined };
+      v.uses++; if (m[2] !== undefined && v.def === undefined) v.def = m[2].trim();
+      vars.set(m[1], v);
+    }
+    return vars;
+  };
 
-        function updateInputs() {
-            const text = templateEl.value;
-            const newVars = extractVariables(text);
+  let shown = [];
+  function buildInputs(vars) {
+    const names = [...vars.keys()];
+    if (names.join("\n") === shown.join("\n")) {
+      names.forEach((n) => { const v = vars.get(n); const ta = $("v-" + n); if (ta) ta.placeholder = v.def ? `Default: ${v.def}` : `Value for ${n}`; });
+      return;
+    }
+    shown = names;
+    $("var-count").textContent = names.length ? `${names.length}` : "";
+    if (!names.length) { varsEl.innerHTML = '<div class="tk-empty" style="--tk-empty-h:7rem"><p>No variables yet. Add <code>{{name}}</code> to the template.</p></div>'; return; }
+    varsEl.innerHTML = names.map((n) => {
+      const v = vars.get(n);
+      return `<div class="tk-field var"><label for="v-${esc(n)}">${esc(n)} <span class="uses">${v.uses > 1 ? `used ${v.uses}×` : ""}</span></label>
+        <textarea class="tk-textarea var-in" id="v-${esc(n)}" data-var="${esc(n)}" rows="1" placeholder="${esc(v.def ? `Default: ${v.def}` : `Value for ${n}`)}">${esc(values[n] ?? "")}</textarea></div>`;
+    }).join("");
+    varsEl.querySelectorAll("textarea").forEach(autosize);
+  }
+  function autosize(ta) { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, 320) + "px"; }
 
-            // Remove old variables
-            for (const v of currentVars) {
-                if (!newVars.has(v)) {
-                    const el = document.getElementById(`var-group-${v}`);
-                    if (el) el.remove();
-                }
-            }
+  function render() {
+    const text = tpl.value;
+    const vars = parse(text);
+    buildInputs(vars);
+    let html = "", plain = "", pos = 0, missing = new Set();
+    for (const m of text.matchAll(RX)) {
+      html += esc(text.slice(pos, m.index)); plain += text.slice(pos, m.index);
+      const name = m[1]; const val = values[name];
+      const def = m[2] !== undefined ? m[2].trim() : undefined;
+      if (val) { html += `<span class="fill">${esc(val)}</span>`; plain += val; }
+      else if (def !== undefined) { html += `<span class="fill">${esc(def)}</span>`; plain += def; }
+      else { html += `<span class="hole" title="Unfilled variable">${esc(m[0])}</span>`; plain += m[0]; missing.add(name); }
+      pos = m.index + m[0].length;
+    }
+    html += esc(text.slice(pos)); plain += text.slice(pos);
+    out.innerHTML = html || '<span style="color:var(--tk-ink-3)">Your rendered prompt appears here.</span>';
+    out.dataset.plain = plain;
+    const status = $("status");
+    if (missing.size) { status.textContent = `${missing.size} unfilled`; status.className = "tk-badge tk-badge--warn"; status.title = [...missing].join(", "); }
+    else { status.textContent = "Ready"; status.className = "tk-badge tk-badge--ok"; status.title = ""; }
+    const words = (plain.match(/\S+/g) || []).length;
+    $("stats").innerHTML = [["Characters", plain.length.toLocaleString()], ["Words", words.toLocaleString()], ["≈ Tokens", Math.ceil(plain.length / 4).toLocaleString()], ["Lines", plain ? plain.split("\n").length : 0]]
+      .map(([l, v]) => `<div class="tk-stat"><span class="tk-stat__label">${l}</span><span class="tk-stat__value">${v}</span></div>`).join("");
+    TK.store.set("state", { tpl: text, values });
+  }
 
-            // Add new variables
-            for (const v of newVars) {
-                if (!currentVars.has(v)) {
-                    const div = document.createElement('div');
-                    div.className = 'var-group';
-                    div.id = `var-group-${v}`;
-
-                    const label = document.createElement('label');
-                    label.textContent = v;
-                    label.htmlFor = `input-${v}`;
-
-                    const input = document.createElement('input');
-                    input.type = 'text';
-                    input.id = `input-${v}`;
-                    input.placeholder = `Value for ${v}`;
-
-                    div.appendChild(label);
-                    div.appendChild(input);
-                    varsContainer.appendChild(div);
-                }
-            }
-
-            currentVars = newVars;
-            renderTemplate();
-        }
-
-        function renderTemplate() {
-            let text = templateEl.value;
-            for (const v of currentVars) {
-                const val = document.getElementById(`input-${v}`).value;
-                text = text.replaceAll(`{{${v}}}`, val || `{{${v}}}`);
-            }
-            outputEl.textContent = text;
-        }
-
-        templateEl.addEventListener('input', updateInputs);
-        updateInputs();
-    </script>
+  tpl.addEventListener("input", TK.debounce(render, 60));
+  varsEl.addEventListener("input", (e) => {
+    const ta = e.target.closest(".var-in"); if (!ta) return;
+    values[ta.dataset.var] = ta.value; autosize(ta); render();
+  });
+  $("starter").addEventListener("change", (e) => {
+    if (!e.target.value) return;
+    tpl.value = STARTERS[e.target.value]; e.target.value = ""; shown = []; render();
+    TK.toast("Starter loaded");
+  });
+  $("clear-vals").addEventListener("click", () => { values = {}; shown = []; render(); });
+  const plain = () => out.dataset.plain || "";
+  $("copy").addEventListener("click", (e) => TK.copy(plain(), e.currentTarget, "prompt"));
+  $("dl").addEventListener("click", () => TK.download("prompt.txt", plain()));
+  $("export").addEventListener("click", (e) => {
+    const used = Object.fromEntries([...parse(tpl.value).keys()].map((k) => [k, values[k] ?? ""]));
+    TK.copy(JSON.stringify({ template: tpl.value, variables: used, rendered: plain() }, null, 2), e.currentTarget, "template, values and prompt as JSON");
+  });
+  TK.key("mod+enter", "Copy the rendered prompt", () => $("copy").click());
+  render();
+});
+</script>
 </body>
 </html>

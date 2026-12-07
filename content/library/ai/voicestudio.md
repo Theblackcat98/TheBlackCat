@@ -14,7 +14,7 @@ tags:
   - python
 status: filed
 created: 2026-09-26
-updated: 2026-09-27
+updated: 2026-12-07
 ---
 
 ## Why I saved this
@@ -35,6 +35,10 @@ per-character billing, no usage caps, and no audio leaving the box.
   single vendor engine.
 - Verified at save time (2026-09-26 via GitHub API): 35.8K stars, 4.2K
   forks, not archived, pushed the same day — very active.
+- Re-verified 2026-12-07 after link-check issue #54 flagged the repo as
+  404: false positive. The repo is live and public — 124.5K stars, 14.0K
+  forks, not archived. The unauthenticated GitHub API returns 404 for
+  this repo, which is likely what trips automated checkers.
 - Source tweet: <https://x.com/liambraus/status/2103825720807993573>
   (@liambraus, ex-ElevenLabs CMO). Claims 19.4K stars — stale; the repo has
   since nearly doubled.

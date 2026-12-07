@@ -3,3 +3,6 @@
 /resources/
 
 .hugo_build.lock
+
+# Agent scratch notes
+.Jules/

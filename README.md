@@ -1,5 +1,7 @@
 # The BlackCat
 
+**Live site: https://theblackcat98.github.io/TheBlackCat/**
+
 **The BlackCat is Nick's personal, Git-native knowledge library.**
 
 It is a place to keep bookmarks, AI skills, research, notes, projects, references, and other things worth remembering — with a simple Markdown repository underneath and a static website on top.
@@ -185,7 +187,7 @@ The goal is not to maximize the number of entries. The goal is to build an archi
 
 ## Website
 
-The public website is generated from the repository with Hugo and deployed through GitHub Pages.
+The public website (https://theblackcat98.github.io/TheBlackCat/) is generated from the repository with Hugo and deployed through GitHub Pages.
 
 The presentation layer is intentionally custom and lightweight: no theme, no framework, no build step beyond Hugo Pipes. Types are presented according to their role (a bookmark is a dense row, a project a card, an article a reading page) rather than treating every page as the same kind of document. The design system is described in [`docs/DESIGN.md`](docs/DESIGN.md).
 

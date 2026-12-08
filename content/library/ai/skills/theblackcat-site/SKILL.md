@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.13.4
+version: 1.14.0
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -245,6 +245,26 @@ includes personal/private context, confirm before writing it into the repo.
 - Custom layouts only (b7661b6 redesign); `hugo.yaml` has NO theme key;
   `themes/hextra` was removed 2026-09-04. Details: `references/site-model.md`.
 - Project site → every URL carries the `/TheBlackCat/` prefix (relURL trap).
+- **A page under `static/<slug>/` is not free: `scripts/check_tools.py` fails CI for any
+  `static/*/index.html` with no row in `data/tools.yaml`.** So "build our own version of
+  this and put it on the site" is a *tool registration*, even when the page is a reference
+  sheet rather than an app: the HTML must load `../toolkit/toolkit.css` and `toolkit.js`
+  with `data-tool="<slug>"`, carry meta description + canonical + `og:image` + JSON-LD,
+  keep a `<a class="back" href="../tools/">` fallback, avoid
+  `@media (prefers-color-scheme)` (use `light-dark()` / `--tk-*` tokens) and avoid a second
+  theme toggle; then the registry row (id/url/writeup/category/kind/short/desc/tags/added),
+  the write-up with `tool: <slug>` in its front matter, and BOTH 640x400 thumbnails
+  (`static/toolkit/thumbs/<slug>-{light,dark}.webp`) land in the same commit.
+  `scripts/shoot_tools.py` needs a local Hugo build, which a small host may not have —
+  shoot 1280x800 with the browser at `bc-theme` light/dark from a copy of `static/` with a
+  synthesised `toolkit/registry.json` (the `data/tools.yaml` dict as JSON), then resize to
+  640x400 WebP. The registry `writeup:` path may point anywhere in `content/`, so a page can
+  live in the domain the user named while still satisfying the registry.
+- **Domains are folders, topics are front matter.** "Add it to the design section" means
+  `content/library/design/` plus `topics: [design]` (and an `_index.md` with
+  `type: section`); the `/library/` shelf chip and its count pick a new domain up with no
+  template change. Do not file a design reference under `library/tools/` just because older
+  items are there — that domain means "tools this site hosts".
 - Taxonomies: `tag`, `topic`, `contenttype` (singular=plural mapping, see
   rendering-incident reference for why).
 

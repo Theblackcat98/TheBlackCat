@@ -14,7 +14,7 @@ tags:
   - hugo
 status: filed
 created: 2026-09-05
-updated: 2026-12-06
+updated: 2026-12-08
 ---
 
 # TheBlackCat Site Skill
@@ -75,6 +75,8 @@ so the links below point at the repo copies. The gist is inline here.
 | [scripts/package_artifact.py](https://github.com/Theblackcat98/TheBlackCat/blob/main/content/library/ai/skills/theblackcat-site/scripts/package_artifact.py) | Packages a self-contained Three.js artifact for Showcase: injects the chrome block and repoints it at the vendored library; refuses to run twice on an already-packaged file |
 
 ## Notes
+
+**2026-12-08 (v1.14.0):** `SKILL.md` now states that every `static/<slug>/index.html` must have a `data/tools.yaml` row or `scripts/check_tools.py` fails CI — so "build our own version of this and host it" is a tool registration even for a reference sheet: toolkit CSS/JS with `data-tool`, the SEO block, a `../tools/` fallback, no `prefers-color-scheme` media query, both 640x400 thumbs, and a write-up carrying `tool: <slug>` (whose path may point at any content domain). The Hugo-less thumbnail route is recorded too, since `shoot_tools.py` shells out to `hugo`. A second bullet fixes the classification: "the design section" means `content/library/design/` + `topics: [design]`, because domains are folders and `library/tools/` means tools this site hosts — design references had been accumulating there by default.
 
 **2026-12-06 (v1.13.4):** `content-model.md` records that a figure caption is single-line by convention (`white-space:nowrap` + ellipsis), so a screening spec longer than the name silently loses its angle — drop the nowrap trio for that set and prove `scrollWidth <= clientWidth` in the DOM; the counts are prose there too, so title, description, intro and closing note move with any set change. `static-tool-pages.md` records the packaging trap that a bundled artifact needs `data-exhibit` on `<html>`, or `toolkit.css`'s `:root:not([data-exhibit])` re-declares `--bg`/`--surface`/`--muted` and the page renders paper-on-paper.
 

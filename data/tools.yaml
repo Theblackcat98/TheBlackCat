@@ -22,7 +22,7 @@ categories:
     blurb: Art and visual artifacts — figures built to be looked at rather than used. Listed on their own page, not in the workshop.
 
 tools:
-  # ── Color & design (7) ─────────────────────────────────────────────────────
+  # ── Color & design (8) ─────────────────────────────────────────────────────
   - id: palette-studio
     name: Palette Studio
     url: palette-studio/
@@ -107,6 +107,18 @@ tools:
     tags: [css, layout, design]
     related: [shadow-shape, type-scale]
     added: "2026-10-30"
+
+  - id: glass-materials
+    name: Glass Materials
+    url: glass-materials/
+    writeup: library/design/clean-glass-materials/
+    category: color-design
+    kind: utility
+    short: Ten glass and metal UI surfaces, each drawn by the CSS printed under it.
+    desc: Ten UI material surfaces — eight glass treatments and two metals — rebuilt in CSS over a shared reference backdrop, with copy-ready declarations and a @supports fallback recipe.
+    tags: [css, glass, design, ui]
+    related: [shadow-shape, color-token-workshop]
+    added: "2026-12-08"
 
   # ── Text & data (8) ────────────────────────────────────────────────────────
   - id: text-studio

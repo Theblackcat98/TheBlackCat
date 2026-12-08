@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Glass Materials — ten surfaces in CSS</title>
+<meta name="description" content="Ten UI material surfaces — eight glass treatments and two metals — rebuilt in CSS with copy-ready declarations over a shared reference backdrop.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glass Materials — ten surfaces in CSS">
+<meta property="og:description" content="Ten UI material surfaces — eight glass treatments and two metals — rebuilt in CSS with copy-ready declarations over a shared reference backdrop.">
+<meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/glass-materials/">
+<meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/glass-materials-light.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/glass-materials/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Glass Materials — ten surfaces in CSS", "description": "Ten UI material surfaces — eight glass treatments and two metals — rebuilt in CSS with copy-ready declarations over a shared reference backdrop.", "url": "https://theblackcat98.github.io/TheBlackCat/glass-materials/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/glass-materials-light.webp", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
+<script src="../toolkit/toolkit.js?v=1" defer data-tool="glass-materials"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--tk-paper);color:var(--tk-ink);
+  font-family:var(--tk-serif);font-size:17px;line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,32px) 72px}
+.back{
+  display:inline-block;margin:14px 0 0 clamp(16px,4vw,32px);font-family:var(--tk-mono);
+  font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tk-ink-3);
+  text-decoration:none;border-bottom:1px solid transparent
+}
+.back:hover{color:var(--tk-accent);border-bottom-color:var(--tk-accent)}
+
+/* ── hero ────────────────────────────────────────────────── */
+.eyebrow{font-family:var(--tk-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tk-accent);margin:0 0 14px}
+h1{font-size:clamp(30px,6.2vw,52px);line-height:1.05;letter-spacing:-.015em;margin:0 0 18px;font-weight:500}
+h1 em{font-style:italic;color:var(--tk-accent)}
+.lede{font-size:clamp(16px,2.2vw,19px);color:var(--tk-ink-2);max-width:64ch;margin:0 0 14px}
+.lede code{font-family:var(--tk-mono);font-size:.86em;background:var(--tk-paper-3);padding:1px 5px;border-radius:4px}
+.tools-row{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.btn{
+  font-family:var(--tk-mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--tk-paper-2);color:var(--tk-ink-2);border:1px solid var(--tk-rule-2);
+  border-radius:999px;padding:8px 14px;cursor:pointer;transition:.15s;text-decoration:none;display:inline-block
+}
+.btn:hover{color:var(--tk-accent);border-color:var(--tk-accent)}
+.btn.done{color:var(--tk-accent);border-color:var(--tk-accent);background:var(--tk-accent-wash)}
+.meta{font-family:var(--tk-mono);font-size:11.5px;color:var(--tk-ink-3);margin:26px 0 0;line-height:1.9}
+.meta a{color:var(--tk-ink-2);text-decoration:none;border-bottom:1px solid var(--tk-rule-2)}
+.meta a:hover{color:var(--tk-accent);border-bottom-color:var(--tk-accent)}
+
+/* ── grid ────────────────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:clamp(16px,2.4vw,24px);margin:clamp(30px,6vw,54px) 0 0}
+.card{
+  background:var(--tk-paper-2);border:1px solid var(--tk-rule);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column
+}
+
+/* preview: light reference sheet in both themes */
+.preview{
+  position:relative;aspect-ratio:4/3;overflow:hidden;isolation:isolate;
+  background:
+    repeating-linear-gradient(0deg,rgba(26,26,25,.055) 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(90deg,rgba(26,26,25,.055) 0 1px,transparent 1px 24px),
+    #f4f1ea;
+}
+.hdr{position:absolute;inset:12px 14px auto;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.idx{font-family:var(--tk-mono);font-size:10.5px;letter-spacing:.06em;color:#6c655a}
+.badge{font-family:var(--tk-mono);font-size:9.5px;letter-spacing:.12em;padding:3px 8px;border-radius:999px;border:1px solid currentColor;background:rgba(244,241,234,.75)}
+.badge.glass{color:#b8401b}
+.badge.metal{color:#4a4740}
+.band{position:absolute;left:0;right:0;z-index:1}
+.band.orange{top:30%;height:22%;background:#e55228}
+.band.dark{top:58%;height:20%;background:#1a1a19}
+.panel{
+  position:absolute;z-index:2;left:16%;right:16%;top:16%;bottom:16%;
+  border-radius:16px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 14px 12px;font-family:var(--tk-mono);font-size:11.5px;letter-spacing:.02em
+}
+.plabel.lite,.pnum.lite{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.plabel.ink,.pnum.ink{color:#26241f}
+.pnum{opacity:.72}
+.caption{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;padding:8px 14px;
+  font-family:var(--tk-mono);font-size:9.5px;letter-spacing:.08em;color:#6c655a;
+  background:linear-gradient(rgba(244,241,234,0),rgba(244,241,234,.92))
+}
+
+/* spec block */
+.spec{background:#1a1a19;color:#ede7db;padding:16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.spec-top{display:flex;align-items:baseline;gap:10px}
+.spec h2{font-size:20px;font-weight:500;margin:0;letter-spacing:-.01em;flex:1}
+.kindtag{font-family:var(--tk-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.line{font-family:var(--tk-mono);font-size:10.5px;color:#9d9484;margin:0}
+pre{margin:8px 0 0;padding:11px 12px 11px 0;border-radius:9px;background:rgba(255,255,255,.045);font-family:var(--tk-mono);font-size:11px;line-height:1.62;color:#f2ede2}
+pre code{display:block;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:12px;text-indent:-12px}
+.copy{
+  align-self:flex-start;margin-top:10px;font-family:var(--tk-mono);font-size:10.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:#9d9484;background:transparent;border:1px solid #3a3730;
+  border-radius:999px;padding:5px 11px;cursor:pointer;transition:.15s
+}
+.copy:hover{color:#f2ede2;border-color:#6b655a}
+.copy.done{color:#8bbf7a;border-color:#4d6b45}
+.note{font-size:13.5px;line-height:1.55;color:#b8b0a1;margin:12px 0 0}
+pre::selection,pre code::selection{background:var(--tk-accent);color:#fff}
+
+/* ── foot ────────────────────────────────────────────────── */
+.foot{margin-top:clamp(44px,8vw,76px);padding-top:26px;border-top:1px solid var(--tk-rule);color:var(--tk-ink-3);font-size:14.5px;line-height:1.7;max-width:72ch}
+.foot h2{font-family:var(--tk-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tk-ink-2);margin:0 0 12px}
+.foot p{margin:0 0 10px}
+.foot code{font-family:var(--tk-mono);font-size:12.5px;background:var(--tk-paper-3);padding:1px 5px;border-radius:4px}
+.foot pre{background:var(--tk-paper-3);color:var(--tk-ink-2);padding:12px 14px}
+.foot a{color:var(--tk-accent);text-decoration:none;border-bottom:1px solid currentColor}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .preview{aspect-ratio:1/1}
+  .panel{left:12%;right:12%;top:18%;bottom:18%}
+  .note{font-size:13px}
+}
+@media print{
+  .copy,.btn,.back{display:none}
+  .card{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="back" href="../tools/">← All tools</a>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Design study · ten surfaces</p>
+    <h1>Clean glass materials,<br><em>rebuilt in CSS</em></h1>
+    <p class="lede">Ten UI surfaces — eight glass treatments, two metals — carried over from a
+      ten-card reference set and rebuilt here as real, copyable declarations. Every panel below
+      is drawn by the code printed under it: no images, no filters, no exports.</p>
+    <p class="lede">The backdrop is identical for all ten so the only variable is the material:
+      a 24px grid with an <code>#E55228</code> band and an <code>#1A1A19</code> band passing
+      behind a rounded pane. Where a pane looks like glass, <code>backdrop-filter</code> is
+      blurring the bands that are actually behind it.</p>
+    <div class="tools-row">
+      <button class="btn" id="all-css" type="button">Copy all 10 rules</button>
+      <a class="btn" href="../library/design/clean-glass-materials/">Notes &amp; provenance</a>
+    </div>
+    <p class="meta">
+      Reference: “clean glass materials for your next product”, Volkan
+      (<a href="https://x.com/volkanakielle/status/2129989682586849655">@volkanakielle</a>, 7 Dec 2026).
+      Values read off that card set; this page, the panels and the copy are ours.
+    </p>
+  </header>
+
+  <main class="grid">
+
+      <article class="card" id="m-clear">
+        <div class="preview">
+          <div class="hdr"><span class="idx">01/10</span><span class="badge glass">glass</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:#FFFFFF0A;backdrop-filter:blur(2px);border:1px solid rgba(255,255,255,.66);box-shadow:inset 0 1px 0 #FFF">
+            <span class="plabel lite">Clear</span>
+            <span class="pnum lite">01</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Clear</h2>
+            <span class="kindtag glass">glass</span>
+          </div>
+          <p class="line">Glass · blur 2 · tint 4%</p>
+          <pre><code>background: #FFFFFF0A;
+backdrop-filter: blur(2px);
+border: 1px solid rgba(255,255,255,.66);
+box-shadow: inset 0 1px 0 #FFF;</code></pre>
+          <button class="copy" type="button" data-copy="background: #FFFFFF0A;
+backdrop-filter: blur(2px);
+border: 1px solid rgba(255,255,255,.66);
+box-shadow: inset 0 1px 0 #FFF;">Copy CSS</button>
+          <p class="note">Nearly unfiltered — the hairline border and the inset highlight do all the separating.</p>
+        </div>
+      </article>
+      <article class="card" id="m-frosted">
+        <div class="preview">
+          <div class="hdr"><span class="idx">02/10</span><span class="badge glass">glass</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:#FFFFFF59;backdrop-filter:blur(24px) saturate(140%);border:1px solid rgba(255,255,255,.55)">
+            <span class="plabel lite">Frosted</span>
+            <span class="pnum lite">02</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Frosted</h2>
+            <span class="kindtag glass">glass</span>
+          </div>
+          <p class="line">Glass · blur 24 · tint 35%</p>
+          <pre><code>background: #FFFFFF59;
+backdrop-filter: blur(24px) saturate(140%);
+border: 1px solid rgba(255,255,255,.55);</code></pre>
+          <button class="copy" type="button" data-copy="background: #FFFFFF59;
+backdrop-filter: blur(24px) saturate(140%);
+border: 1px solid rgba(255,255,255,.55);">Copy CSS</button>
+          <p class="note">The familiar iOS-style pane: enough fill to read text on, enough blur to lose the pattern.</p>
+        </div>
+      </article>
+      <article class="card" id="m-liquid">
+        <div class="preview">
+          <div class="hdr"><span class="idx">03/10</span><span class="badge glass">glass</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:#FFFFFF0F;backdrop-filter:blur(4px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 2px 1px #FFFFFFE6, inset 0 -2px 1px #FFFFFFB3, inset 0 0 28px #FFFFFF59">
+            <span class="plabel lite">Liquid</span>
+            <span class="pnum lite">03</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Liquid</h2>
+            <span class="kindtag glass">glass</span>
+          </div>
+          <p class="line">Glass · blur 4 · tint 6%</p>
+          <pre><code>background: #FFFFFF0F;
+backdrop-filter: blur(4px) saturate(180%);
+border: 1px solid rgba(255,255,255,.7);
+box-shadow: inset 0 2px 1px #FFFFFFE6, inset 0 -2px 1px #FFFFFFB3, inset 0 0 28px #FFFFFF59;</code></pre>
+          <button class="copy" type="button" data-copy="background: #FFFFFF0F;
+backdrop-filter: blur(4px) saturate(180%);
+border: 1px solid rgba(255,255,255,.7);
+box-shadow: inset 0 2px 1px #FFFFFFE6, inset 0 -2px 1px #FFFFFFB3, inset 0 0 28px #FFFFFF59;">Copy CSS</button>
+          <p class="note">Two specular edges and a wide inner glow — reads as wet rather than frosted.</p>
+        </div>
+      </article>
+      <article class="card" id="m-satin">
+        <div class="preview">
+          <div class="hdr"><span class="idx">04/10</span><span class="badge glass">glass</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:#FAF5F65C;backdrop-filter:blur(48px);border:1px solid #FFFFFF66">
+            <span class="plabel lite">Satin</span>
+            <span class="pnum lite">04</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Satin</h2>
+            <span class="kindtag glass">glass</span>
+          </div>
+          <p class="line">Glass · blur 48 · tint 36%</p>
+          <pre><code>background: #FAF5F65C;
+backdrop-filter: blur(48px);
+border: 1px solid #FFFFFF66;</code></pre>
+          <button class="copy" type="button" data-copy="background: #FAF5F65C;
+backdrop-filter: blur(48px);
+border: 1px solid #FFFFFF66;">Copy CSS</button>
+          <p class="note">Maximum blur, warm off-white fill, no saturation boost. Soft to the point of losing the grid.</p>
+        </div>
+      </article>
+      <article class="card" id="m-smoked">
+        <div class="preview">
+          <div class="hdr"><span class="idx">05/10</span><span class="badge glass">glass</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:#14141373;backdrop-filter:blur(16px) saturate(120%);border:1px solid #FFFFFF24">
+            <span class="plabel lite">Smoked</span>
+            <span class="pnum lite">05</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Smoked</h2>
+            <span class="kindtag glass">glass</span>
+          </div>
+          <p class="line">Glass · blur 16 · tint 45%</p>
+          <pre><code>background: #14141373;
+backdrop-filter: blur(16px) saturate(120%);
+border: 1px solid #FFFFFF24;</code></pre>
+          <button class="copy" type="button" data-copy="background: #14141373;
+backdrop-filter: blur(16px) saturate(120%);
+border: 1px solid #FFFFFF24;">Copy CSS</button>
+          <p class="note">Dark fill on the same blur budget. Dims what sits behind it instead of lifting it.</p>
+        </div>
+      </article>
+      <article class="card" id="m-amber">
+        <div class="preview">
+          <div class="hdr"><span class="idx">06/10</span><span class="badge glass">glass</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:#E5522838;backdrop-filter:blur(18px) saturate(160%);border:1px solid #FFFFFF59">
+            <span class="plabel lite">Amber</span>
+            <span class="pnum lite">06</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Amber</h2>
+            <span class="kindtag glass">glass</span>
+          </div>
+          <p class="line">Glass · blur 18 · tint 22%</p>
+          <pre><code>background: #E5522838;
+backdrop-filter: blur(18px) saturate(160%);
+border: 1px solid #FFFFFF59;</code></pre>
+          <button class="copy" type="button" data-copy="background: #E5522838;
+backdrop-filter: blur(18px) saturate(160%);
+border: 1px solid #FFFFFF59;">Copy CSS</button>
+          <p class="note">Tinted to the reference sheet&#x27;s own accent rather than neutral white — the only glass with colour in the fill.</p>
+        </div>
+      </article>
+      <article class="card" id="m-pearl">
+        <div class="preview">
+          <div class="hdr"><span class="idx">07/10</span><span class="badge glass">glass</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:linear-gradient(140deg, #FFFFFFA6, #F0E9E4A5 45%, #F3F2EED8);backdrop-filter:blur(28px);border:1px solid rgba(255,255,255,.5)">
+            <span class="plabel lite">Pearl</span>
+            <span class="pnum lite">07</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Pearl</h2>
+            <span class="kindtag glass">glass</span>
+          </div>
+          <p class="line">Glass · blur 28 · tint gradient</p>
+          <pre><code>background: linear-gradient(140deg, #FFFFFFA6, #F0E9E4A5 45%, #F3F2EED8);
+backdrop-filter: blur(28px);
+border: 1px solid rgba(255,255,255,.5);</code></pre>
+          <button class="copy" type="button" data-copy="background: linear-gradient(140deg, #FFFFFFA6, #F0E9E4A5 45%, #F3F2EED8);
+backdrop-filter: blur(28px);
+border: 1px solid rgba(255,255,255,.5);">Copy CSS</button>
+          <p class="note">The fill is a gradient, so the panel shifts from cool to warm across its width instead of sitting flat.</p>
+        </div>
+      </article>
+      <article class="card" id="m-obsidian">
+        <div class="preview">
+          <div class="hdr"><span class="idx">08/10</span><span class="badge glass">glass</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:linear-gradient(165deg, #FFFFFF29, #0A0A0A8F 40%);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #FFFFFF57">
+            <span class="plabel lite">Obsidian</span>
+            <span class="pnum lite">08</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Obsidian</h2>
+            <span class="kindtag glass">glass</span>
+          </div>
+          <p class="line">Glass · blur 18 · tint gradient 16→90%</p>
+          <pre><code>background: linear-gradient(165deg, #FFFFFF29, #0A0A0A8F 40%);
+backdrop-filter: blur(18px);
+box-shadow: inset 0 1px 0 #FFFFFF57;</code></pre>
+          <button class="copy" type="button" data-copy="background: linear-gradient(165deg, #FFFFFF29, #0A0A0A8F 40%);
+backdrop-filter: blur(18px);
+box-shadow: inset 0 1px 0 #FFFFFF57;">Copy CSS</button>
+          <p class="note">Steep white-to-black gradient: readable label at the top, opaque at the bottom edge.</p>
+        </div>
+      </article>
+      <article class="card" id="m-chrome">
+        <div class="preview">
+          <div class="hdr"><span class="idx">09/10</span><span class="badge metal">metal</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:linear-gradient(180deg, #F7F7F5, #C9B9B7 36%, #EDEDEA 50%, #55544F 64%, #D4D3CF);box-shadow:inset 0 1px 0 #FFF">
+            <span class="plabel ink">Chrome</span>
+            <span class="pnum ink">09</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Chrome</h2>
+            <span class="kindtag metal">metal</span>
+          </div>
+          <p class="line">Metal · polished · reflective</p>
+          <pre><code>background: linear-gradient(180deg, #F7F7F5, #C9B9B7 36%, #EDEDEA 50%, #55544F 64%, #D4D3CF);
+box-shadow: inset 0 1px 0 #FFF;</code></pre>
+          <button class="copy" type="button" data-copy="background: linear-gradient(180deg, #F7F7F5, #C9B9B7 36%, #EDEDEA 50%, #55544F 64%, #D4D3CF);
+box-shadow: inset 0 1px 0 #FFF;">Copy CSS</button>
+          <p class="note">Five stops with a hard horizon at 50% and a dark waist at 64% — that waist is what reads as reflection. No blur at all.</p>
+        </div>
+      </article>
+      <article class="card" id="m-aluminium">
+        <div class="preview">
+          <div class="hdr"><span class="idx">10/10</span><span class="badge metal">metal</span></div>
+          <div class="band orange"></div>
+          <div class="band dark"></div>
+          <div class="panel" style="background:repeating-linear-gradient(90deg, #FFFFFF14 0 1px, transparent 1px 3px), linear-gradient(180deg, #D9D9D6, #B7B6B2 55%, #CFCECA)">
+            <span class="plabel ink">Aluminium</span>
+            <span class="pnum ink">10</span>
+          </div>
+          <div class="caption">GRID 24 · #E55228 · #1A1A19</div>
+        </div>
+        <div class="spec">
+          <div class="spec-top">
+            <h2>Aluminium</h2>
+            <span class="kindtag metal">metal</span>
+          </div>
+          <p class="line">Metal · brushed · anodised</p>
+          <pre><code>background: repeating-linear-gradient(90deg, #FFFFFF14 0 1px, transparent 1px 3px), linear-gradient(180deg, #D9D9D6, #B7B6B2 55%, #CFCECA);</code></pre>
+          <button class="copy" type="button" data-copy="background: repeating-linear-gradient(90deg, #FFFFFF14 0 1px, transparent 1px 3px), linear-gradient(180deg, #D9D9D6, #B7B6B2 55%, #CFCECA);">Copy CSS</button>
+          <p class="note">The grain is a 3px repeating gradient stacked over a light vertical ramp. Change the pitch to change the scale of the brushing.</p>
+        </div>
+      </article>
+  </main>
+
+  <footer class="foot">
+    <h2>Using these</h2>
+    <p>Each block pastes as-is onto a positioned element. A pane only looks like glass when
+      something with detail sits behind it — over a flat fill, <code>backdrop-filter</code> is
+      invisible and the tint does all the work.</p>
+    <p><strong>Always ship a fallback.</strong> <code>backdrop-filter</code> is missing or partial
+      in older Safari and in Firefox before 103; wrap the declaration:</p>
+    <pre><code>@supports (backdrop-filter: blur(1px)) {
+  .pane { backdrop-filter: blur(24px) saturate(140%); }
+}</code></pre>
+    <p>Two of the ten are metals, not glass: Chrome and Aluminium are gradients, so they need no
+      backdrop and behave identically over any background.</p>
+    <p>Provenance: the ten values were read off the reference cards, which were exported
+      191&nbsp;px wide — wide enough for backgrounds, blur radii and saturation, too narrow for a
+      few single-character alphas and the full stop lists of the two gradients. Where a value
+      could not be read twice, it is set here to the nearest value that renders the intended
+      surface rather than guessed at and published as the original. No source image is
+      redistributed.</p>
+    <p><a href="../library/design/clean-glass-materials/">Notes and provenance →</a></p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const flash = (el, text) => {
+    if (!el.dataset.label) el.dataset.label = el.textContent;
+    el.textContent = text;
+    el.classList.add('done');
+    setTimeout(() => { el.textContent = el.dataset.label; el.classList.remove('done'); }, 1600);
+  };
+
+  const write = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    return ok;
+  };
+
+  /* fall back to selecting the block so a long-press copy still works */
+  const fallbackSelect = (el) => {
+    const card = el.closest('.card');
+    const node = card && card.querySelector('pre code');
+    if (!node) return;
+    const r = document.createRange();
+    r.selectNodeContents(node);
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  };
+
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const ok = await write(btn.dataset.copy);
+      if (ok) flash(btn, 'Copied');
+      else { fallbackSelect(btn); flash(btn, 'Selected — copy'); }
+    });
+  });
+
+  document.getElementById('all-css').addEventListener('click', async (e) => {
+    const rules = [...document.querySelectorAll('.card')].map(card => {
+      const name = card.querySelector('h2').textContent.trim().toLowerCase().replace(/\s+/g, '-');
+      const decls = card.querySelector('pre code').textContent.split('\n').map(l => '  ' + l).join('\n');
+      return `.mat-${name} {\n${decls}\n}`;
+    }).join('\n\n');
+    const ok = await write(rules + '\n');
+    flash(e.currentTarget, ok ? 'Copied 10 rules' : 'Blocked — open a card');
+  });
+})();
+</script>
+</body>
+</html>

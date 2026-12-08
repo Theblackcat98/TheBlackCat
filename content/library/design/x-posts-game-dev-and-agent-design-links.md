@@ -1,7 +1,7 @@
 ---
-title: "34 links from three X posts: a game-dev stack and agent design tooling"
+title: "42 links from four X posts: a game-dev stack and agent design tooling"
 contenttype: reference
-description: "Flat catalog of 34 links from three X posts — a free AI game-studio stack, Google's design specs for coding agents, and sixteen design, UI and motion libraries — with stars, language, licence and last push read from GitHub rather than from the posts."
+description: "Flat catalog of 42 distinct links from four X posts — a free AI game-studio stack, Google's design-agent toolkit, a pixel-art skill, and sixteen design, UI and motion libraries — with stars, language, licence and last push read from GitHub rather than from the posts."
 topics:
   - design
   - ai
@@ -28,13 +28,16 @@ related:
 
 ## Why I saved this
 
-Thirty-four links off three timeline posts that arrived together: Leo's
-(@double_burger_2) free AI game-studio stack, @RealMarvelX's Google design specs
-for coding agents, and @m4lkxx's sixteen design, UI, motion and 3D repos. Leo's
-list is already saved with full commentary on its own page — [20 open-source
-game-dev repos for AI agents](/library/ai/twenty-open-source-game-dev-repos) —
-so those entries here index the links and point at that detail instead of
-retyping it. Every URL below was reachable on 2026-12-08.
+A catalog of four timeline posts that arrived together — 44 entries, 42
+distinct URLs, since the last post repeats two: Leo's
+(@double_burger_2) free AI game-studio stack in full, @xikhar's pixel-art skill,
+@RealMarvelX's Google design-agent toolkit, and @m4lkxx's sixteen design, UI,
+motion and 3D repos. A fifth post (@ziwenxu_) came in the same pass with no
+links in it, so it contributes nothing here. Leo's list is already saved with
+commentary on its own page — [20 open-source game-dev repos for AI
+agents](/library/ai/twenty-open-source-game-dev-repos) — so those entries index
+the links and point at that page for detail. Every URL below was reachable on
+2026-12-08.
 
 ## Notes
 
@@ -43,12 +46,14 @@ the posts'. Leo's numbers are honest in this paste — 41.8k claimed against 42.
 actual for Claude Code Game Studios, 36.9k against 37.8k for mcp-for-blender,
 Rapier exact at 6.2k — which is worth stating because the same list circulated
 earlier with inflated counts (9.3k for dsh-game-studio against 1.1k, 14.3k for
-Rapier). Two entries in the paste carry no URL, the Unreal plugin and Rapier;
-they are resolved to their repos here and marked. Four repos are already on this
-site as their own pages, and four more sit in the motion catalogues, so the
-entries say where.
+Rapier). The first pass of this list left the Unreal plugin and Rapier without URLs, and
+@xikhar's post cites its own skill through `npx` rather than a link; all three
+are resolved here. @RealMarvelX's original thread is eleven resources, seven of
+them GitHub — the rest are cloud.google.com, design.google and web.dev — so only
+the GitHub ones are catalogued. Four repos are already on this site as their own
+pages and four more sit in the motion catalogues, so the entries say where.
 
-**Post 1 — @double_burger_2: the free AI game-studio stack (14 of its 20 repos)**
+**Post 1 — @double_burger_2: the free AI game-studio stack (20)**
 
 1. [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)
    — ★42.5k, Shell, MIT, Nov 9. 49 studio-role agents plus 75 workflow skills
@@ -97,28 +102,66 @@ entries say where.
     box, over Canvas and WebGL.
 14. [dimforge/rapier](https://github.com/dimforge/rapier) — ★6.2k, Rust,
     Apache-2.0, Nov 1. High-performance 2D and 3D physics for web, Godot and Bevy.
-    (No URL in the post; resolved here.)
+15. [microsoft/TRELLIS.2](https://github.com/microsoft/TRELLIS.2) — ★13.5k,
+    Python, MIT, Jul 10. Microsoft's image-to-3D generation model, 4B parameters,
+    full PBR materials. The one entry here that has gone quiet upstream.
+16. [arjun988/blender-skills](https://github.com/arjun988/blender-skills) —
+    ★6.3k, TypeScript, MIT, Nov 6. 94 specialist Blender skills for Cursor, Claude
+    Code, Kiro and Codex: an MCP-powered pipeline from blockout through rigging to
+    engine export.
+17. [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) — ★11.8k, JavaScript,
+    MIT, Nov 13. 244 pixel-art effects, each a small piece of code, exportable as
+    sprite frames, plus a Claude Code skill for writing your own.
+18. [ACE-Music/ACE-Step-1.5](https://github.com/ACE-Music/ACE-Step-1.5) —
+    ★15.6k, Python, MIT, Nov 8. Local music generation for game BGM and loops on
+    Mac, AMD, Intel and CUDA hardware.
+19. [microsoft/playwright](https://github.com/microsoft/playwright) — ★102.1k,
+    TypeScript, Apache-2.0, Dec 8. The playtest driver: an agent opens a real
+    browser, plays the web build and screenshots it per frame to catch black
+    screens, hangs and UI errors. Already used on this box for page verification.
+20. [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder)
+    — ★10.1k, Python, MIT, Dec 8. Point Claude at an installed PC game: engine
+    detection, mod writing, generated art and audio, in-game testing. Filed in the
+    post under playtesting; it is really a modding toolkit.
 
-**Post 2 — @RealMarvelX: design specs built for coding agents (4)**
+**Post 2 — @xikhar: pixel-art style as a skill (1)**
 
-1. [google-gemini/demolab](https://github.com/google-gemini/demolab) — ★5.2k,
-   Apache-2.0, Nov 27. The Gemini team's own skills, prompts and scripts for
-   building and reproducing model demos; home of the `gemini-frontend-design`
-   skill the post credits with polished, non-generic frontend output.
+1. [xikhar/pixelcore](https://github.com/xikhar/pixelcore) — ★1.6k, JavaScript,
+   MIT, Dec 5. An agent skill for live pixel-art animation and games in the
+   browser, plain WebGL2 shaders and no dependencies.
+
+**Post 3 — @RealMarvelX: Google's design toolkit for coding agents (7)**
+
+1. [google-gemini/demolab: gemini-frontend-design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design)
+   — the repo is ★5.2k, Apache-2.0, Nov 27. Google's official frontend design
+   skill for Gemini, credited with polished, non-generic output; this path is the
+   skill itself, one of demolab's skills, prompts and demo scripts.
 2. [google-labs-code/design.md](https://github.com/google-labs-code/design.md) —
    ★29.7k, TypeScript, Apache-2.0, Dec 7. A format specification for handing a
    visual identity to a coding agent: Markdown plus YAML tokens (colour,
    typography, spacing, components) and the human-readable rationale beside them.
-3. [design.md worked example: atmospheric-glass](https://github.com/google-labs-code/design.md/tree/main/examples/atmospheric-glass)
-   — a path inside the repo, not a separate project: a complete DESIGN.md for a
+3. [design.md worked example: atmospheric-glass](https://github.com/google-labs-code/design.md/blob/main/examples/atmospheric-glass/DESIGN.md)
+   — the file itself, not a separate project: a complete DESIGN.md for a
    frosted-panel glassmorphism look, tokens included, plus its Tailwind config.
    The repo's other worked examples are `paws-and-paths` and `totality-festival`.
 4. [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)
    — ★29.6k, Apache-2.0, Dec 7. Chrome's curated modern-platform guidance (CSS,
    APIs, accessibility, performance) injected into a coding agent so it stops
-   reaching for stale patterns.
+   reaching for stale patterns — view transitions, scroll-driven animation,
+   modern CSS.
+5. [stitch-skills: /extract-design-md](https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-design/skills/extract-design-md)
+   — the repo is ★17.2k, TypeScript, Apache-2.0, Dec 7. One skill from a library
+   built for the Stitch MCP server: read an existing site's source and emit its
+   design system.
+6. [stitch-skills: /enhance-prompt](https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-utilities/skills/enhance-prompt)
+   — the same library, the other direction: turn a vague UI idea into a
+   structured design prompt before any code is written.
+7. [chrome-devtools-mcp: /a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/main/skills/a11y-debugging)
+   — the repo is ★61.9k, TypeScript, Apache-2.0, Dec 7. Chrome DevTools for coding
+   agents; this skill is the accessibility pass: contrast, touch targets,
+   keyboard navigation.
 
-**Post 3 — @m4lkxx: sixteen design, UI, motion and 3D repos**
+**Post 4 — @m4lkxx: sixteen design, UI, motion and 3D repos**
 
 1. [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
    — ★160.7k, Python, MIT, Dec 7. A searchable design-intelligence database the
@@ -151,9 +194,10 @@ entries say where.
    two-tier one — free for individuals and small companies, paid above a size
    threshold — and it carries no SPDX id, so read `LICENSE.md` before commercial
    use. Also in the motion catalogues here.
-10. [3b1b/manim](https://github.com/3b1b/manim) — ★97.5k, Python, MIT, Sep 9.
-    Mathematical animation engine behind 3Blue1Brown's explainers. Slow-moving
-    upstream; the actively maintained fork is `ManimCommunity/manim`.
+10. [ManimCommunity/manim](https://github.com/ManimCommunity/manim) — ★43.7k,
+    Python, MIT, Dec 7. The community-maintained Manim: mathematical animations,
+    diagrams and explainers. The original it forked from is `3b1b/manim`
+    (★97.5k, last push Sep 9) — bigger star count, commits that barely move.
 11. [motiondivision/motion](https://github.com/motiondivision/motion) — ★36.2k,
     TypeScript, MIT, Dec 8. Framer Motion's successor: spring physics and gestures
     for React and plain JavaScript. Already in the motion catalogues here.
@@ -167,6 +211,7 @@ entries say where.
 14. [danielgatis/rembg](https://github.com/danielgatis/rembg) — ★26.0k, Python,
     MIT, Dec 4. Background removal in one call, for cutting subjects out of assets.
 
-The remaining two entries in the third post repeat links already above: three.js
+The remaining two entries in the last post repeat links already above: three.js
 and a Blender MCP variant (the post names `ahujasid/blender-mcp`, which now
-redirects to `mcp-for-blender`).
+redirects to `mcp-for-blender`). That is the 44-vs-42 arithmetic: sixteen
+entries in the last post, fourteen of them new.

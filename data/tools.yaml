@@ -631,3 +631,14 @@ tools:
     tags: [svg, isometric, creative-coding, architecture]
     related: [christ-the-redeemer, chichen-itza]
     added: "2026-11-12"
+
+  - id: vista-ridge-solar
+    name: Vista Ridge Solar
+    url: vista-ridge-solar/
+    writeup: showcase/vista-ridge-solar/
+    category: showcase
+    kind: exhibit
+    short: "A house assembles itself in 3D: radar dome, 72k-point eruption, radial wipe, then clickable roof faces."
+    desc: "A 10.8-second procedural reveal of a two-story suburban villa: a radar dome measures the lot, 72,000 sampled points erupt upward into the house, colour sweeps in from the ridge outward, and a solid model wipes across the neighbourhood. Ends interactive — click roof faces A, B or C for azimuth, pitch, area and sun share, with a Realistic/Model toggle."
+    tags: [threejs, webgl, point-cloud, shader, procedural]
+    added: "2026-12-09"

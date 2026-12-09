@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en" data-exhibit>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vista Ridge Solar — 3D Home Reveal Demo</title>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three-0.170/three.module.js",
+        "three/addons/": "../vendor/three-0.170/addons/"
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040507;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Glassmorphic UI Base */
+    .glass {
+      background: rgba(11, 12, 15, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Top-left brand pill */
+    .brand-pill {
+      position: fixed;
+      top: 16px;
+      left: 68px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .brand-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+    }
+    .brand-muted { color: #a1a1aa; }
+    .brand-sep { width: 1px; height: 12px; background: rgba(255,255,255,0.16); }
+
+    /* Left vertical toolbar */
+    .left-rail {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 12px;
+    }
+    .rail-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #d4d4d8;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s, color 0.18s, opacity 0.18s;
+    }
+    .rail-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+    }
+    .rail-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    /* Center floating status pill (Stage 1) */
+    .center-pill {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #e4e4e7;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .center-pill.hidden {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #ffffff;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Top-right progress card */
+    .progress-card {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      width: 284px;
+      padding: 16px;
+      border-radius: 16px;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-card.done {
+      opacity: 0;
+      transform: translateX(-44px);
+      pointer-events: none;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 13px;
+    }
+    .progress-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .progress-pct {
+      font-size: 12px;
+      color: #a1a1aa;
+      font-variant-numeric: tabular-nums;
+    }
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #71717a;
+      transition: color 0.25s;
+    }
+    .check-item.active { color: #ffffff; font-weight: 500; }
+    .check-item.done { color: #d4d4d8; }
+    .check-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.25s;
+    }
+    .check-item.active .check-dot {
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .check-item.active .check-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .check-item.done .check-dot {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+    .progress-track {
+      margin-top: 16px;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    /* Right House Geometry Info Panel (slides in at 100%) */
+    .info-drawer {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 25;
+      width: 320px;
+      padding: 20px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateX(48px);
+      pointer-events: none;
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .info-drawer.visible {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .drawer-scroll {
+      overflow-y: auto;
+      padding-right: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .drawer-scroll::-webkit-scrollbar { width: 4px; }
+    .drawer-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+    .drawer-eyebrow {
+      font-size: 11px;
+      color: #a1a1aa;
+      font-weight: 500;
+    }
+    .drawer-title {
+      margin-top: 3px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .card-box {
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.035);
+      padding: 12px 13px;
+    }
+    .addr-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+    .addr-main {
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .addr-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: #71717a;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+    .stat-val {
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .stat-val.sm { font-size: 13px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: #d4d4d8;
+      margin-bottom: 8px;
+    }
+    .clear-btn {
+      border: none;
+      background: none;
+      color: #a1a1aa;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .clear-btn:hover { color: #ffffff; }
+
+    .face-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .face-card {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.025);
+      padding: 11px 12px;
+      color: #ffffff;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .face-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .face-card.active {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+    .face-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .face-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .face-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      transition: all 0.18s;
+    }
+    .face-card.active .face-badge {
+      background: #ffffff;
+      color: #09090b;
+    }
+    .face-name { font-size: 12.5px; font-weight: 500; }
+    .face-meta { font-size: 11px; color: #a1a1aa; margin-top: 2px; }
+    .face-sun {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fcd34d;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .face-details {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+    }
+    .face-card.active .face-details { display: grid; }
+    .detail-k { color: #71717a; }
+    .detail-v { color: #e4e4e7; font-weight: 500; margin-top: 2px; }
+
+    .drawer-footer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: none;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s;
+    }
+    .primary-btn:hover { background: #e4e4e7; }
+
+    /* Bottom-left Realistic / Model pill */
+    .mode-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 20;
+      padding: 4px;
+      border-radius: 12px;
+      display: flex;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .mode-pill.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #a1a1aa;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .mode-btn.active {
+      background: #ffffff;
+      color: #09090b;
+      font-weight: 600;
+    }
+    .mode-btn:not(.active):hover { color: #ffffff; }
+
+    /* Floating 3D-projected A, B, C roof labels */
+    #roof-pins {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .roof-pin {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(11, 12, 15, 0.82);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.25s ease, background 0.18s, color 0.18s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .roof-pin.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .roof-pin:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+    .roof-pin.active {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+  </style>
+<meta name="description" content="A procedural 3D reveal: a radar dome measures a suburban lot, 72k points erupt into a two-story villa, colour sweeps in, then a solid model wipes outward. Ends interactive with clickable roof faces.">
+<link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/vista-ridge-solar/">
+<meta property="og:title" content="Vista Ridge Solar">
+<meta property="og:description" content="A procedural 3D reveal: a radar dome measures a suburban lot, 72k points erupt into a two-story villa, colour sweeps in, then a solid model wipes outward. Ends interactive with clickable roof faces.">
+<meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/vista-ridge-solar-light.webp">
+<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Vista Ridge Solar", "description": "A procedural 3D reveal: a radar dome measures a suburban lot, 72k points erupt into a two-story villa, colour sweeps in, then a solid model wipes outward. Ends interactive with clickable roof faces.", "url": "https://theblackcat98.github.io/TheBlackCat/vista-ridge-solar/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/vista-ridge-solar-light.webp" }</script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
+<script src="../toolkit/toolkit.js?v=1" defer data-tool="vista-ridge-solar"></script>
+</head>
+<body>
+<a class="back tk-fallback" href="../tools/">&#8592; All tools</a>
+  <div id="canvas-container"></div>
+  <div id="roof-pins"></div>
+
+  <!-- Top-Left Brand Pill -->
+  <div class="brand-pill glass">
+    <span class="brand-icon">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+      </svg>
+    </span>
+    <span class="brand-muted">3D Twin</span>
+    <span class="brand-sep"></span>
+    <span>Vista Ridge Solar</span>
+  </div>
+
+  <!-- Left Vertical Toolbar -->
+  <div class="left-rail glass">
+    <button id="btn-replay-rail" class="rail-btn" title="Replay 3D Scan">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+      </svg>
+    </button>
+    <button id="btn-cam-toggle" class="rail-btn" title="Toggle Top-Down / 3D Oblique" disabled>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+        <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Stage 1 Center Floating Pill -->
+  <div id="center-pill" class="center-pill glass">
+    <span class="spinner"></span>
+    <span>Measuring your roof</span>
+    <span id="center-pct" style="color:#a1a1aa; font-variant-numeric:tabular-nums;">0%</span>
+  </div>
+
+  <!-- Top-Right Scan Progress Card -->
+  <div id="progress-card" class="progress-card glass">
+    <div class="progress-header">
+      <span class="progress-title">Building your home in 3D</span>
+      <span id="card-pct" class="progress-pct">0%</span>
+    </div>
+    <ul id="checklist" class="checklist"></ul>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Right Home Geometry Info Drawer (No pricing / No AI) -->
+  <aside id="info-drawer" class="info-drawer glass">
+    <div class="drawer-scroll">
+      <div>
+        <div class="drawer-eyebrow">From your 3D aerial scan</div>
+        <h1 class="drawer-title">Your home geometry</h1>
+      </div>
+
+      <div class="card-box">
+        <div class="addr-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Home address</span>
+        </div>
+        <div class="addr-main">1840 Vista Ridge Dr</div>
+        <div class="addr-sub">San Diego, CA · Residential 3D Digital Twin</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card-box">
+          <div class="stat-label">Total roof area</div>
+          <div class="stat-val">194.6 m²</div>
+        </div>
+        <div class="card-box">
+          <div class="stat-label">Usable planes</div>
+          <div class="stat-val">3 faces</div>
+        </div>
+        <div class="card-box">
+          <div class="stat-label">Structure</div>
+          <div class="stat-val sm">2-story villa</div>
+        </div>
+        <div class="card-box">
+          <div class="stat-label">Point density</div>
+          <div class="stat-val sm">2.4 cm / pt</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span>Roof faces</span>
+          <button id="btn-clear-face" class="clear-btn" style="display:none;">Show all</button>
+        </div>
+        <div id="face-list" class="face-list"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="btn-replay-drawer" class="primary-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+        <span>Replay 3D scan reveal</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Bottom-Left Realistic / Model Toggle -->
+  <div id="mode-pill" class="mode-pill glass">
+    <button id="btn-mode-realistic" class="mode-btn active">Realistic</button>
+    <button id="btn-mode-model" class="mode-btn">Model</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // =========================================================================
+    // 1. METADATA & STATE
+    // =========================================================================
+    const SCAN_DURATION = 10.8; // seconds for full 4-stage reveal
+
+    const CHECKLIST_STEPS = [
+      { label: 'Opening aerial scan', threshold: 0.08 },
+      { label: 'Measuring your roof', threshold: 0.38 },
+      { label: 'Shaping your home in 3D', threshold: 0.62 },
+      { label: 'Adding fine detail', threshold: 0.84 },
+      { label: 'Getting it ready', threshold: 0.99 },
+    ];
+
+    const ROOF_FACES = [
+      {
+        id: 'B',
+        name: 'South-facing main',
+        azimuth: 'S · 182°',
+        pitch: '26.6° · 6.0/12',
+        areaM2: 73.2,
+        sunPct: 98,
+        pinPos: new THREE.Vector3(1.55, 4.35, 2.25),
+        camPos: new THREE.Vector3(2.4, 10.6, 9.6),
+        camTarget: new THREE.Vector3(1.5, 3.2, 1.9),
+        overlay: { pos: [1.55, 4.08, 1.98], size: [5.4, 3.35], rot: [-Math.PI / 2 + 0.43, 0, 0] },
+      },
+      {
+        id: 'A',
+        name: 'North-facing main',
+        azimuth: 'N · 2°',
+        pitch: '26.6° · 6.0/12',
+        areaM2: 68.4,
+        sunPct: 65,
+        pinPos: new THREE.Vector3(1.55, 4.35, -1.65),
+        camPos: new THREE.Vector3(2.4, 10.8, -9.8),
+        camTarget: new THREE.Vector3(1.5, 3.2, -1.4),
+        overlay: { pos: [1.55, 4.08, -1.28], size: [5.4, 3.35], rot: [-Math.PI / 2 - 0.43, 0, 0] },
+      },
+      {
+        id: 'C',
+        name: 'West courtyard wing',
+        azimuth: 'W · 271°',
+        pitch: '22.0° · 4.8/12',
+        areaM2: 53.0,
+        sunPct: 79,
+        pinPos: new THREE.Vector3(-3.35, 3.75, -1.35),
+        camPos: new THREE.Vector3(-10.8, 10.4, -1.6),
+        camTarget: new THREE.Vector3(-3.2, 2.9, -1.3),
+        overlay: { pos: [-3.25, 3.44, -1.35], size: [3.2, 4.4], rot: [-Math.PI / 2, -0.35, 0] },
+      },
+    ];
+
+    const state = {
+      elapsed: 0,
+      progress: 0,
+      scanComplete: false,
+      lastPct: -1,
+      viewStyle: 'realistic',
+      cameraPreset: 'top',
+      selectedFaceId: null,
+      userInteracting: false,
+      camGoal: {
+        active: false,
+        pos: new THREE.Vector3(2.1, 22.8, 7.6),
+        target: new THREE.Vector3(0.4, 0.5, 0.2),
+      },
+    };
+
+    const revealUniforms = {
+      uRevealRadius: { value: -1.0 },
+      uRevealActive: { value: 1.0 },
+    };
+
+    // =========================================================================
+    // 2. RENDERER, SCENE, LIGHTING & CONTROLS
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#040507');
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(-15, 12, -14);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enabled = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI / 2.15;
+    controls.minDistance = 6.5;
+    controls.maxDistance = 42;
+    controls.addEventListener('start', () => {
+      state.userInteracting = true;
+      state.camGoal.active = false;
+    });
+
+    // Warm daylight rig
+    const hemiLight = new THREE.HemisphereLight('#d6e8ff', '#5d5548', 0.85);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight('#fff6e8', 2.0);
+    sunLight.position.set(16, 26, 12);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.left = -20;
+    sunLight.shadow.camera.right = 20;
+    sunLight.shadow.camera.top = 20;
+    sunLight.shadow.camera.bottom = -20;
+    sunLight.shadow.bias = -0.0004;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight('#9ec5ff', 0.45);
+    fillLight.position.set(-14, 10, -12);
+    scene.add(fillLight);
+
+    // =========================================================================
+    // 3. PROCEDURAL TEXTURES (NO EXTERNAL FILES NEEDED)
+    // =========================================================================
+    function makeRoofTileTexture() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#6b5140';
+      ctx.fillRect(0, 0, 512, 512);
+
+      const rows = 30, cols = 18;
+      const rh = 512 / rows, cw = 512 / cols;
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          const n = (Math.sin(r * 13.7 + col * 71.3) * 0.5 + 0.5) * 24 - 12;
+          ctx.fillStyle = `rgb(${114 + n}, ${86 + n * 0.82}, ${67 + n * 0.65})`;
+          ctx.fillRect(col * cw + 1, r * rh + 1, cw - 2, rh - 2);
+          // Barrel-tile highlight & overlap shadow
+          ctx.fillStyle = 'rgba(255,235,215,0.08)';
+          ctx.fillRect(col * cw + cw * 0.28, r * rh + 1, cw * 0.25, rh - 3);
+          ctx.fillStyle = 'rgba(20,12,8,0.34)';
+          ctx.fillRect(col * cw, (r + 1) * rh - 2.2, cw, 2.2);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeStuccoTexture() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ece6db';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 6000; i++) {
+        const x = Math.random() * 256;
+        const y = Math.random() * 256;
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.25)' : 'rgba(138,125,108,0.16)';
+        ctx.fillRect(x, y, 2, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makePoolTexture() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 256, 256);
+      g.addColorStop(0, '#139db0');
+      g.addColorStop(0.5, '#26cad4');
+      g.addColorStop(1, '#0e8599');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 24; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random() * 256, Math.random() * 256, 10 + Math.random() * 26, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeExistingSolarTexture() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#182436';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = 'rgba(180,205,235,0.38)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i <= 8; i++) {
+        ctx.beginPath(); ctx.moveTo(i * 32, 0); ctx.lineTo(i * 32, 256); ctx.stroke();
+      }
+      for (let j = 0; j <= 4; j++) {
+        ctx.beginPath(); ctx.moveTo(0, j * 64); ctx.lineTo(256, j * 64); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeAerialGroundTexture() {
+      const s = 1024;
+      const c = document.createElement('canvas');
+      c.width = c.height = s;
+      const ctx = c.getContext('2d');
+
+      // Base suburban grass/terrain
+      ctx.fillStyle = '#4e5d41';
+      ctx.fillRect(0, 0, s, s);
+      for (let i = 0; i < 22000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(98,118,74,0.34)' : 'rgba(48,58,40,0.34)';
+        ctx.fillRect(Math.random() * s, Math.random() * s, 4, 4);
+      }
+
+      // Neighboring yards & driveways
+      ctx.fillStyle = '#a9a59c';
+      ctx.fillRect(90, 105, 195, 160);
+      ctx.fillRect(765, 115, 190, 165);
+      ctx.fillRect(105, 765, 225, 165);
+      ctx.fillRect(775, 420, 180, 195);
+
+      // Flat aerial neighbor roofs
+      const drawNeighborRoof = (x, y, w, h) => {
+        ctx.fillStyle = 'rgba(15,18,15,0.35)';
+        ctx.fillRect(x + 12, y + 12, w, h);
+        ctx.fillStyle = '#756050';
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = '#5c4b3f';
+        ctx.fillRect(x, y + h / 2, w, h / 2);
+      };
+      drawNeighborRoof(110, 125, 145, 115);
+      drawNeighborRoof(785, 135, 145, 115);
+      drawNeighborRoof(790, 445, 140, 130);
+      drawNeighborRoof(130, 785, 165, 115);
+
+      // Curved suburban street + sidewalks (matches oblique/top-down framing of video)
+      ctx.strokeStyle = '#cbc7be';
+      ctx.lineWidth = 80;
+      ctx.beginPath();
+      ctx.moveTo(0, 720);
+      ctx.lineTo(635, 720);
+      ctx.quadraticCurveTo(725, 720, 725, 625);
+      ctx.lineTo(725, 0);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#474b52';
+      ctx.lineWidth = 58;
+      ctx.beginPath();
+      ctx.moveTo(0, 720);
+      ctx.lineTo(635, 720);
+      ctx.quadraticCurveTo(725, 720, 725, 625);
+      ctx.lineTo(725, 0);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(230,224,200,0.32)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([14, 16]);
+      ctx.beginPath();
+      ctx.moveTo(0, 720);
+      ctx.lineTo(635, 720);
+      ctx.quadraticCurveTo(725, 720, 725, 625);
+      ctx.lineTo(725, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Concrete driveway apron connecting hero lot to street
+      ctx.fillStyle = '#bfbbae';
+      ctx.fillRect(545, 600, 96, 95);
+      ctx.fillRect(365, 365, 290, 275);
+
+      // Street & yard trees with directional baked shadows
+      const trees = [
+        [670, 210, 26], [670, 390, 28], [670, 565, 24],
+        [240, 655, 28], [395, 665, 22], [285, 310, 30],
+        [315, 485, 22], [790, 345, 26], [800, 645, 26],
+        [445, 210, 28], [585, 220, 24], [180, 420, 28],
+      ];
+      for (const [tx, ty, tr] of trees) {
+        ctx.fillStyle = 'rgba(15,20,16,0.44)';
+        ctx.beginPath();
+        ctx.ellipse(tx + 15, ty + 13, tr * 1.05, tr * 0.9, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        const cg = ctx.createRadialGradient(tx - tr * 0.25, ty - tr * 0.25, 2, tx, ty, tr);
+        cg.addColorStop(0, '#608044');
+        cg.addColorStop(0.65, '#3b562a');
+        cg.addColorStop(1, '#25381b');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(tx, ty, tr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Soft outer vignette into dark viewport
+      const vig = ctx.createRadialGradient(s / 2, s / 2, s * 0.31, s / 2, s / 2, s * 0.5);
+      vig.addColorStop(0, 'rgba(4,5,7,0)');
+      vig.addColorStop(0.78, 'rgba(4,5,7,0.55)');
+      vig.addColorStop(1, 'rgba(4,5,7,1)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, s, s);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    // =========================================================================
+    // 4. RADIAL REVEAL SHADER PATCHER (FOR STAGE 4 WIPE)
+    // =========================================================================
+    function applyRadialReveal(root) {
+      const patched = new Set();
+      root.traverse((obj) => {
+        if (!obj.isMesh) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const mat of mats) {
+          if (!mat || patched.has(mat)) continue;
+          patched.add(mat);
+          mat.customProgramCacheKey = () => 'radial-reveal-v1';
+          mat.onBeforeCompile = (shader) => {
+            shader.uniforms.uRevealRadius = revealUniforms.uRevealRadius;
+            shader.uniforms.uRevealActive = revealUniforms.uRevealActive;
+
+            shader.vertexShader = shader.vertexShader
+              .replace(
+                '#include <common>',
+                `#include <common>
+                varying vec3 vRevealWorldPos;`
+              )
+              .replace(
+                '#include <project_vertex>',
+                `#include <project_vertex>
+                vRevealWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`
+              );
+
+            shader.fragmentShader = shader.fragmentShader
+              .replace(
+                '#include <common>',
+                `#include <common>
+                uniform float uRevealRadius;
+                uniform float uRevealActive;
+                varying vec3 vRevealWorldPos;`
+              )
+              .replace(
+                '#include <dithering_fragment>',
+                `if (uRevealActive > 0.5) {
+                  float rDist = length(vRevealWorldPos.xz);
+                  if (rDist > uRevealRadius) discard;
+                  float edgeBand = 1.0 - smoothstep(0.0, 1.25, uRevealRadius - rDist);
+                  gl_FragColor.rgb += vec3(0.84, 0.92, 1.0) * edgeBand * 0.45;
+                }
+                #include <dithering_fragment>`
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. BUILD SIMULATED 3D LUXURY SUBURBAN HOUSE
+    // =========================================================================
+    function buildSimulatedHouse() {
+      const group = new THREE.Group();
+
+      const stuccoMat = new THREE.MeshStandardMaterial({ map: makeStuccoTexture(), roughness: 0.88 });
+      const trimMat = new THREE.MeshStandardMaterial({ color: '#d8d0c3', roughness: 0.85 });
+      const roofMat = new THREE.MeshStandardMaterial({ map: makeRoofTileTexture(), roughness: 0.78 });
+      const ridgeMat = new THREE.MeshStandardMaterial({ color: '#513c2f', roughness: 0.82 });
+      const concreteMat = new THREE.MeshStandardMaterial({ color: '#cbc6bb', roughness: 0.92 });
+      const patioMat = new THREE.MeshStandardMaterial({ color: '#d9d2c5', roughness: 0.86 });
+      const lawnMat = new THREE.MeshStandardMaterial({ color: '#53733c', roughness: 0.96 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: '#1b2733', roughness: 0.16, metalness: 0.55 });
+      const woodMat = new THREE.MeshStandardMaterial({ color: '#5b4031', roughness: 0.78 });
+      const poolMat = new THREE.MeshStandardMaterial({ map: makePoolTexture(), roughness: 0.12, metalness: 0.08 });
+      const existingSolarMat = new THREE.MeshStandardMaterial({ map: makeExistingSolarTexture(), roughness: 0.25, metalness: 0.45 });
+      const treeMatA = new THREE.MeshStandardMaterial({ color: '#426430', roughness: 0.92 });
+      const treeMatB = new THREE.MeshStandardMaterial({ color: '#335224', roughness: 0.92 });
+
+      const addBox = (w, h, d, x, y, z, mat, rx = 0, ry = 0, rz = 0) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z);
+        m.rotation.set(rx, ry, rz);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        group.add(m);
+        return m;
+      };
+
+      // Property plinth, concrete driveway & landscaped lawns
+      addBox(13.8, 0.26, 11.8, -0.1, 0.13, -0.2, concreteMat);
+      addBox(5.9, 0.30, 3.4, -3.5, 0.15, 3.6, lawnMat);
+      addBox(2.5, 0.30, 7.6, -5.65, 0.15, -1.5, lawnMat);
+      addBox(3.4, 0.28, 3.2, 4.4, 0.14, -4.1, lawnMat);
+
+      // Courtyard stucco retaining walls + cap trim
+      addBox(13.8, 0.78, 0.28, -0.1, 0.46, 5.55, stuccoMat);
+      addBox(13.9, 0.10, 0.36, -0.1, 0.88, 5.55, trimMat);
+      addBox(0.28, 0.78, 11.8, 6.66, 0.46, -0.2, stuccoMat);
+      addBox(0.36, 0.10, 11.9, 6.66, 0.88, -0.2, trimMat);
+      addBox(0.28, 0.72, 11.8, -6.86, 0.42, -0.2, stuccoMat);
+
+      // Backyard turquoise swimming pool + travertine deck + step shelf
+      addBox(5.6, 0.32, 3.8, -2.1, 0.17, -4.1, patioMat);
+      addBox(4.3, 0.36, 2.55, -2.15, 0.20, -4.15, trimMat);
+      addBox(3.9, 0.38, 2.15, -2.15, 0.21, -4.15, poolMat);
+
+      // Main 2-story East Residence Mass (under Roof Faces A & B)
+      addBox(5.8, 3.35, 6.6, 1.55, 1.85, 0.35, stuccoMat);
+      // Story trim cornice band
+      addBox(5.96, 0.14, 6.76, 1.55, 1.92, 0.35, trimMat);
+      // Recessed front windows & balcony doors
+      addBox(1.85, 1.05, 0.12, 0.35, 2.55, 3.64, glassMat);
+      addBox(1.85, 1.05, 0.12, 2.75, 2.55, 3.64, glassMat);
+      addBox(1.4, 1.55, 0.12, 2.75, 1.02, 3.64, glassMat);
+      // Rear patio sliders facing pool
+      addBox(2.4, 1.45, 0.12, 1.55, 1.02, -2.94, glassMat);
+      addBox(1.8, 0.95, 0.12, 1.55, 2.55, -2.94, glassMat);
+
+      // Garage & Front Entry Wing (South-West)
+      addBox(3.6, 2.35, 2.8, -1.75, 1.35, 2.05, stuccoMat);
+      addBox(3.75, 0.16, 2.95, -1.75, 2.56, 2.05, trimMat);
+      addBox(2.55, 1.42, 0.12, -1.75, 0.98, 3.44, woodMat);
+      // Entry porch overhang
+      addBox(1.8, 0.16, 1.3, 0.35, 1.95, 4.1, woodMat);
+
+      // West Courtyard 2-Story Wing (under Roof Face C)
+      addBox(3.5, 2.85, 4.8, -3.25, 1.58, -1.35, stuccoMat);
+      addBox(3.62, 0.12, 4.92, -3.25, 1.78, -1.35, trimMat);
+      addBox(0.12, 1.05, 1.9, -4.98, 2.25, -1.35, glassMat);
+
+      // Central Stepped Connector Bay (with existing solar panels like the video)
+      addBox(2.1, 3.55, 3.8, -1.0, 1.95, -1.25, stuccoMat);
+      addBox(1.75, 0.08, 1.25, -1.0, 3.77, -0.35, existingSolarMat, 0.12, 0, 0);
+      addBox(1.75, 0.08, 1.25, -1.0, 3.77, -1.95, existingSolarMat, 0.12, 0, 0);
+
+      // Main Gable Clay-Tile Roof (South Face B & North Face A)
+      const pitch = 0.43;
+      const slopeLen = 3.75;
+      const halfSpan = Math.cos(pitch) * (slopeLen / 2);
+      const midY = 3.45 + Math.sin(pitch) * (slopeLen / 2);
+
+      // South Slope (Face B)
+      addBox(6.15, 0.20, slopeLen, 1.55, midY, 0.35 + halfSpan, roofMat, pitch, 0, 0);
+      // North Slope (Face A)
+      addBox(6.15, 0.20, slopeLen, 1.55, midY, 0.35 - halfSpan, roofMat, -pitch, 0, 0);
+      // Ridge Cap Beam
+      addBox(6.22, 0.22, 0.24, 1.55, 3.45 + Math.sin(pitch) * slopeLen + 0.04, 0.35, ridgeMat);
+
+      // Gable Triangular End Walls (East & West)
+      const gableShape = new THREE.Shape();
+      gableShape.moveTo(-3.3, 0);
+      gableShape.lineTo(3.3, 0);
+      gableShape.lineTo(0, 1.56);
+      gableShape.closePath();
+      const gableGeom = new THREE.ExtrudeGeometry(gableShape, { depth: 5.76, bevelEnabled: false });
+      gableGeom.rotateY(Math.PI / 2);
+      const gableMesh = new THREE.Mesh(gableGeom, stuccoMat);
+      gableMesh.position.set(1.55 - 2.88, 3.48, 0.35);
+      gableMesh.castShadow = true;
+      gableMesh.receiveShadow = true;
+      group.add(gableMesh);
+
+      // Front South Dormer Accent (adds rich silhouette & casts real shadows on roof)
+      addBox(1.45, 1.1, 1.55, 0.0, 4.0, 2.35, stuccoMat);
+      addBox(0.95, 0.14, 1.65, -0.40, 4.64, 2.35, roofMat, 0, 0, 0.38);
+      addBox(0.95, 0.14, 1.65, 0.40, 4.64, 2.35, roofMat, 0, 0, -0.38);
+
+      // West Wing Clay-Tile Roof (Face C)
+      addBox(3.9, 0.20, 5.2, -3.25, 3.30, -1.35, roofMat, 0, 0, 0.35);
+      // Chimney Stack
+      addBox(0.68, 1.5, 0.68, 3.7, 4.75, -0.55, stuccoMat);
+      addBox(0.78, 0.12, 0.78, 3.7, 5.52, -0.55, ridgeMat);
+
+      // Organic Courtyard Trees & Shrubs
+      const addTree = (x, z, scale, mat) => {
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * scale, 0.18 * scale, 1.1 * scale, 7), woodMat);
+        trunk.position.set(x, 0.65 * scale, z);
+        trunk.castShadow = true;
+        group.add(trunk);
+
+        const offsets = [[0, 1.45, 0, 0.95], [0.42, 1.22, 0.28, 0.68], [-0.38, 1.28, -0.25, 0.72]];
+        for (const [ox, oy, oz, r] of offsets) {
+          const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(r * scale, 2), mat);
+          leaf.position.set(x + ox * scale, oy * scale, z + oz * scale);
+          leaf.castShadow = true;
+          leaf.receiveShadow = true;
+          group.add(leaf);
+        }
+      };
+
+      addTree(-5.5, -4.3, 1.2, treeMatA);
+      addTree(-5.7, 0.9, 0.95, treeMatB);
+      addTree(5.2, -4.1, 1.1, treeMatA);
+      addTree(5.3, 3.9, 0.85, treeMatB);
+      addTree(-5.1, 4.2, 0.75, treeMatA);
+
+      return group;
+    }
+
+    // =========================================================================
+    // 6. AREA-WEIGHTED POINT CLOUD SAMPLER (WITH TRUE TEXTURE RGB LOOKUP)
+    // =========================================================================
+    function extractTexLookup(tex) {
+      if (!tex || !tex.image) return null;
+      const img = tex.image;
+      const w = Math.min(img.width, 512);
+      const h = Math.min(img.height, 512);
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      return { data: ctx.getImageData(0, 0, w, h).data, w, h, flipY: tex.flipY };
+    }
+
+    function sampleHousePointCloud(root, totalPoints = 72000) {
+      root.updateMatrixWorld(true);
+      const entries = [];
+      let grandArea = 0;
+
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+      const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), cr = new THREE.Vector3();
+
+      root.traverse((obj) => {
+        if (!obj.isMesh || !obj.geometry) return;
+        const pos = obj.geometry.getAttribute('position');
+        if (!pos) return;
+        const idx = obj.geometry.getIndex();
+        const uv = obj.geometry.getAttribute('uv') || null;
+        const triCount = idx ? Math.floor(idx.count / 3) : Math.floor(pos.count / 3);
+        if (triCount <= 0) return;
+
+        const cdf = new Float32Array(triCount);
+        let sum = 0;
+        for (let t = 0; t < triCount; t++) {
+          const i0 = idx ? idx.getX(t * 3) : t * 3;
+          const i1 = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
+          const i2 = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+          vA.fromBufferAttribute(pos, i0).applyMatrix4(obj.matrixWorld);
+          vB.fromBufferAttribute(pos, i1).applyMatrix4(obj.matrixWorld);
+          vC.fromBufferAttribute(pos, i2).applyMatrix4(obj.matrixWorld);
+          e1.subVectors(vB, vA); e2.subVectors(vC, vA); cr.crossVectors(e1, e2);
+          sum += 0.5 * cr.length();
+          cdf[t] = sum;
+        }
+        if (sum <= 1e-6) return;
+
+        const mat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+        entries.push({
+          mesh: obj, pos, uv, idx, cdf, sum,
+          tex: extractTexLookup(mat?.map),
+          fallback: (mat?.color ? mat.color.clone() : new THREE.Color('#ddd')).convertLinearToSRGB(),
+        });
+        grandArea += sum;
+      });
+
+      const positions = new Float32Array(totalPoints * 3);
+      const colors = new Float32Array(totalPoints * 3);
+      const randoms = new Float32Array(totalPoints * 3);
+      const uvA = new THREE.Vector2(), uvB = new THREE.Vector2(), uvC = new THREE.Vector2();
+      const out = new THREE.Vector3();
+
+      let wIdx = 0;
+      let maxRadius = 1.0;
+
+      const findTri = (cdf, target) => {
+        let lo = 0, hi = cdf.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi) >>> 1;
+          if (cdf[mid] < target) lo = mid + 1; else hi = mid;
+        }
+        return lo;
+      };
+
+      for (let e = 0; e < entries.length; e++) {
+        const entry = entries[e];
+        const quota = e === entries.length - 1
+          ? totalPoints - wIdx
+          : Math.max(1, Math.round((entry.sum / grandArea) * totalPoints));
+
+        for (let k = 0; k < quota && wIdx < totalPoints; k++) {
+          const t = findTri(entry.cdf, Math.random() * entry.sum);
+          const i0 = entry.idx ? entry.idx.getX(t * 3) : t * 3;
+          const i1 = entry.idx ? entry.idx.getX(t * 3 + 1) : t * 3 + 1;
+          const i2 = entry.idx ? entry.idx.getX(t * 3 + 2) : t * 3 + 2;
+
+          let r1 = Math.random(), r2 = Math.random();
+          if (r1 + r2 > 1) { r1 = 1 - r1; r2 = 1 - r2; }
+          const r0 = 1 - r1 - r2;
+
+          vA.fromBufferAttribute(entry.pos, i0);
+          vB.fromBufferAttribute(entry.pos, i1);
+          vC.fromBufferAttribute(entry.pos, i2);
+          out.set(
+            vA.x * r0 + vB.x * r1 + vC.x * r2,
+            vA.y * r0 + vB.y * r1 + vC.y * r2,
+            vA.z * r0 + vB.z * r1 + vC.z * r2
+          ).applyMatrix4(entry.mesh.matrixWorld);
+
+          positions[wIdx * 3] = out.x;
+          positions[wIdx * 3 + 1] = out.y;
+          positions[wIdx * 3 + 2] = out.z;
+          maxRadius = Math.max(maxRadius, Math.hypot(out.x, out.z));
+
+          let r = entry.fallback.r, g = entry.fallback.g, b = entry.fallback.b;
+          if (entry.tex && entry.uv) {
+            uvA.fromBufferAttribute(entry.uv, i0);
+            uvB.fromBufferAttribute(entry.uv, i1);
+            uvC.fromBufferAttribute(entry.uv, i2);
+            const u = ((uvA.x * r0 + uvB.x * r1 + uvC.x * r2) % 1 + 1) % 1;
+            const vr = ((uvA.y * r0 + uvB.y * r1 + uvC.y * r2) % 1 + 1) % 1;
+            const v = entry.tex.flipY ? 1 - vr : vr;
+            const px = Math.min(entry.tex.w - 1, Math.floor(u * entry.tex.w));
+            const py = Math.min(entry.tex.h - 1, Math.floor(v * entry.tex.h));
+            const off = (py * entry.tex.w + px) * 4;
+            r = entry.tex.data[off] / 255;
+            g = entry.tex.data[off + 1] / 255;
+            b = entry.tex.data[off + 2] / 255;
+          }
+
+          colors[wIdx * 3] = r;
+          colors[wIdx * 3 + 1] = g;
+          colors[wIdx * 3 + 2] = b;
+
+          randoms[wIdx * 3] = Math.random();
+          randoms[wIdx * 3 + 1] = Math.random();
+          randoms[wIdx * 3 + 2] = Math.random();
+          wIdx++;
+        }
+      }
+
+      return { positions, colors, randoms, maxRadius };
+    }
+
+    // =========================================================================
+    // 7. ASSEMBLE SCENE OBJECTS & CUSTOM POINT SHADERS
+    // =========================================================================
+    const solidGroup = new THREE.Group();
+    solidGroup.visible = false;
+    scene.add(solidGroup);
+
+    // Flat aerial satellite ground plane
+    const groundMat = new THREE.MeshStandardMaterial({
+      map: makeAerialGroundTexture(),
+      roughness: 0.96,
+      metalness: 0.0,
+    });
+    const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(78, 78), groundMat);
+    groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.position.y = -0.02;
+    groundMesh.receiveShadow = true;
+    applyRadialReveal(groundMesh);
+    solidGroup.add(groundMesh);
+
+    // Simulated 3D House + save original materials for Realistic/Model toggle
+    const houseGroup = buildSimulatedHouse();
+    const originalMats = new Map();
+    houseGroup.traverse((o) => {
+      if (o.isMesh) originalMats.set(o, o.material);
+    });
+    const clayMat = new THREE.MeshStandardMaterial({ color: '#dce0e6', roughness: 0.88, metalness: 0.04 });
+
+    // Sample RGB point cloud BEFORE patching shaders
+    const cloudData = sampleHousePointCloud(houseGroup, 72000);
+    applyRadialReveal(houseGroup);
+    applyRadialReveal(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), clayMat)); // patch clayMat too
+    solidGroup.add(houseGroup);
+
+    // Roof highlight overlays (for interactive Face A, B, C selection)
+    const faceOverlayMap = new Map();
+    for (const face of ROOF_FACES) {
+      const planeMat = new THREE.MeshBasicMaterial({
+        color: '#f59e0b',
+        transparent: true,
+        opacity: 0.36,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(...face.overlay.size), planeMat);
+      mesh.position.set(...face.overlay.pos);
+      mesh.rotation.set(...face.overlay.rot);
+      mesh.visible = false;
+      solidGroup.add(mesh);
+      faceOverlayMap.set(face.id, mesh);
+    }
+
+    // --- SHADER 1: Stage 1–3 Concentric Radar Dot Dome ---
+    const domePositions = [];
+    const domeRadii = [];
+    const rings = 58, maxDomeR = 35;
+    for (let rIdx = 1; rIdx <= rings; rIdx++) {
+      const r = (rIdx / rings) * maxDomeR;
+      const countInRing = Math.max(12, Math.floor((2 * Math.PI * r) / 0.68));
+      const y = -0.0072 * r * r + 0.15;
+      for (let i = 0; i < countInRing; i++) {
+        const theta = (i / countInRing) * Math.PI * 2;
+        domePositions.push(Math.cos(theta) * r, y, Math.sin(theta) * r);
+        domeRadii.push(r);
+      }
+    }
+    const domeGeom = new THREE.BufferGeometry();
+    domeGeom.setAttribute('position', new THREE.Float32BufferAttribute(domePositions, 3));
+    domeGeom.setAttribute('aRadius', new THREE.Float32BufferAttribute(domeRadii, 1));
+
+    const domeMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uOpacity: { value: 1 },
+        uPixelRatio: { value: renderer.getPixelRatio() },
+        uRevealRadius: revealUniforms.uRevealRadius,
+        uRevealActive: revealUniforms.uRevealActive,
+      },
+      vertexShader: `
+        attribute float aRadius;
+        uniform float uTime;
+        uniform float uOpacity;
+        uniform float uPixelRatio;
+        uniform float uRevealRadius;
+        uniform float uRevealActive;
+        varying float vAlpha;
+
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+
+          float normR = aRadius / 35.0;
+          float w1 = fract(uTime * 0.34);
+          float w2 = fract(uTime * 0.34 + 0.5);
+          float p1 = exp(-pow((normR - w1) * 14.0, 2.0)) * (1.0 - w1 * 0.55);
+          float p2 = exp(-pow((normR - w2) * 14.0, 2.0)) * (1.0 - w2 * 0.55);
+          float pulse = max(p1, p2);
+
+          float edgeFade = 1.0 - smoothstep(18.0, 35.0, aRadius);
+          float alpha = (0.22 + pulse * 0.78) * edgeFade * uOpacity;
+          if (uRevealActive > 0.5 && aRadius < uRevealRadius) alpha = 0.0;
+
+          vAlpha = alpha;
+          gl_PointSize = clamp((2.1 + pulse * 1.65) * uPixelRatio * (22.0 / max(-mv.z, 1.0)), 1.0, 6.5);
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        void main() {
+          if (vAlpha <= 0.005) discard;
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          gl_FragColor = vec4(vec3(0.95, 0.97, 1.0), smoothstep(0.5, 0.14, d) * vAlpha);
+        }
+      `,
+    });
+    const radarDome = new THREE.Points(domeGeom, domeMat);
+    radarDome.frustumCulled = false;
+    scene.add(radarDome);
+
+    // --- SHADER 2: Stage 2–4 Sampled 3D House Point Cloud ---
+    const houseCloudGeom = new THREE.BufferGeometry();
+    houseCloudGeom.setAttribute('position', new THREE.BufferAttribute(cloudData.positions, 3));
+    houseCloudGeom.setAttribute('aColor', new THREE.BufferAttribute(cloudData.colors, 3));
+    houseCloudGeom.setAttribute('aRand', new THREE.BufferAttribute(cloudData.randoms, 3));
+
+    const houseCloudMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: true,
+      uniforms: {
+        uBuild: { value: 0 },
+        uColorMix: { value: 0 },
+        uMaxRadius: { value: cloudData.maxRadius },
+        uPixelRatio: { value: renderer.getPixelRatio() },
+        uRevealRadius: revealUniforms.uRevealRadius,
+        uRevealActive: revealUniforms.uRevealActive,
+      },
+      vertexShader: `
+        attribute vec3 aColor;
+        attribute vec3 aRand;
+        uniform float uBuild;
+        uniform float uColorMix;
+        uniform float uMaxRadius;
+        uniform float uPixelRatio;
+        uniform float uRevealRadius;
+        uniform float uRevealActive;
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float dist = length(position.xz);
+          float normR = clamp(dist / max(uMaxRadius, 0.001), 0.0, 1.0);
+
+          // Stage 2: Staggered eruption from dense center disc -> full 3D house geometry
+          float delay = normR * 0.42 + aRand.x * 0.18;
+          float localT = clamp((uBuild - delay) / 0.40, 0.0, 1.0);
+          float ease = 1.0 - pow(1.0 - localT, 3.0);
+
+          vec3 pos = position;
+          pos.xz = mix(position.xz * 0.22, position.xz, ease);
+          pos.y = position.y * ease + sin(ease * 3.1415926) * (0.28 * aRand.y);
+
+          // Stage 3: White dots -> RGB textured point cloud
+          float colorWave = clamp(uColorMix * 1.45 - normR * 0.30 - aRand.z * 0.18, 0.0, 1.0);
+          vec3 col = mix(vec3(0.95, 0.97, 1.0), aColor, smoothstep(0.0, 1.0, colorWave));
+
+          float alpha = smoothstep(0.0, 0.18, localT);
+          float sizeBoost = 0.0;
+
+          // Stage 4: Dissolve inside solid radial reveal + sparkle brightly at the leading ring
+          if (uRevealActive > 0.5 && uRevealRadius > 0.01) {
+            float ringSpark = exp(-pow((dist - uRevealRadius) / 0.85, 2.0));
+            col = mix(col, vec3(1.0), ringSpark * 0.95);
+            pos.y += ringSpark * 0.24 * aRand.y;
+            sizeBoost = ringSpark * 2.0;
+            if (dist < uRevealRadius - 0.35) alpha = 0.0;
+          }
+
+          vColor = col;
+          vAlpha = alpha;
+
+          vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float baseSize = mix(2.2, 3.35, colorWave) + sizeBoost;
+          gl_PointSize = clamp(baseSize * uPixelRatio * (21.5 / max(-mv.z, 1.0)), 1.1, 8.5);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          if (vAlpha <= 0.01) discard;
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          gl_FragColor = vec4(vColor, smoothstep(0.5, 0.16, d) * vAlpha);
+        }
+      `,
+    });
+    const houseCloud = new THREE.Points(houseCloudGeom, houseCloudMat);
+    houseCloud.frustumCulled = false;
+    scene.add(houseCloud);
+
+    // --- SHADER 3: Stage 4 Ground Wavefront Halo Ring ---
+    const ringCount = 15000;
+    const ringPos = new Float32Array(ringCount * 3);
+    const ringRand = new Float32Array(ringCount);
+    for (let i = 0; i < ringCount; i++) {
+      const r = 3.5 + Math.sqrt(Math.random()) * 33.5;
+      const th = Math.random() * Math.PI * 2;
+      ringPos[i * 3] = Math.cos(th) * r;
+      ringPos[i * 3 + 1] = 0.08 + Math.random() * 0.25;
+      ringPos[i * 3 + 2] = Math.sin(th) * r;
+      ringRand[i] = Math.random();
+    }
+    const ringGeom = new THREE.BufferGeometry();
+    ringGeom.setAttribute('position', new THREE.BufferAttribute(ringPos, 3));
+    ringGeom.setAttribute('aRand', new THREE.BufferAttribute(ringRand, 1));
+
+    const ringMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uRevealRadius: revealUniforms.uRevealRadius,
+        uRevealActive: revealUniforms.uRevealActive,
+        uPixelRatio: { value: renderer.getPixelRatio() },
+      },
+      vertexShader: `
+        attribute float aRand;
+        uniform float uRevealRadius;
+        uniform float uRevealActive;
+        uniform float uPixelRatio;
+        varying float vAlpha;
+        void main() {
+          float r = length(position.xz);
+          float band = exp(-pow((r - uRevealRadius) / (1.55 + aRand * 1.15), 2.0));
+          float ringOn = step(0.5, uRevealActive) * step(1.5, uRevealRadius);
+          float fadeOut = 1.0 - smoothstep(26.0, 38.0, uRevealRadius);
+          vAlpha = band * ringOn * fadeOut * (0.45 + 0.55 * aRand);
+
+          vec3 pos = position;
+          pos.y += band * 0.35 * aRand;
+          vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = clamp((2.6 + band * 2.2) * uPixelRatio * (22.0 / max(-mv.z, 1.0)), 1.0, 7.5);
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        void main() {
+          if (vAlpha <= 0.01) discard;
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          gl_FragColor = vec4(vec3(0.96, 0.98, 1.0), smoothstep(0.5, 0.1, d) * vAlpha);
+        }
+      `,
+    });
+    const wavefrontRing = new THREE.Points(ringGeom, ringMat);
+    wavefrontRing.frustumCulled = false;
+    scene.add(wavefrontRing);
+
+    // =========================================================================
+    // 8. DOM HUD WIRING
+    // =========================================================================
+    const elCenterPill = document.getElementById('center-pill');
+    const elCenterPct = document.getElementById('center-pct');
+    const elProgressCard = document.getElementById('progress-card');
+    const elCardPct = document.getElementById('card-pct');
+    const elProgressFill = document.getElementById('progress-fill');
+    const elChecklist = document.getElementById('checklist');
+    const elInfoDrawer = document.getElementById('info-drawer');
+    const elModePill = document.getElementById('mode-pill');
+    const elFaceList = document.getElementById('face-list');
+    const elRoofPins = document.getElementById('roof-pins');
+    const btnCamToggle = document.getElementById('btn-cam-toggle');
+    const btnClearFace = document.getElementById('btn-clear-face');
+    const btnModeRealistic = document.getElementById('btn-mode-realistic');
+    const btnModeModel = document.getElementById('btn-mode-model');
+
+    // Populate checklist items
+    const checkEls = CHECKLIST_STEPS.map((step) => {
+      const li = document.createElement('li');
+      li.className = 'check-item';
+      li.innerHTML = `<span class="check-dot"></span><span>${step.label}</span>`;
+      elChecklist.appendChild(li);
+      return li;
+    });
+
+    const checkSvg = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+
+    // Populate Roof Faces sidebar cards + floating 3D pins
+    const faceCardEls = new Map();
+    const facePinEls = new Map();
+
+    for (const face of ROOF_FACES) {
+      const btn = document.createElement('button');
+      btn.className = 'face-card';
+      btn.innerHTML = `
+        <div class="face-row">
+          <div class="face-left">
+            <span class="face-badge">${face.id}</span>
+            <div>
+              <div class="face-name">${face.name}</div>
+              <div class="face-meta">${face.azimuth} · ${face.areaM2} m²</div>
+            </div>
+          </div>
+          <div class="face-sun">☀ ${face.sunPct}%</div>
+        </div>
+        <div class="face-details">
+          <div><div class="detail-k">Pitch</div><div class="detail-v">${face.pitch}</div></div>
+          <div><div class="detail-k">Orientation</div><div class="detail-v">${face.azimuth}</div></div>
+        </div>
+      `;
+      btn.addEventListener('click', () => selectFace(state.selectedFaceId === face.id ? null : face.id));
+      elFaceList.appendChild(btn);
+      faceCardEls.set(face.id, btn);
+
+      const pin = document.createElement('button');
+      pin.className = 'roof-pin';
+      pin.textContent = face.id;
+      pin.addEventListener('click', () => selectFace(state.selectedFaceId === face.id ? null : face.id));
+      elRoofPins.appendChild(pin);
+      facePinEls.set(face.id, pin);
+    }
+
+    function selectFace(faceId) {
+      state.selectedFaceId = faceId;
+      state.userInteracting = false;
+      btnClearFace.style.display = faceId ? 'inline' : 'none';
+
+      for (const face of ROOF_FACES) {
+        const active = face.id === faceId;
+        faceCardEls.get(face.id).classList.toggle('active', active);
+        facePinEls.get(face.id).classList.toggle('active', active);
+        faceOverlayMap.get(face.id).visible = active;
+      }
+
+      if (faceId) {
+        const face = ROOF_FACES.find((f) => f.id === faceId);
+        state.camGoal.pos.copy(face.camPos);
+        state.camGoal.target.copy(face.camTarget);
+        state.camGoal.active = true;
+      } else {
+        flyToPreset(state.cameraPreset);
+      }
+    }
+
+    function flyToPreset(preset) {
+      state.cameraPreset = preset;
+      state.userInteracting = false;
+      if (preset === 'top') {
+        state.camGoal.pos.set(2.1, 22.8, 7.6);
+        state.camGoal.target.set(0.4, 0.5, 0.2);
+      } else {
+        state.camGoal.pos.set(13.0, 11.8, 15.6);
+        state.camGoal.target.set(0, 1.4, 0);
+      }
+      state.camGoal.active = true;
+    }
+
+    function setViewStyle(style) {
+      state.viewStyle = style;
+      btnModeRealistic.classList.toggle('active', style === 'realistic');
+      btnModeModel.classList.toggle('active', style === 'model');
+      originalMats.forEach((origMat, mesh) => {
+        mesh.material = style === 'realistic' ? origMat : clayMat;
+      });
+    }
+
+    function resetScan() {
+      state.elapsed = 0;
+      state.progress = 0;
+      state.scanComplete = false;
+      state.lastPct = -1;
+      state.selectedFaceId = null;
+      state.cameraPreset = 'top';
+      state.userInteracting = false;
+      state.camGoal.active = false;
+
+      controls.enabled = false;
+      btnCamToggle.disabled = true;
+      revealUniforms.uRevealRadius.value = -1.0;
+      revealUniforms.uRevealActive.value = 1.0;
+      solidGroup.visible = false;
+      radarDome.visible = true;
+      houseCloud.visible = true;
+      wavefrontRing.visible = true;
+
+      for (const face of ROOF_FACES) {
+        faceCardEls.get(face.id).classList.remove('active');
+        facePinEls.get(face.id).classList.remove('active', 'visible');
+        faceOverlayMap.get(face.id).visible = false;
+      }
+      btnClearFace.style.display = 'none';
+
+      elCenterPill.classList.remove('hidden');
+      elProgressCard.classList.remove('done');
+      elInfoDrawer.classList.remove('visible');
+      elModePill.classList.remove('visible');
+      updateScanUi(0);
+    }
+
+    function updateScanUi(p) {
+      const pct = Math.round(p * 100);
+      elCardPct.textContent = `${pct}%`;
+      elCenterPct.textContent = `${pct}%`;
+      elProgressFill.style.width = `${pct}%`;
+
+      elCenterPill.classList.toggle('hidden', p >= 0.38);
+
+      CHECKLIST_STEPS.forEach((step, idx) => {
+        const li = checkEls[idx];
+        const dot = li.querySelector('.check-dot');
+        const done = p >= step.threshold;
+        const prev = idx === 0 ? 0 : CHECKLIST_STEPS[idx - 1].threshold;
+        const active = !done && p >= prev;
+
+        li.classList.toggle('done', done);
+        li.classList.toggle('active', active);
+        dot.innerHTML = done ? checkSvg : '';
+      });
+    }
+
+    // Button listeners
+    document.getElementById('btn-replay-rail').addEventListener('click', resetScan);
+    document.getElementById('btn-replay-drawer').addEventListener('click', resetScan);
+    btnClearFace.addEventListener('click', () => selectFace(null));
+    btnCamToggle.addEventListener('click', () => {
+      selectFace(null);
+      flyToPreset(state.cameraPreset === 'top' ? 'oblique' : 'top');
+    });
+    btnModeRealistic.addEventListener('click', () => setViewStyle('realistic'));
+    btnModeModel.addEventListener('click', () => setViewStyle('model'));
+
+    // =========================================================================
+    // 9. MAIN ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    const projVec = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = Math.min(clock.getDelta(), 0.05);
+      const totalTime = clock.elapsedTime;
+
+      domeMat.uniforms.uTime.value = totalTime;
+
+      if (!state.scanComplete) {
+        state.elapsed += delta;
+        const p = Math.min(state.elapsed / SCAN_DURATION, 1);
+        state.progress = p;
+
+        // Dome opacity across stages
+        if (p < 0.38) {
+          domeMat.uniforms.uOpacity.value = 1.0;
+        } else if (p < 0.84) {
+          domeMat.uniforms.uOpacity.value = THREE.MathUtils.lerp(1.0, 0.48, (p - 0.38) / 0.46);
+        } else {
+          domeMat.uniforms.uOpacity.value = Math.max(0, 0.48 * (1 - (p - 0.84) / 0.16));
+        }
+
+        // Stage 2 (0.38 -> 0.63): vertical point extrusion
+        houseCloudMat.uniforms.uBuild.value = THREE.MathUtils.clamp((p - 0.38) / 0.25, 0, 1);
+        // Stage 3 (0.60 -> 0.82): white -> RGB textured point cloud
+        houseCloudMat.uniforms.uColorMix.value = THREE.MathUtils.clamp((p - 0.60) / 0.22, 0, 1);
+
+        // Stage 4 (0.84 -> 1.00): radial solid wipe + expanding white wavefront ring
+        if (p >= 0.84) {
+          solidGroup.visible = true;
+          const wipeT = THREE.MathUtils.clamp((p - 0.84) / 0.16, 0, 1);
+          const smoothWipe = wipeT * wipeT * (3 - 2 * wipeT);
+          revealUniforms.uRevealRadius.value = smoothWipe * 42.0;
+          revealUniforms.uRevealActive.value = wipeT < 0.995 ? 1.0 : 0.0;
+        }
+
+        // Background subtly warms once neighborhood reveals
+        const bg = p < 0.88 ? 0.016 : THREE.MathUtils.lerp(0.016, 0.055, (p - 0.88) / 0.12);
+        scene.background.setRGB(bg, bg * 1.15, bg * 1.35);
+
+        // Smooth orbital camera choreography
+        let angle, radius, height;
+        if (p < 0.38) {
+          const t = p / 0.38;
+          angle = -Math.PI * 0.78 + t * 0.12;
+          radius = THREE.MathUtils.lerp(20.5, 18.5, t);
+          height = THREE.MathUtils.lerp(12.2, 11.2, t);
+        } else if (p < 0.94) {
+          const t = (p - 0.38) / 0.56;
+          const s = t * t * (3 - 2 * t);
+          angle = THREE.MathUtils.lerp(-Math.PI * 0.66, Math.PI * 0.36, s);
+          radius = THREE.MathUtils.lerp(18.5, 16.5, s);
+          height = THREE.MathUtils.lerp(11.2, 12.2, s);
+        } else {
+          const t = (p - 0.94) / 0.06;
+          angle = Math.PI * 0.36 + t * 0.04;
+          radius = THREE.MathUtils.lerp(16.5, 17.5, t);
+          height = THREE.MathUtils.lerp(12.2, 13.0, t);
+        }
+
+        camera.position.set(Math.cos(angle) * radius, height, Math.sin(angle) * radius);
+        controls.target.set(0, 1.4, 0);
+        controls.update();
+
+        const pctInt = Math.round(p * 100);
+        if (pctInt !== state.lastPct) {
+          state.lastPct = pctInt;
+          updateScanUi(p);
+        }
+
+        // Transition to interactive top-down view & House Info UI
+        if (p >= 1) {
+          state.scanComplete = true;
+          revealUniforms.uRevealActive.value = 0.0;
+          radarDome.visible = false;
+          houseCloud.visible = false;
+          wavefrontRing.visible = false;
+
+          controls.enabled = true;
+          btnCamToggle.disabled = false;
+          elProgressCard.classList.add('done');
+          elInfoDrawer.classList.add('visible');
+          elModePill.classList.add('visible');
+
+          // Glide smoothly up into top-down view (matching 00:10.8 -> 00:12.0)
+          flyToPreset('top');
+          setTimeout(() => {
+            if (state.scanComplete) {
+              for (const face of ROOF_FACES) {
+                facePinEls.get(face.id).classList.add('visible');
+              }
+            }
+          }, 550);
+        }
+      } else {
+        // Post-scan smooth camera glide or free user OrbitControls
+        if (state.camGoal.active && !state.userInteracting) {
+          const k = 1 - Math.exp(-3.6 * delta);
+          camera.position.lerp(state.camGoal.pos, k);
+          controls.target.lerp(state.camGoal.target, k);
+          if (
+            camera.position.distanceTo(state.camGoal.pos) < 0.05 &&
+            controls.target.distanceTo(state.camGoal.target) < 0.05
+          ) {
+            state.camGoal.active = false;
+          }
+        }
+        controls.update();
+
+        // Project 3D roof pins A, B, C onto screen coordinates
+        for (const face of ROOF_FACES) {
+          const pin = facePinEls.get(face.id);
+          projVec.copy(face.pinPos).project(camera);
+          if (projVec.z > 1) {
+            pin.style.display = 'none';
+          } else {
+            pin.style.display = 'grid';
+            pin.style.left = `${(projVec.x * 0.5 + 0.5) * window.innerWidth}px`;
+            pin.style.top = `${(-projVec.y * 0.5 + 0.5) * window.innerHeight}px`;
+          }
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      const pr = Math.min(window.devicePixelRatio, 2);
+      renderer.setPixelRatio(pr);
+      domeMat.uniforms.uPixelRatio.value = pr;
+      houseCloudMat.uniforms.uPixelRatio.value = pr;
+      ringMat.uniforms.uPixelRatio.value = pr;
+    });
+
+    // Kick off
+    updateScanUi(0);
+    animate();
+  </script>
+</body>
+</html>

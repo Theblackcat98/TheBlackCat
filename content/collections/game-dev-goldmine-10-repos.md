@@ -37,8 +37,10 @@ it to integrate the systems the project needs. All ten check out on GitHub
 3. [RodZill4/material-maker](https://github.com/RodZill4/material-maker) —
    ★6.4k, GDScript, MIT, pushed 2026-12-05. Procedural texture authoring and
    3D-model painting on the Godot engine, node-based instead of
-   texture-from-scratch. (Canonical casing is `Material-Maker`; GitHub URLs
-   are case-insensitive so the post's truncated link resolves.)
+   texture-from-scratch. (The post's link text is truncated in the API to
+   `RodZill4/mater…`; the live repo uses a hyphen, `RodZill4/material-maker`
+   — the underscore variant `RodZill4/material_maker` 404s, so copy the link
+   from this page, not the post.)
 4. [effekseer/Effekseer](https://github.com/effekseer/Effekseer) — ★2.4k, C,
    MIT, pushed 2026-10-30. Particle-effect editing tool for explosions,
    spells and combat — built so the *designer*, not the programmer, authors

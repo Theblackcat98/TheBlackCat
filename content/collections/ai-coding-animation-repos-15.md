@@ -1,7 +1,7 @@
 ---
 title: "Animation repos for AI coding agents, part 3 — 15 more"
 contenttype: collection
-description: "kaijucode's third roundup of open-source animation repos an AI coding agent can drive — particles, pseudo-3D, minimal WebGL, scroll libraries, page transitions, springs, tweening engines and confetti — with stars, licence and last-push facts read from GitHub. Three overlap with the motion-studio collection and are covered there."
+description: "A third roundup of open-source animation repos an AI coding agent can drive — particles, pseudo-3D, minimal WebGL, scroll libraries, page transitions, springs, tweening engines and confetti — with stars, licence and last-push facts read from GitHub. Three overlap with the motion-studio collection and are covered there."
 source: "https://x.com/kaijucode/status/2130343705097753062"
 topics:
   - design
@@ -90,7 +90,7 @@ page for the overlap. Facts read from GitHub (2026-12-09).
 
 ## Provenance
 
-Posted 2026-12-08 by [@kaijucode](https://x.com/kaijucode) (~1.0k views, 28
+Posted 2026-12-08 (~1.0k views, 28
 likes, 16 bookmarks at fetch). Framing: "the most CRACKED open-source
 animation repos for AI CODING agents, part 3" — a bare numbered list of
 fifteen `http://github.com/` URLs with no commentary, so every description

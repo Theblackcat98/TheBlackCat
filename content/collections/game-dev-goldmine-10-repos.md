@@ -1,7 +1,7 @@
 ---
 title: "AAA-style games with agents — 10 game-dev repos"
 contenttype: collection
-description: "Liyana's 10-repo game-dev goldmine for building AAA-style games with Claude Code and Codex — Jolt physics, Godot terrain and voxels, Material Maker, Effekseer particles, Recast navmeshes, ozz skeletal animation, The Forge engine framework, meshoptimizer and FastNoise2 — with stars, licence and last-push facts read from GitHub."
+description: "A 10-repo game-dev goldmine for building AAA-style games with Claude Code and Codex — Jolt physics, Godot terrain and voxels, Material Maker, Effekseer particles, Recast navmeshes, ozz skeletal animation, The Forge engine framework, meshoptimizer and FastNoise2 — with stars, licence and last-push facts read from GitHub."
 source: "https://x.com/Liyana_Coder/status/2130342998986850728"
 topics:
   - programming
@@ -77,8 +77,8 @@ it to integrate the systems the project needs. All ten check out on GitHub
 
 ## Provenance
 
-Posted 2026-12-08 by [@Liyana_Coder](https://x.com/Liyana_Coder) (Liyana;
-~34.5k views, 622 likes, 996 bookmarks at fetch — the most bookmark-heavy
+Posted 2026-12-08
+(~34.5k views, 622 likes, 996 bookmarks at fetch — the most bookmark-heavy
 post in this batch, filed-for-later shape). Framing: ten "insane" repos for
 AAA-style games via Claude Code/Codex, ending with "what did I miss?".
 Descriptions above are read from each repo, not the post.

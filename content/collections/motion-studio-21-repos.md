@@ -1,7 +1,7 @@
 ---
 title: "Motion studio — 21 free animation repos"
 contenttype: collection
-description: "renproton's roundup of 21 free GitHub repos for AI-built motion interfaces — thinking-state orbs, loaders, tweening engines, springs, gestures, shape morphing, SVG drawing, keyframe editors, generative loops, 2D/3D engines, physics, Lottie/Rive playback, and FFmpeg — with stars, licence and last-push facts read from GitHub."
+description: "A 21-repo roundup of free GitHub repos for AI-built motion interfaces — thinking-state orbs, loaders, tweening engines, springs, gestures, shape morphing, SVG drawing, keyframe editors, generative loops, 2D/3D engines, physics, Lottie/Rive playback, and FFmpeg — with stars, licence and last-push facts read from GitHub."
 source: "https://x.com/renproton/status/2127506366483095791"
 topics:
   - design
@@ -120,11 +120,11 @@ labels are kept; stars pushed-dates and licences are GitHub's.
 
 ## Provenance
 
-Posted 2026-11-30 by [@renproton](https://x.com/renproton) (AI content
+Posted 2026-11-30 (the account describes itself as an AI content
 creator/builder; ~2.1k views, 37 likes, 42 bookmarks at fetch — bookmark-heavy,
 filed-for-later shape). Framing: "motion studio … 21 GitHub tools to build
 with Opus 5.5", pipeline Sketch → morph → stagger → shade → loop → render. It
-quotes a [@beamnxw](https://x.com/beamnxw/status/2108616740846420354) post
+quotes another post
 selling a 20-second launch clip built from real product screens, with a linked
 motion-engineering guide — the sales angle is theirs, the repos check out
 independently. A 25-second demo video ships with the post.

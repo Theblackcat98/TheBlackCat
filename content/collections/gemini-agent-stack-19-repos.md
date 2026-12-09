@@ -1,7 +1,7 @@
 ---
 title: "Gemini agent stack — 19 repos for a dev team that ships"
 contenttype: collection
-description: "Synapse366's everyday Gemini stack as 19 GitHub repos — Gemini CLI, agent skills, DevTools MCP, web guidance, self-improving harnesses, ADK, A2A/A2UI protocols, ARTEMIS phone control, Stitch design skills, LangExtract, TimesFM, MediaPipe, Workspace CLI and on-device gallery — with stars, licence and last-push facts read from GitHub."
+description: "An everyday Gemini stack as 19 GitHub repos — Gemini CLI, agent skills, DevTools MCP, web guidance, self-improving harnesses, ADK, A2A/A2UI protocols, ARTEMIS phone control, Stitch design skills, LangExtract, TimesFM, MediaPipe, Workspace CLI and on-device gallery — with stars, licence and last-push facts read from GitHub."
 source: "https://x.com/Synapse366/status/2130354843923394688"
 topics:
   - ai
@@ -125,7 +125,7 @@ locations with the stale URL noted.
 
 ## Provenance
 
-Posted 2026-12-08 by [@Synapse366](https://x.com/Synapse366) (~1.3k views, 29
+Posted 2026-12-08 (~1.3k views, 29
 likes, 25 bookmarks at fetch). Framing is "Gemini 4 Neon" plus a senior-dev
 team that ships instead of retrying. It quotes the author's own earlier post
 pointing at a linked article guide — the sales angle is theirs, the repos check

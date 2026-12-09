@@ -1,7 +1,7 @@
 ---
 title: "Ungeneric AI design — 6 inspiration sites"
 contenttype: collection
-description: "Himanshu Hingorani's fix for generic-looking AI designs: Scrolltide's prompt library, shaders and components, navbar.gallery and cta.gallery inspiration catalogues, and Refero's 2,000+ AI-readable DESIGN.md style systems — all six checked live."
+description: "A fix for generic-looking AI designs: Scrolltide's prompt library, shaders and components, navbar.gallery and cta.gallery inspiration catalogues, and Refero's 2,000+ AI-readable DESIGN.md style systems — all six checked live."
 source: "https://x.com/himanshubuildss/status/2130299337620242820"
 topics:
   - design
@@ -63,8 +63,8 @@ return 200 (checked 2026-12-09; every one upgrades `http://` to `https://`).
 
 ## Provenance
 
-Posted 2026-12-08 by [@himanshubuildss](https://x.com/himanshubuildss)
-(Himanshu Hingorani; ~4.5k views, 114 likes, 118 bookmarks at fetch —
+Posted 2026-12-08
+(~4.5k views, 114 likes, 118 bookmarks at fetch —
 bookmark-heavy, filed-for-later shape). Framing: "if your AI designs still
 look generic", save for the next build. Counts above come from each site's own
 copy, not the post.

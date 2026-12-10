@@ -36,6 +36,7 @@ collect:
     - /library/ai/browser-act-skills
     - /library/ai/hallmark
     - /library/ai/claude-code-game-studios
+    - /library/ai/skills/pixelcore
 ---
 
 Skills worth giving a coding agent, merged from two saved X posts rather than kept as two separate lists: [Top 15 Skills for Hermes Agent](https://twitter.com/HermesWatcher/status/2105311718825947418) (ranked by GitHub stars) and the skills that surfaced in [10 trending AI repos this week](https://twitter.com/so_ainsight/status/2119628556699623675). Four repos appeared in both — superpowers, claude-mem, OpenMontage and humanizer — and are listed once.

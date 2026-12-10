@@ -68,6 +68,22 @@ inbox/ -> classify -> enrich -> canonical item -> collections/relationships
 
 Domains currently in use under `library/`: `ai`, `programming`, `tools` (run `python3 scripts/lint_content.py --vocab` for the live list). Blog posts go in `blog/`, long-form guides in `docs/`.
 
+## Tools vs showcase: the one test
+
+Two hubs, `/tools/` and `/showcase/`, both fed by `data/tools.yaml`. Choose the hub before writing anything: it decides the registry category, where the write-up lives, and what the card promises a visitor.
+
+**A tool takes input and gives output.** It is interactive by nature — a control, a form, a canvas you operate. If a visitor can change something and get a different result back (a colour, a palette, a layout, a file, a number), it is a tool, and it goes in `/tools/` under a working category (`color-design`, `text-data`, `web-publishing`, `developer-utilities`, `images-media`, `exhibits`).
+
+**A showcase piece may be interactive, but it is not a tool.** Nothing is asked of the visitor and nothing is produced for them: the artifact itself is the point, and any interaction — orbit, scroll, hover — changes only what you are looking at. A building you can orbit is a showcase piece. A study that renders ten surfaces side by side so they can be compared is a showcase piece. A gallery of loaders is a showcase piece.
+
+The test in one line: **can the visitor put something in and get something different out?** Yes → tool. No → showcase. "It moves when you drag it" decides nothing; both hubs do that.
+
+Three consequences worth stating:
+
+- A reference sheet is not a tool, even with a copy button on every row. Copying is not input; the sheet is the thing being looked at.
+- A utility with one control and one result is a tool even if it is beautiful. Craft never moves an item into `/showcase/`, and nothing in `/showcase/` is "the prettier tools".
+- `showcase` is a registry category, not a folder under `content/library/`. In both cases the artifact lives at `static/<slug>/index.html` and carries the workshop chrome; only the category, the hub that lists it, and the write-up location change (`content/library/tools/<slug>.md` vs `content/showcase/<slug>/index.md`).
+
 ## Classification examples
 
 - "Save this GitHub repo" -> `contenttype: bookmark` unless the repository is one of Nick's own projects.
@@ -130,7 +146,7 @@ The lint script encodes these rules: `python3 scripts/lint_content.py` (needs `p
 content/**/*.md ──┐
 hugo.yaml         ├─ Hugo 0.147.4 ─→ public/ ─→ GitHub Pages
 layouts/ assets/ ─┘   (CI, on push to main)
-static/ (fonts, favicon, og.png, mermaid-gallery, anatomy)
+static/ (fonts, favicon, og.png, mermaid-gallery, anatomy, hosted pages)
 ```
 
 Nothing is stored anywhere but the repo. There is no database and no CMS. `public/` and `resources/` are build output; never commit them.
@@ -145,7 +161,7 @@ Nothing is stored anywhere but the repo. There is no database and no CMS. `publi
 | `layouts/` | Templates. `_default/` = base, page, list dispatcher, term pages, render hooks. `partials/` = shell, components and helpers. `partials/lists/<section>.html` = the view for each section. `index.html` = home. `index.json` = the search index. |
 | `assets/css/` | Six files, concatenated in order: tokens, base, layout, components, code, pages. |
 | `assets/js/site.js` | All client behaviour (search, filters, theme, copy buttons, TOC, diagrams). No dependencies. |
-| `static/` | Copied as-is: self-hosted fonts, favicon, `og.png` (social card), `mermaid-gallery/`, `anatomy/`. |
+| `static/` | Copied as-is: self-hosted fonts, favicon, `og.png` (social card), `mermaid-gallery/`, `anatomy/`, the workshop kit (`toolkit/`), and one folder per hosted page (`<slug>/index.html` for both tools and showcase artifacts). |
 | `archetypes/` | Front matter templates for `hugo new`. |
 | `scripts/` | Content lint, design checks, browser tests, the OG card generator. |
 | `docs/` | `CONTENT_MODEL.md` (the model), `DESIGN.md` (design system), `REVIEW.md` (audit and open issues). |
@@ -157,17 +173,9 @@ Nothing is stored anywhere but the repo. There is no database and no CMS. `publi
 - **Search** (Ctrl/⌘-K, `/`, or the header button): built from `/index.json`. It includes title, description, tags, topics, type, source domain and the first ~300 characters of the body. It **excludes** drafts, `status: inbox` items, and anything with `excludesearch: true`.
 - **Tag, topic and type pages** (`/tags/x/`, `/topics/x/`, `/contenttype/x/`): non-inbox items only.
 - **Projects** (`/projects/`): cards, sortable and filterable by tag.
-- **Tools** (`/tools/`): the workshop hub (`layouts/partials/lists/tools.html`), driven by `data/tools.yaml`. Renders filterable category sections, featured tools, recently used tools, and 16:10 light/dark thumbnails (`static/toolkit/thumbs/`). Every hosted tool under `static/<id>/` loads `static/toolkit/toolkit.css` and `static/toolkit/toolkit.js`, which provide the shared top bar, `⌘K`/`Ctrl+K` tool switcher, prev/next category links, related strip, and `bc-theme` sync. When a new live tool ships, register it in `data/tools.yaml` and add `tool: <id>` to its write-up.
-- **Showcase artifacts** are standalone Three.js pages (`pisa/`, `colosseum/`,
-  `hanging-gardens/`, `hanging-gardens-reconstruction/`, `hoogbouw/`) that share
-  one vendored copy of three.js r128 + OrbitControls in `static/vendor/three/`
-  — **never** point one of them at a CDN. Each artifact has its own write-up at
-  `showcase/<slug>/`. Packaging a new one means injecting the site chrome the
-  `check_tools.py` contract wants (toolkit css/js with `data-tool`, meta
-  description, canonical, og:image, `data-tk-ld` JSON-LD, the `tk-fallback`
-  link) and shooting light/dark thumbnails; the repeatable script is
-  `~/hermes/work/experiments/package_artifacts.py`.
-- **Showcase** (`/showcase/`): art and visual artifacts — figures built to be looked at rather than used. The index is a **gallery**: a short intro plus one card per artifact (`layouts/partials/lists/showcase.html`), so it grows by rows, not by length. Each artifact gets its own write-up page at `content/showcase/<slug>/index.md` with `tool: <slug>` in the front matter. Same registry as Tools (`data/tools.yaml`, `category: showcase`), which the tools view filters out of every chip, count and grid. Everything that is *used* rather than *looked at* stays in Tools.
+- **Tools** (`/tools/`): the workshop hub (`layouts/partials/lists/tools.html`), driven by `data/tools.yaml`. Renders filterable category sections, featured tools, recently used tools, and 16:10 light/dark thumbnails (`static/toolkit/thumbs/`). Every hosted page under `static/<id>/` loads `static/toolkit/toolkit.css` and `static/toolkit/toolkit.js`, which provide the shared top bar, `⌘K`/`Ctrl+K` tool switcher, prev/next category links, related strip, and `bc-theme` sync. When a new live tool ships, register it in `data/tools.yaml` and add `tool: <id>` to its write-up. Everything listed here **takes input and returns output** — see "Tools vs showcase" in Part 1.
+- **Showcase artifacts** are hosted pages too, and most of them are standalone Three.js scenes (`pisa/`, `colosseum/`, `hanging-gardens/`, `hanging-gardens-reconstruction/`, `hoogbouw/`) that share one vendored copy of three.js r128 + OrbitControls in `static/vendor/three/` — **never** point one of them at a CDN. Being a showcase piece says nothing about the technology: a single-file CSS study (like `glass-materials/`) sits beside them as long as it is built to be looked at rather than operated. Packaging a new one means injecting the site chrome the `check_tools.py` contract wants (toolkit css/js with `data-tool`, meta description, canonical, og:image, `data-tk-ld` JSON-LD, the `tk-fallback` link) and shooting light/dark thumbnails; the repeatable script is `~/hermes/work/experiments/package_artifacts.py`. Each artifact has its own write-up at `content/showcase/<slug>/index.md`.
+- **Showcase** (`/showcase/`): art, visual artifacts and visual studies — things built to be looked at rather than operated. The index is a **gallery**: a short intro plus one card per artifact (`layouts/partials/lists/showcase.html`), so it grows by rows, not by length. Each artifact gets its own write-up page at `content/showcase/<slug>/index.md` with `tool: <slug>` in the front matter, `contenttype: article`. Same registry as Tools (`data/tools.yaml`, `category: showcase`), which the tools view filters out of every chip, count and grid. A showcase piece may be interactive; it is not a tool unless a visitor can put something in and get something different out (Part 1).
 - **Collections** (`/collections/`): a card per collection. A collection page lists its members automatically.
 - **Blog and docs**: a guide or series (a folder with `_index.md` plus chapter files) gets a chapter list, and previous/next links. Chapters sort by `weight`, then by the first number in the file name (`chapter_2` before `chapter_10`).
 - **Article pages**: breadcrumbs mirroring the folders, a table of contents when there are three or more headings, a facts sidebar for projects, related items, and "Edit this page / History / View source" links.
@@ -259,11 +267,14 @@ The linter needs only Python and PyYAML, so it works on small machines that cann
 
 **Add a collection**: `collections/<slug>.md` with `contenttype: collection` and a `collect:` block. Point at canonical items; never copy their content.
 
-**Add a tool**:
-1. Create `static/<id>/index.html` loading `<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">` and `<script src="../toolkit/toolkit.js?v=1" defer data-tool="<id>"></script>` in `<head>`, plus a plain `<a class="back" href="../tools/">← All tools</a>` fallback in `<body>`.
-2. Create its write-up at `content/library/tools/<id>.md` with `contenttype: reference` and `tool: <id>`.
-3. Add the tool entry to `data/tools.yaml` under the appropriate category (`color-design`, `text-data`, `web-publishing`, `developer-utilities`, `images-media`, `exhibits`, or `showcase`). `showcase` is not a tools-hub category: those entries are filtered out of `/tools/` and appear on `/showcase/` instead (see "Showcase" below).
+**Add a hosted page (tool or showcase piece)** — the mechanical half is identical, and only step 2 differs:
+
+1. Create `static/<id>/index.html` loading `<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">` and `<script src="../toolkit/toolkit.js?v=1" defer data-tool="<id>"></script>` in `<head>`, plus a plain `<a class="back tk-fallback" href="../tools/">← All tools</a>` fallback in `<body>`.
+2. Write it up in the right place for its hub: `content/library/tools/<id>.md` with `contenttype: reference` for a **tool**; `content/showcase/<slug>/index.md` with `contenttype: article` for a **showcase piece**. Both carry `tool: <id>` in the front matter — that key is what ties the page to the registry entry.
+3. Add the entry to `data/tools.yaml`: a working category (`color-design`, `text-data`, `web-publishing`, `developer-utilities`, `images-media`, `exhibits`) with `kind: app` or `kind: utility` for a tool; `category: showcase` with `kind: exhibit` for a showcase piece. `showcase` is not a tools-hub category: those entries are filtered out of `/tools/` and appear on `/showcase/` instead.
 4. Run `python3 scripts/shoot_tools.py <id>` to generate light/dark thumbnails in `static/toolkit/thumbs/`, and run `make check` (`python3 scripts/check_tools.py`).
+
+If step 2 is not obvious, the item was classified wrong: re-read "Tools vs showcase" in Part 1 before writing anything.
 
 **Write a blog post** (draft-flag flow): create `blog/<slug>/index.md` with `title`, `description`, `date` (real time), `tags`, and `draft: true`; push it, then confirm the live URL returns **404**. Set `draft: false` only on an explicit "publish" instruction or in-chat approval, and confirm the live URL returns 200 afterwards. Write in first person, plainly, with real and tested code; never invent facts.
 
@@ -305,6 +316,7 @@ Only with approval. Read `docs/DESIGN.md` first. The short version:
 - Dates typed by hand go stale or wrong. Take them from the system clock.
 - A skill's `references/` files and other non-index `.md` files in a page bundle are resources, not pages. To make one a page, it needs its own folder with an `index.md`.
 - `local://…` and similar non-web values in `source` render as dead links. Omit `source` and say where the item came from in the body.
+- **A hosted page's registry category is the only thing that moves it between hubs.** `category: showcase` is what puts a page on `/showcase/` and keeps it out of `/tools/`; nothing else (write-up folder, `kind`, tags) changes where it is listed.
 
 ## Related documents
 

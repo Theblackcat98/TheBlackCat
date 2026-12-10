@@ -119,7 +119,7 @@ TheBlackCat/
 ├── archetypes/         # Templates for each content type
 ├── layouts/            # Hugo presentation layer
 ├── assets/             # CSS (tokens → base → layout → components → code → pages) and site.js
-├── static/             # Fonts, favicon, social card
+├── static/             # Hosted pages (tools + showcase), the workshop kit, fonts, social card
 ├── scripts/            # Content lint, design checks, browser tests
 ├── .github/workflows/  # CI checks, GitHub Pages deployment, weekly link check
 ├── AGENTS.md           # Rules for automated content maintenance
@@ -189,6 +189,30 @@ The public website is generated from the repository with Hugo and deployed throu
 
 The presentation layer is intentionally custom and lightweight: no theme, no framework, no build step beyond Hugo Pipes. Types are presented according to their role (a bookmark is a dense row, a project a card, an article a reading page) rather than treating every page as the same kind of document. The design system is described in [`docs/DESIGN.md`](docs/DESIGN.md).
 
+### Tools and the showcase
+
+Everything this site builds lives in one of two hubs, and the difference is what a visitor does
+with it.
+
+**Tools** (`/tools/`) take input and return output. Move a slider, paste a document, drop an
+image, type a colour — the result on screen changes. If there is something to operate and
+something different to get back, it is a tool.
+
+**The showcase** (`/showcase/`) holds artifacts built to be looked at. A showcase piece can be
+interactive — you can orbit a building, scroll through a film, hover a surface — but the
+interaction only changes the view. Nothing is asked of you and nothing is produced for you: the
+artifact is the point. So a cutaway you can rotate is a showcase piece, and so is a study that
+lays ten material surfaces side by side so you can compare them. That it has a copy button does
+not make it a tool; copying is not input.
+
+The one-line test: **can the visitor put something in and get something different out?** Yes —
+tools. No — showcase. "It moves when you drag it" decides nothing, because both hubs do that.
+
+Both hubs read the same registry (`data/tools.yaml`), both artifacts live at `static/<slug>/`,
+and both carry the workshop chrome. Only the registry category (`showcase`), the hub that lists
+them, and the write-up location differ: `content/library/tools/<slug>.md` for a tool,
+`content/showcase/<slug>/index.md` for a showcase piece.
+
 ### Working on it
 
 ```bash
@@ -216,6 +240,7 @@ The BlackCat is built around a few ideas:
 6. **Automation should enrich knowledge, not manufacture noise.**
 7. **Uncertainty should lead to review, not confident guesses.**
 8. **Git history is part of the memory of the system.**
+9. **A tool is something you operate; a showcase piece is something you look at.** Both can be interactive, and neither is the other's upgrade.
 
 The long-term goal is a personal knowledge base that can grow for years without becoming difficult to maintain — something closer to a living digital library than a collection of bookmarks.
 

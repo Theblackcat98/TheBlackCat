@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.14.0
+version: 1.14.1
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -28,8 +28,20 @@ includes personal/private context, confirm before writing it into the repo.
   **public BlackCat library**, not a LAN artifact: one inbox entry per post via
   the bookmark workflow. The sites hub is only for a page/artifact explicitly
   asked for on the LAN; building that first and being redirected wastes a build.
-- "add this to my website" / "put this on the site" **with an HTML file** →
-  live artifact page (static page + library entry), see router below
+- "add this to my website" / "put this on the site" / "add it to the site"
+  **with an HTML file** → the PUBLIC site, every time. The LAN wall is never the
+  default for an artifact Nik sends in chat; it is only right when he names the
+  LAN/wall/`:8899` or asks for a preview artifact. Build the wall card first and
+  you get redirected and rebuild the whole thing — "I asked for the site, not
+  the wall". Take the destination from his own words: **"showcase(s)" is the
+  literal `/showcase/` section** (registry row with `category: showcase` plus
+  `content/showcase/<slug>/index.md`), "tools"/"workshop" is `/tools/`, and
+  neither is a library entry. Only an artifact with no destination named lands
+  as `static/<slug>/` + a `contenttype: article` library entry.
+- A **rendered 3D/Canvas scene** is showcase material by default (built to be
+  looked at), a calculator/converter/editor is a tool. When the artifact is
+  genuinely both, file it as showcase — the tools hub filters showcase out, so
+  a mis-filed art piece litters the workshop.
 - "make a film / poster / page **about** the site" → the site is the SUBJECT,
   not the destination. Unless Nik names the repo, the artifact lands on the LAN
   wall (`lan-sites-hub`) and the reply carries the `:8899` link; nothing about
@@ -136,13 +148,18 @@ includes personal/private context, confirm before writing it into the repo.
    `stars` refreshed. Never hand-add a page for a public repo (the sync will
    make one), and never rewrite a curated `language` with GitHub's value.
    Rules, manifest and verification ladder: `references/projects-sync.md`.
-14. **A standalone HTML artifact becomes `static/<slug>/index.html` plus a
-   `contenttype: article` entry in one commit** — the asset is the content, so
-   the content/non-content split (rule 6) does not apply to that pair, and
-   two commits would ship a live page whose link 404s. Copy it byte-identical,
-   keep the md5 to prove what Pages serves, and never tidy the artifact itself.
-   Recipe, browser-render checks and the unquoted-attribute grep trap:
-   `references/live-artifact-pages.md`.
+14. **A standalone HTML artifact becomes `static/<slug>/index.html` plus its
+   entry in ONE commit** — the asset is the content, so the content/non-content
+   split (rule 6) does not apply to that pair, and two commits would ship a live
+   page whose link 404s. The entry is a `contenttype: article` library page when
+   no destination was named, and a `data/tools.yaml` row with
+   `category: showcase` plus `content/showcase/<slug>/index.md` when it is art
+   (hard rule 15 carries the rest of that contract). Copy the artifact
+   byte-identical except for a defect that stops it rendering at all — a broken
+   artifact is not "as authored", it is a black page; fix the minimum, and say
+   what you changed in the write-up. Keep the md5 to prove what Pages serves, and
+   never tidy anything else. Recipe, browser-render checks and the
+   unquoted-attribute grep trap: `references/live-artifact-pages.md`.
 15. **A tool URL is not a bookmark.** When Nik sends a link to someone else's
    interactive tool and says "add this to my website", the default is a page
    under `static/<slug>/`, not an inbox entry. But "host the tool" and "save
@@ -216,6 +233,10 @@ includes personal/private context, confirm before writing it into the repo.
 
 - **Two hubs, one registry.** `/tools/` (the workshop) is for things you *use*;
   `/showcase/` is for art and visual artifacts, figures built to be *looked at*.
+  The test Nik stated (2026-12-08): **can the visitor put something in and get
+  something different out?** Yes → tools; no → showcase. A showcase piece may be
+  fully interactive (orbit, scroll, hover) and still not be a tool, and a
+  reference sheet with copy buttons is still not a tool — copying is not input.
   Both read `data/tools.yaml` — a showcase item is a normal entry with
   `category: showcase`, which `layouts/partials/lists/tools.html` filters out of
   every chip, count, featured strip and grid. `scripts/check_tools.py` still
@@ -230,7 +251,12 @@ includes personal/private context, confirm before writing it into the repo.
   thousand pixels. New art → showcase. Anything with a job to do → tools.
   Hosting one is one call: `scripts/package_artifact.py` (shipped with this
   skill) injects the chrome block and repoints the page at the vendored
-  three.js; then shoot the thumbnails and add the registry row.
+  three.js, then you shoot the thumbnails and add the registry row — but read
+  the showcase section of `references/static-tool-pages.md` first: the packager
+  only rewrites the r128 CDN tags, does not add `data-exhibit`, and cannot
+  handle an artifact written against ES modules (vendor a pinned
+  `static/vendor/three-<rev>/` instead of downgrading). Registry order is grid
+  order, so place the new row near the top rather than appending it.
   Caveat: a registry `writeup:` cannot point at a section `_index.md` (the
   checker probes only `content/<w>.md` and `content/<w>/index.md`), so the item
   page is also the only valid write-up target.
@@ -260,11 +286,14 @@ includes personal/private context, confirm before writing it into the repo.
   synthesised `toolkit/registry.json` (the `data/tools.yaml` dict as JSON), then resize to
   640x400 WebP. The registry `writeup:` path may point anywhere in `content/`, so a page can
   live in the domain the user named while still satisfying the registry.
-- **Domains are folders, topics are front matter.** "Add it to the design section" means
-  `content/library/design/` plus `topics: [design]` (and an `_index.md` with
-  `type: section`); the `/library/` shelf chip and its count pick a new domain up with no
-  template change. Do not file a design reference under `library/tools/` just because older
-  items are there — that domain means "tools this site hosts".
+- **Domains are folders, topics are front matter** — but a *built artifact* has a hub, not a
+  domain. "Add it to the design section" for a hosted page means `topics: [design]` plus
+  `category: showcase` and a write-up at `content/showcase/<slug>/index.md`; a fresh
+  `content/library/design/` domain for one item leaves a dead 0-count chip on `/library/` and
+  gets removed again when the item moves (hit 2026-12-08). Only create a `library/<domain>/`
+  folder when real *library* items — bookmarks, notes, articles about design — need it, and
+  never file a design reference under `library/tools/` just because older items are there; that
+  domain means "tools this site hosts".
 - Taxonomies: `tag`, `topic`, `contenttype` (singular=plural mapping, see
   rendering-incident reference for why).
 

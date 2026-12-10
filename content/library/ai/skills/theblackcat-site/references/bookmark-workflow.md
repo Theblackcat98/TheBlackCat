@@ -113,6 +113,10 @@ private notes — BlackCat is public.
 
 - Repo is PUBLIC — page title + description of a public page are fine;
   personal context needs confirmation first.
+- **No poster handles in page prose.** Descriptions and provenance name no X
+  author — no @handle, no real name, no profile link. The `source:` URL stays
+  (rule 5: dedupe and traceability depend on it); commit messages may still
+  name the post for traceability.
 - Don't run `hugo` locally (Pi constraints; CI builds on push).
 - Don't write into `public/`, `docs/`, `blog/`, or legacy sections — new
   bookmarks only go to `content/inbox/` (or `content/library/` when Nik
@@ -132,12 +136,57 @@ private notes — BlackCat is public.
   \(.language) | \(.license.spdx_id) | \(.pushed_at) | \(.description)"'` loop
   and one `curl -o /dev/null -w '%{http_code}'` loop over every URL, then write
   the notes once. A bare numbered list saved without those lines is a link Nik
-  has to re-open to judge.
+  has to re-open to judge. Facet-extracted URLs arrive as `http://` — save the
+  `https://` final target, not the posted form. GitHub's top-language flag is a
+  guess, not a fact: a spec-and-samples repo can read `Shell`, a guidance repo
+  can read null — state the language only when it is sane, otherwise omit it.
+  The same enumerated shape covers non-repo roundups (inspiration sites, hosted
+  tools): one verified line per item — what it is, counts from its own copy,
+  how it is monetised — instead of stars/license/push.
+- **A 404 on a GitHub repo URL is usually a rename, not a deletion — recover it,
+  don't drop it.** A renamed repo leaves no redirect on the old `owner/repo`
+  path and listicle posts keep citing it. Web-search the repo name; when the live
+  path surfaces, link that and note the post's stale URL once. Several stale
+  links in one post is normal, not cause to distrust the rest — but a link saved
+  as-posted 404s straight into the weekly link-check issue.
+- **Fxtwitter facet URLs can arrive truncated mid-path** (`…/mater…`) — the
+  posted URL is unknowable from the facet, so resolve the full `owner/repo`
+  from the post's label and prove it with `gh api repos/<o>/<r>`; near-miss
+  spellings 404 with no redirect (underscore vs hyphen), so `curl` the exact
+  path and note on the page that the link should be copied from there, not
+  from the post.
 - "Put those extracted links directly in the site" is one flat catalog, not
   dozens of bookmarks: a `contenttype: reference` page under the broadest
   library domain, `status: filed` when he says "directly", grouped by source
   post with one verified link per line and a short provenance note. Keep the
   annotated inbox entries as the commentary layer.
+- **An explicit "in collections" names the destination — don't re-ask, don't
+  inbox-stop.** A listicle roundup routed there becomes
+  `content/collections/<slug>.md` directly (`contenttype: collection`,
+  `status: active`, `source:` the post URL, body an enumerated verified-facts
+  list in the 50-sites shape). Same `gh api` + `curl` batch and caveats as the
+  listicle rule above.
+- **A fuller paste follows the first one — extend the catalog, never rebuild
+  it.** Digests get re-sent complete ("I might have missed some links"): re-run
+  the `gh api` + `curl` batch over EVERY link on the second pass, because stars
+  and `pushed_at` move within days, then diff by URL rather than by title so
+  only the genuinely new links get written. Three corrections arrive with the
+  second pass and each REPLACES an entry instead of appending a second one — a
+  repo path where the first paste gave the repo root, a specific file where it
+  gave the tree, and the maintained fork where it named the original. Same
+  entry, new href; a duplicate bullet for the same project is the failure.
+- **The count in the title must equal the links listed.** A post that repeats
+  entries earlier in the page makes entries ≠ distinct URLs (a sixteen-item
+  group with two repeats is fourteen new links): title and description carry the
+  distinct count, the closing note states the arithmetic once, and every
+  extension re-counts — the parser is one line (`grep -o '\(https://github[^)]*\)'`
+  piped to `sort -u`), and a stale "34 links" over 42 bullets is what the next
+  editor copies.
+- **Check whether a whole group already has a home before writing it again.**
+  One `grep -rl '<url>' content --include=*.md` per URL in the batch answers it:
+  a group that already exists as its own page (or as its own bookmark) is indexed
+  here with a cross-link and no re-annotation. Re-describing a twenty-repo list
+  across two pages is exactly what that check prevents.
 - Lint before committing: `scripts/lint_content.py <files>` needs PyYAML — if
   system `python3` lacks it, run it with a Python that has it (on this host,
   the Hermes venv python: `~/.hermes/hermes-agent/venv/bin/python`). CI

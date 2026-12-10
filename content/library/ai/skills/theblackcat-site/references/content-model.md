@@ -54,6 +54,41 @@ body documents the skill's behavior. One skill per folder, never loose files.
 ### Blog post — see `references/blog-workflow.md`
 Page bundle `content/blog/<slug>/index.md`, `draft: true` first push.
 
+### Link catalog (`contenttype: reference`, `status: filed`)
+
+"Add these links to my site" with a pasted digest of URLs is ONE flat catalog
+page — not a bookmark per link, and not an inbox entry per post. File it in the
+broadest fitting domain (`design` or `ai` for tooling digests), group it under a
+bold heading per source post, and give one verified link per line with live
+GitHub facts (stars, language, licence, last push).
+
+- **Look for an existing page per source post before building.** A post may
+already have its own annotated bookmark page (search `content/` for the post URL
+and for a few of its repo URLs). Then the catalog indexes its links one line
+each and points at that page for detail — retyping twenty annotated entries into
+a second file is the duplication AGENTS.md forbids.
+- **A second, fuller paste of the same material EXTENDS the same page.** Diff
+the new URLs against what you just wrote, append only the missing ones, and
+update title/description/counts in the same commit. A second catalog for the
+same digest splits the record.
+- **The number in the title is a claim about the links under it.** Count
+distinct `](https://` targets in the file, not entries: a post that repeats two
+links yields 44 entries against 42 distinct URLs, so state that arithmetic once
+in the notes instead of promising 44 and delivering 42.
+- **Pasted star counts belong to the post, not the repo.** Read them per repo
+(`gh api repos/<o>/<r> --jq '{stars:.stargazers_count,lang:.language,lic:.license.spdx_id,pushed:.pushed_at,desc:.description}'`),
+say which source the numbers are, and note the deltas — including a repo whose
+last push is months old, which the post will not mention.
+- **Resolve what the post leaves out.** An entry named without a URL (a physics
+engine, a skill cited only through `npx skills add`) still needs a verified
+target: find the repo and mark the entry as resolved.
+- **A licence gap is content.** No SPDX id from the API means read the repo
+(`LICENSE`, `LICENSE.md`, `COPYING`, then the README): a genuinely absent or
+custom licence is a one-clause caveat in the entry, never an omission.
+- Verify every URL returns 200 before committing, and after deploy count the
+rendered `href="https://github.com/…"` targets in the built page against the
+source list — a render that drops links is invisible in CI.
+
 ### Other types
 `article`, `note`, `project` (page bundle), `collection` (points at items,
 never duplicates), `reference` — placement rules in AGENTS.md.
@@ -108,8 +143,10 @@ never duplicates), `reference` — placement rules in AGENTS.md.
 - Reuse existing terms case-insensitively; write lowercase kebab-case.
   `python3 scripts/lint_content.py --vocab` prints every domain, topic and tag
   in use with counts.
-- Library domains in use: ai, programming, tools (run `--vocab` for the live
-  list; don't create a new domain casually).
+- Library domains in use: ai, programming, tools, design (run `--vocab` for the
+  live list; don't create a new domain casually). `design` is a real folder with
+  content in it — a design/UI-tooling reference belongs there, not in `tools`,
+  whose domain means "tools this site hosts".
 
 ## Triage (weekly, cron 95f72348ff15, Sun 23:00)
 

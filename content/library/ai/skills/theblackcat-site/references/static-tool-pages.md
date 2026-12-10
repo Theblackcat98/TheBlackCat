@@ -86,9 +86,12 @@ fails and a split commit ships a live page whose hub card 404s.
   the workshop themes through `light-dark()` tokens, so a hand-rolled dark
   media query is a second theme that drifts. The check also counts CSS braces,
   so an unbalanced `{` fails the build.
-- Write-up `content/library/tools/<slug>.md`, `contenttype: reference`, and
-  `tool: <slug>` in the front matter — that key is how the registry check
-  matches entry to page.
+- Write-up at `content/<domain>/<slug>.md` (or `<slug>/index.md`),
+  `contenttype: reference`, and `tool: <slug>` in the front matter — that key is
+  how the registry check matches entry to page. The registry's `writeup:` path
+  may point at ANY content domain, so the page belongs in the domain the user
+  named (`library/design/…` for a design study) instead of defaulting to
+  `library/tools/`, which means "tools this site hosts".
 - `data/tools.yaml` needs every field the check demands (`id, name, url,
   writeup, category, kind, short, desc, tags, added`), `added` from
   `date +%F`, and every `related:` id must already exist.
@@ -99,11 +102,41 @@ fails and a split commit ships a live page whose hub card 404s.
   `check_tools.py` dies on the scanner error before any field is validated. A
   short line like `short: Cut open: 80 bays, three arcades` is the usual
   culprit because prose from a write-up reads naturally as a colon phrase.
-- Thumbnails: `scripts/shoot_tools.py` builds the site with Hugo first, so it
-  only runs where that Hugo is installed. Fallback with the same contract —
-  screenshot the page at 1280×800, DPR 1, once per scheme, resize to 640×400,
-  save WebP q82 as `static/toolkit/thumbs/<slug>-{light,dark}.webp`, then let
-  `check_tools.py` confirm both exist and are non-empty.
+- Thumbnails: `scripts/shoot_tools.py` needs BOTH a local Hugo (it builds the
+  site) and the Python `playwright` package, so it often cannot run on the small
+  host. Fallback with the same contract — serve a **copy** of `static/` with a
+  synthesised `toolkit/registry.json` (the `data/tools.yaml` dict dumped as JSON
+  at that path) so the toolkit bar actually mounts and lands in the shot; without
+  it the bar never draws and the thumbnail silently ships with no chrome. Set the
+  scheme with `localStorage.setItem('bc-theme','light'|'dark')` and reload,
+  screenshot 1280×800 at DPR 1, resize to 640×400, save WebP q82 as
+  `static/toolkit/thumbs/<slug>-{light,dark}.webp`, then let `check_tools.py`
+  confirm both exist and are non-empty.
+
+## Reimplementing a spec sheet (non-interactive pages)
+
+A card set, material sheet or token deck is hosted as a page too — it is still a
+registry entry — but its build rules differ from a tool's.
+
+- **One backdrop, one variable.** Give every card the identical stage (same grid,
+  same sample bands, same pane size) so the only thing that changes is the
+  material. A per-card background turns a comparison into N unrelated pictures.
+- **Draw the demo with the declarations you print.** Emit the inline style from
+  the same list the code block renders, or the printed CSS drifts from the pixel
+  within a few edits and nobody notices.
+- **Keep the sample bands inside the pane's vertical span, with a gap between
+  them.** Bands pinned to the container's edges get covered by the pane's lower
+  edge, and the surface reads as a flat tint instead of glass.
+- **`backdrop-filter` demos need the copy fallback to be visible.** A clipboard
+  write fails on a non-secure origin (LAN http) and in restricted webviews; on
+  failure select the code block's text and say "Selected — copy" rather than
+  reporting a failed copy.
+- **Verify by computed style, then by pixels.** Per card assert
+  `getComputedStyle(panel).backdropFilter` is the value you intended (all ten
+  identical = the loop bound a single element), that every `pre` has
+  `scrollWidth <= clientWidth` (wrap the code — no horizontal scroll on a
+  phone), that `documentElement.scrollWidth === clientWidth`, and repeat in both
+  `bc-theme` schemes before looking at a 390px screenshot.
 
 ## Generator pattern for large pages
 
@@ -237,6 +270,42 @@ count and grid), the artifact at `static/<slug>/index.html`, and its write-up at
   chrome block and the vendored-library paths, refusing to run twice on an
   already-packaged file. Re-run it whenever Nik sends a refined artifact, then
   re-shoot that artifact's thumbnails.
+- **The packager only knows the r128 UMD CDN.** Its rewrite map covers the two
+  `cdnjs`/`jsdelivr` script tags and nothing else, and it does **not** add
+  `data-exhibit`. An artifact written against ES modules (an `<script
+  type="importmap">` mapping `three` and `three/addons/`) passes through
+  untouched and will still call the CDN. Two moves, in this order: rewrite the
+  import map to a local copy yourself, then package, then add `data-exhibit`.
+- **Pin a second three.js when the artifact needs a newer revision.** The
+  shared copy is r128 UMD; an artifact using the ES-module API
+  (`THREE.SRGBColorSpace`, `texture.colorSpace`, `renderer.outputColorSpace`)
+  cannot be repointed at it — r128 has `sRGBEncoding` instead, so the page
+  either fails to load or renders with wrong colour management. Do not
+  downgrade the artifact to fit the vendor copy: fetch the matching revision
+  into its own directory (`static/vendor/three-<rev>/three.module.js` +
+  `addons/controls/OrbitControls.js`, OrbitControls keeps `from 'three'` so the
+  import map must stay), pin both sha256s in the commit message, and leave the
+  r128 copy alone for the exhibits already using it. Fetch once at packaging
+  time — the committed page must never reference a CDN.
+- **Registry order is grid order.** `layouts/partials/lists/showcase.html`
+  ranges the registry in file order with no sort, so appending the new row puts
+  the newest artifact last of fifteen. Place it near the top (directly behind a
+  `featured:` entry, which is what leads the list) and keep the rest untouched.
+- **A long canvas reveal is slow under software rendering — poll, do not
+  `waitFor`.** An animation loop that clamps `delta` (`Math.min(clock.getDelta(),
+  0.05)`) advances at ~1/5 real time when the GPU is SwiftShader, so a 10.8 s
+  timeline takes ~85 s. A short `waitForFunction`/`waitForSelector` times out
+  mid-reveal and you screenshot the point-cloud stage believing it is the final
+  frame. Loop for the completed marker (`info-drawer.visible`, a 100% counter)
+  with a few minutes of budget, then shoot. Same shots must strip
+  `.tk-bar`/`.tk-fallback` first, or the chrome lands in the card.
+- **A black canvas from a packaged artifact is usually a shader compile error,
+  not a missing asset.** Read the console before debugging composition: a
+  GLSL program that fails to compile drops the whole material, so the page
+  renders pure black with one `THREE.WebGLProgram: Shader Error` line. `active`
+  is a reserved qualifier in GLSL — so are `input`, `output`, `sample`, `half`,
+  `common`, `partition`, `filter`, `superp`. Rename the variable, leave the
+  artifact otherwise alone, and note the fix in the write-up.
 
 ### Card images (the 640x400 thumb)
 

@@ -18,7 +18,6 @@ status: filed
 created: 2026-11-28
 updated: 2026-11-29
 related:
-  - /library/tools/x-post-link-catalog
   - /library/programming/twelve-free-open-source-motion-effects-repos
   - /library/ai/open-3d-skills
 ---

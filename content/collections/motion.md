@@ -48,7 +48,20 @@ collect:
     - /library/programming/rive-wasm
     - /library/programming/motion-canvas
     - /library/programming/ffmpeg
+    - /library/programming/babylon-js
+    - /library/programming/blender
+    - /library/programming/proton
+    - /library/programming/godot
+    - /library/programming/gsap
+    - /library/programming/hyperframes
+    - /library/programming/two-js
+    - /library/programming/konva
+    - /library/programming/manim
+    - /library/programming/remotion
+    - /library/programming/remotion-skills
 
 ---
+
+The spread continues into engines and editors (Babylon.js, Godot, Blender), canvas frameworks (Konva, two.js, Proton), tweening (GSAP), math animation (Manim), and programmatic video (Remotion, Hyperframes, remotion skills).
 
 The spread: indicators (thinking-orbs, ldrs, svg-spinners), scroll and pages (aos, lax.js, barba), play and type (tsparticles, canvas-confetti, typed.js), springs and tweens (react-motion, react-spring, motion, anime, kute.js, velocity), gestures and morphing (use-gesture, flubber, react-flip-toolkit, auto-animate), visual keyframing (theatre), generative sketching (p5.js), renderers (pixijs, three.js, ogl, zdog, webgl-noise, postprocessing), physics (matter-js), playback (lottie-web, rive-wasm), and encoding (motion-canvas, FFmpeg).

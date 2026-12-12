@@ -2,7 +2,7 @@
 title: "termux-ui"
 contenttype: project
 language: Go
-stars: 1
+stars: 2
 github: "https://github.com/Theblackcat98/termux-ui"
 tags:
   - go

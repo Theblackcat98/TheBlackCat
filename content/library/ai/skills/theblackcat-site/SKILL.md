@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.14.1
+version: 1.14.2
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -74,7 +74,7 @@ includes personal/private context, confirm before writing it into the repo.
 | Dead links, the weekly link-check issue, lychee/CI link checking | `references/link-check.md` |
 | Projects section, GitHub-repo sync, generated project pages | `references/projects-sync.md` |
 | Publish an HTML artifact as a live page (sent file → `static/<slug>/`) | `references/live-artifact-pages.md` |
-| Build a static tool page — a new tool, a reimplementation of a third-party tool, or a rework (registry, thumbs, generator, local test loop) | `references/static-tool-pages.md` |
+| Build a hosted page we own — new tool, reimplementation, spec sheet, or a rework (registry, thumbs, generator, hub moves tools⇄showcase, local test loop) | `references/static-tool-pages.md` |
 | Past build/rendering incidents (context for debugging) | `references/theblackcat-*.md` |
 | Build/preview the site locally, or debug a template/section/CSS change before pushing | `references/local-preview.md` |
 | Fix and verify a hand-written page under `static/` (worktree, click-through, both themes) | `references/local-preview.md` § hand-written static pages |
@@ -91,8 +91,12 @@ includes personal/private context, confirm before writing it into the repo.
    is Nik's standing choice when both routes are offered. The approval gates the
    merge, not the work — build and verify first, then ask. **`AGENTS.md` carries an additional
    host-level approval prompt on every write**, separate from the push gate:
-   compose the whole intended edit as ONE call, because the prompt expires
-   unanswered and a second call is a second round trip. If it is refused, do
+   read it once, then send ONE `write_file` carrying the whole edited file. Each
+   `patch` call is another prompt, and an unanswered prompt blocks that edit
+   outright, so a four-hunk doc change made as four patches is four chances to
+   lose the work. Follow the full-file write with `git diff --unified=0 <file>` —
+   re-typing a 300-line document is where an unrelated sentence gets rewritten by
+   accident. If it is refused, do
    not route around it through terminal or execute_code — put the same note in
    this skill's references (pre-authorized) and tell Nik the contract file is
    waiting on an approval.
@@ -157,7 +161,9 @@ includes personal/private context, confirm before writing it into the repo.
    (hard rule 15 carries the rest of that contract). Copy the artifact
    byte-identical except for a defect that stops it rendering at all — a broken
    artifact is not "as authored", it is a black page; fix the minimum, and say
-   what you changed in the write-up. Keep the md5 to prove what Pages serves, and
+   what you changed in the write-up. **A 200 is not proof a canvas page works**:
+   screenshot the completed state and check pixels (mean luminance, distinct
+   colours) — a shader that fails to compile serves a black screen at 200. Keep the md5 to prove what Pages serves, and
    never tidy anything else. Recipe, browser-render checks and the
    unquoted-attribute grep trap: `references/live-artifact-pages.md`.
 15. **A tool URL is not a bookmark.** When Nik sends a link to someone else's
@@ -229,8 +235,34 @@ includes personal/private context, confirm before writing it into the repo.
    which survives the `/TheBlackCat/` prefix. Absolute `/palette-shelf/...` in
    raw HTML 404s on Pages; only markdown image syntax gets the base path added.
 
+## Roundup reorgs (multi-post link batches)
+
+- Before building group/collection pages, check the tree for a concurrent
+  session's overlapping work (`ls content/collections/`, grep the link
+  targets): another agent may already own one of your groups in `collect:`
+  form. Verify theirs and extend it — never build a competing flat page over
+  it.
+- Deleting a superseded page is a two-sided edit: remove the page AND its
+  path from every `related:` block pointing at it (grep first). A dead
+  `related:` entry renders a broken link that CI does not catch.
+- After structural changes, validate every `collect:` target resolves
+  (`content/<path>.md` must exist for each item) before committing.
+- Migrating a flat link catalog into per-repo canonicals plus a `collect:`
+  page: enumerate the catalog's targets first and rescue the ones with no
+  other home as new canonical files, so the deletion loses nothing.
+- Nik's standing preference: no author handles in page prose — no @handles,
+  real names, or profile links in descriptions or Provenance sections. The
+  `source:` URL preserves provenance, so nothing is lost.
+
 ## Repo facts at a glance
 
+- **`AGENTS.md` and `README.md` describe a CLASS, so one new member can falsify a sentence.**
+  Both said showcase artifacts were standalone Three.js pages until a single-file
+  CSS study joined the section. When the item you add contradicts a descriptive
+  sentence, rewrite that sentence to the invariant it was standing in for ("being a
+  showcase piece says nothing about the technology") in the same pass as the item —
+  a contract still describing the last example teaches the next agent the wrong rule.
+  Docs edits ride in their own commit after the content/registry one.
 - **Two hubs, one registry.** `/tools/` (the workshop) is for things you *use*;
   `/showcase/` is for art and visual artifacts, figures built to be *looked at*.
   The test Nik stated (2026-12-08): **can the visitor put something in and get

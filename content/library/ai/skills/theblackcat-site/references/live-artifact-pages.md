@@ -105,7 +105,29 @@ asking:
 
 ## Pitfalls
 
-- **Hugo minifies rendered HTML with unquoted attributes.** `grep 'href="…slug…"'`
+- **A reserved word in a shader renders a black canvas that still returns 200.**
+  Grep the artifact's GLSL for reserved words used as identifiers (`active`,
+  `input`, `output`, `sample`, `filter`, `common`, `partition`, `resource`,
+  `cast`, `namespace`, `using`) before the first browser run. The program fails
+  to compile, the console prints a shader error, and the page sits black and
+  never reaches its reveal state — no failed HTTP request anywhere to hint at
+  it. This is the defect that justifies breaking byte-identical (hard rule 14):
+  rename the identifier, change nothing else, and say so in the write-up.
+- **Verifying a canvas artifact headlessly needs its own recipe.**
+  `playwright-core`'s entry point is a CJS default export —
+  `import pw from '<abs>/node_modules/playwright-core/index.js'; const { chromium } = pw;`
+  (a named import fails, and `NODE_PATH` does not apply to ESM). Launch with
+  `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --no-sandbox`,
+  and **poll the artifact's own ready marker on an interval** instead of one
+  long `waitForFunction`: a single call that returns early teaches you nothing.
+  Budget minutes, not seconds — an animation loop that clamps `delta` to a few
+  frames per second of simulated time stretches a 10s intro to ~80s under
+  software rendering. Measure the *saved PNG* (mean luminance, non-black %,
+  distinct colours); `drawImage` of a WebGL canvas without
+  `preserveDrawingBuffer` reads back empty and looks like a total failure that
+  is not there. Shoot thumbnails at the completed state — the loading veil is
+  the first thing a naive capture grabs.
+- **Do not "clean up" the artifact as you add it** — odd `<title>` prefixes, `grep 'href="…slug…"'`
   returns nothing on a perfectly healthy page (real link:
   `href=/TheBlackCat/<slug>/`). Search for the slug or the link text, never the
   quoted attribute, before concluding the body did not render.
@@ -116,6 +138,13 @@ asking:
   Fonts, icon packs). The site's no-third-party design rules govern layouts and
   assets, not a standalone page — do not silently rewrite or vendor someone's
   artifact. Ship it as-is and report the dependency list with an offer to vendor.
+  Exception worth taking unasked: a **library import** that would make the page
+  dead offline. Vendor the exact revision the artifact was written against under
+  `static/vendor/<lib>-<rev>/`, rewrite only the import map to relative paths,
+  record the fetched files' sha256 in the commit message, and finish with a
+  `grep -o 'https\?://[^"'"'"' ]*'` over the packaged file that returns zero hits.
+  Never downgrade the artifact to a library revision the site already vendors —
+  an ES-module artifact will not run against an older UMD build.
 - **Do not "clean up" the artifact as you add it** — odd `<title>` prefixes,
   emoji, inline data. Report the oddity and let Nik decide; byte-identical is the
   contract that makes the copy trustworthy.

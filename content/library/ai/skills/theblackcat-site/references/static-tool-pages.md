@@ -113,11 +113,46 @@ fails and a split commit ships a live page whose hub card 404s.
   `static/toolkit/thumbs/<slug>-{light,dark}.webp`, then let `check_tools.py`
   confirm both exist and are non-empty.
 
+## Moving a page between hubs (tools ⇄ showcase)
+
+Reclassification is five coordinated edits. Miss one and the page is stranded
+between hubs, or the old URL keeps serving a write-up nobody links to.
+
+1. `data/tools.yaml`: change `category` (`showcase` vs a working category) and
+   `kind` (`exhibit` for showcase; `app`/`utility` otherwise), and repoint
+   `writeup:`. Then fix the hand-typed counts in the section comments
+   (`# ── Showcase (16) ──`) — they are prose, and a second agent adding a row
+   will have made them stale before you got there; recount with
+   `python3 -c "import yaml,collections; d=yaml.safe_load(open('data/tools.yaml'));
+   print(collections.Counter(t['category'] for t in d['tools']))"` rather than
+   trusting the number you edited last time.
+2. `git mv` the write-up to the hub's convention and reshape the body, because
+   the front matter type and the headings differ: a tool is
+   `content/library/tools/<slug>.md` with `contenttype: reference` and
+   `## Read it` / `## What is inside`; a showcase piece is
+   `content/showcase/<slug>/index.md` with `contenttype: article` and
+   `## What it is` / `## What is in it` / `## Notes`.
+3. Grep the page for the write-up path: hand-written pages link it twice (a
+   button near the hero and a footer line), and both follow the move.
+4. Delete a `content/library/<domain>/` you created for that one item if it is
+   now empty — an empty domain renders a 0-count shelf chip on `/library/`. The
+   item keeps appearing under `/topics/<topic>/` through its `topics:` front
+   matter, which is the part that actually carried the user's intent.
+5. Verify per hub, not just per URL: `/tools/` must not mention the slug,
+   `/showcase/` must list it with both thumbnails and a working Write-up button,
+   the old content URL must 404, and the new one must 200 with the new
+   breadcrumb ("The BlackCat / Showcase") drawn by the toolkit from the registry.
+
 ## Reimplementing a spec sheet (non-interactive pages)
 
 A card set, material sheet or token deck is hosted as a page too — it is still a
 registry entry — but its build rules differ from a tool's.
 
+- **A sheet with no inputs belongs in `/showcase/`, not the workshop.** Copy
+  buttons are not a control surface and copying is not input; registering a
+  reference sheet as a tool splits the decision from the artifact and Nik will
+  move it back. Registry: `category: showcase`, `kind: exhibit`, write-up at
+  `content/showcase/<slug>/index.md` with `contenttype: article`.
 - **One backdrop, one variable.** Give every card the identical stage (same grid,
   same sample bands, same pane size) so the only thing that changes is the
   material. A per-card background turns a comparison into N unrelated pictures.
@@ -145,6 +180,17 @@ registry entry — but its build rules differ from a tool's.
   directory (`os.path.dirname(os.path.abspath(__file__))`) — never absolute
   scratch paths. The generated page is committed; CI and Pages never run the
   generator.
+- **`scripts/` needs approval, the scratch dir does not survive.** When the
+  builder cannot live in `scripts/`, park it at
+  `~/hermes/work/experiments/<slug>_build.py` and name that path in the
+  write-up's Notes. `~/.hermes/cache/scratch/` is pruned within a day, so a
+  builder left there dies before the second edit and the page becomes
+  unreproducible hand-written HTML.
+- **Prove a rebuild is faithful instead of eyeballing it:**
+  `diff <(git show origin/main:static/<slug>/index.html) <(cd ~/hermes/work/experiments && python3 <slug>_build.py >/dev/null && cat index.html)`
+  — only the lines you meant to change may differ. That diff is also the
+  cheapest evidence for Nik that the committed page really is the generator's
+  output and not a hand patch.
 - **Integrity contract**: with unchanged data, regenerating must reproduce the
   committed page sha256-identically. Check it after every generator edit — a
   diff you did not intend means the template changed semantics, not just
@@ -230,12 +276,18 @@ URL.createObjectURL = (b) => { window.__blobs.push(b); return orig(b); };
   (a tail sitting high, a fin too round); render the chosen shape big and look
   at the pixels before shipping.
 
-## Packaging a self-contained Three.js artifact (Showcase)
+## Packaging a self-contained artifact (Showcase)
 
 Art goes to `/showcase/`, not the workshop: a registry entry with
 `category: showcase` (the tools view filters that category out of every chip,
 count and grid), the artifact at `static/<slug>/index.html`, and its write-up at
-`content/showcase/<slug>/index.md` carrying `tool: <slug>`.
+`content/showcase/<slug>/index.md` (`contenttype: article`) carrying
+`tool: <slug>`.
+
+**Not every showcase piece is a canvas scene.** A single-file HTML/CSS study
+uses this whole contract too, but skips every vendoring, `data-exhibit` and
+shader bullet below — those exist for third-party Three.js artifacts. Read the
+section for the chrome/thumbnail/registry half and ignore the rest.
 
 - **Vendor the library, never a CDN.** `static/vendor/three/` holds one copy of
   three.js r128 + OrbitControls for every artifact page; the originals are

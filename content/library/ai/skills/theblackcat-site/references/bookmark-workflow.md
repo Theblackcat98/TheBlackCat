@@ -187,6 +187,12 @@ private notes — BlackCat is public.
   a group that already exists as its own page (or as its own bookmark) is indexed
   here with a cross-link and no re-annotation. Re-describing a twenty-repo list
   across two pages is exactly what that check prevents.
+- The remote can move between that check and your push (another agent pushes
+  `main` too) — re-verify `git log origin/main` is still your parent right
+  before committing a large batch, and re-run the group check after any
+  rebase, not just before the first commit.
+- **Before a multi-page build, re-sync and check for in-flight work by other agents.** `git fetch origin main` plus a topic/slug grep across `content/` — another agent may be mid-build on the same group, landing parallel collect: pages and canonical items without warning. URL dedupe alone misses it when their pages cover the same repos under different slugs. If their group pages already exist, verify their `collect:` targets resolve and build only what is missing.
+- **When repos recur across listicle posts, file per-repo canonical bookmarks once and aim `collect:` pages at them.** A flat annotated page per post duplicates facts across pages and forces a later migration. One canonical `library/<domain>/<repo>.md` per repo (bookmark, `status: filed`, stars/license/push in Notes) plus one `collect:` page per group; an overlap with an existing page becomes a pointer line, not a second copy.
 - Lint before committing: `scripts/lint_content.py <files>` needs PyYAML — if
   system `python3` lacks it, run it with a Python that has it (on this host,
   the Hermes venv python: `~/.hermes/hermes-agent/venv/bin/python`). CI

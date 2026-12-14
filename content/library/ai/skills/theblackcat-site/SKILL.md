@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.14.2
+version: 1.14.3
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -74,6 +74,7 @@ includes personal/private context, confirm before writing it into the repo.
 | Dead links, the weekly link-check issue, lychee/CI link checking | `references/link-check.md` |
 | Projects section, GitHub-repo sync, generated project pages | `references/projects-sync.md` |
 | Publish an HTML artifact as a live page (sent file → `static/<slug>/`) | `references/live-artifact-pages.md` |
+| Unify two self-contained HTML artifacts into one hosted page (scoped CSS, shimmed inits, token remap) | `references/merging-self-contained-pages.md` |
 | Build a hosted page we own — new tool, reimplementation, spec sheet, or a rework (registry, thumbs, generator, hub moves tools⇄showcase, local test loop) | `references/static-tool-pages.md` |
 | Past build/rendering incidents (context for debugging) | `references/theblackcat-*.md` |
 | Build/preview the site locally, or debug a template/section/CSS change before pushing | `references/local-preview.md` |

@@ -474,7 +474,19 @@ tools:
     related: [hermes-harness-flow, anatomy]
     added: "2026-10-31"
 
-  # ── Showcase (16) ──────────────────────────────────────────────────────────
+  # ── Showcase (17) ──────────────────────────────────────────────────────────
+  - id: interface-lexicon
+    name: Interface Lexicon
+    url: interface-lexicon/
+    writeup: showcase/interface-lexicon/
+    category: showcase
+    kind: exhibit
+    short: "88 UI/UX terms and 42 multi-control anatomy labs across nine domains, every entry a live demo."
+    desc: "A single-page reference for interface design: 89 glossary entries each paired with a working demo and 42 component-anatomy labs merged into the same nine domain sections — searchable, filterable, a quick-jump palette, a layout inspector that overlays padding and margin on every canvas, and light/dark from the site theme."
+    tags: [design, ui, web-design, css]
+    related: [tui-design-study, anatomy]
+    added: "2026-12-14"
+
   - id: loader-atlas
     name: Loader Atlas
     url: loader-atlas/

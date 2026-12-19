@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "scope": "public, non-fork, non-archived owner repositories; todos = open GitHub Issues",
  "private_skipped": 0,
  "summary": {
@@ -1791,7 +1791,7 @@
    "language": "HTML",
    "license": null,
    "stars": 1,
-   "pushed_at": "2026-12-17",
+   "pushed_at": "2026-12-18",
    "health": 83,
    "missing": [
     "license"
@@ -1881,6 +1881,28 @@
    "prs": []
   },
   {
+   "name": "cardputer-voice",
+   "url": "https://github.com/Theblackcat98/cardputer-voice",
+   "description": "M5Stack Cardputer push-to-talk voice client for a local llama.cpp server, plus a server status dashboard. All STT/LLM/TTS runs on your own hardware.",
+   "topics": [
+    "hardware",
+    "llm",
+    "stt",
+    "voice"
+   ],
+   "language": "HTML",
+   "license": null,
+   "stars": 0,
+   "pushed_at": "2026-09-19",
+   "health": 67,
+   "missing": [
+    "license",
+    "pushed<90d"
+   ],
+   "issues": [],
+   "prs": []
+  },
+  {
    "name": "ASCII-Everything",
    "url": "https://github.com/Theblackcat98/ASCII-Everything",
    "description": "A collection of python and javascripts tools and programs I made to play with the terminal.",
@@ -1923,27 +1945,6 @@
    "prs": []
   },
   {
-   "name": "cardputer-voice",
-   "url": "https://github.com/Theblackcat98/cardputer-voice",
-   "description": "M5Stack Cardputer push-to-talk voice client for a local llama.cpp server, plus a server status dashboard. All STT/LLM/TTS runs on your own hardware.",
-   "topics": [
-    "hardware",
-    "llm",
-    "stt",
-    "voice"
-   ],
-   "language": "HTML",
-   "license": null,
-   "stars": 0,
-   "pushed_at": "2026-09-19",
-   "health": 83,
-   "missing": [
-    "license"
-   ],
-   "issues": [],
-   "prs": []
-  },
-  {
    "name": "ESP32-CANBUS",
    "url": "https://github.com/Theblackcat98/ESP32-CANBUS",
    "description": "Research notes and experiments on the ESP32 CAN bus peripheral.",
@@ -1972,7 +1973,7 @@
    "language": "JavaScript",
    "license": "MIT",
    "stars": 0,
-   "pushed_at": "2026-12-18",
+   "pushed_at": "2026-12-19",
    "health": 83,
    "missing": [
     "topics>=3"

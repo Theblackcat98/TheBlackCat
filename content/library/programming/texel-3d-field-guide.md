@@ -13,9 +13,9 @@ tags:
   - shaders
   - reference
   - threejs
-status: inbox
+status: filed
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-20
 ---
 
 ## Why I saved this

@@ -107,11 +107,65 @@ fails and a split commit ships a live page whose hub card 404s.
   host. Fallback with the same contract — serve a **copy** of `static/` with a
   synthesised `toolkit/registry.json` (the `data/tools.yaml` dict dumped as JSON
   at that path) so the toolkit bar actually mounts and lands in the shot; without
-  it the bar never draws and the thumbnail silently ships with no chrome. Set the
-  scheme with `localStorage.setItem('bc-theme','light'|'dark')` and reload,
-  screenshot 1280×800 at DPR 1, resize to 640×400, save WebP q82 as
+  it the bar never draws and the thumbnail silently ships with no chrome. Build
+  the serving dir as `<tmp>/toolkit/{toolkit.css,toolkit.js,registry.json}` plus
+  a `fonts` symlink to `static/fonts` and `<tmp>/<slug>/index.html`; the
+  `registry.json` lives only there — `check_tools.py` fails if one appears in
+  the committed `static/toolkit/`. Set the scheme with `addInitScript` before
+  navigation (`localStorage.setItem('bc-theme', 'light'|'dark')`); setting it
+  after `goto` races the toolkit's init read. Seed the app's own localStorage
+  after the first load, reload, wait for `.tk-bar` **and** a page marker, assert
+  the computed body background is the page's intended colour, screenshot
+  1280×800 at DPR 1, resize to 640×400, save WebP q82 as
   `static/toolkit/thumbs/<slug>-{light,dark}.webp`, then let `check_tools.py`
   confirm both exist and are non-empty.
+- **No working category fits? Add one to the registry.** `data/tools.yaml`
+  opens with a `categories:` list (`id`, `name`, `blurb`); add the new entry
+  there and a matching `# ── <Name> (N) ──` section comment + row block in the
+  tools list. `layouts/partials/lists/tools.html` and `check_tools.py` both
+  read the list dynamically (chip count, `len $cats` kicker), and a category
+  with one tool renders fine. `AGENTS.md` names a fixed category set, so call
+  the new category out in the reply — it is a visible chip on `/tools/` and
+  Nik may prefer another home.
+
+## Hosting an app that keeps its own art direction
+
+An app built outside the workshop (its own paper palette, serif display face,
+CSS variables) is hosted as a normal tool, but the page is its **own** design,
+not the workshop's `--tk-*` system. Three things break if you treat it like a
+standard tool page:
+
+- **Add `data-exhibit` to `<html>`.** `toolkit.css` loads after the page's own
+  `<style>` and its `:root:not([data-exhibit])` block re-declares `--paper`,
+  `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--line2`, `--shadow`,
+  `--mono` as `light-dark()` tokens. A page that already defines any of those
+  names gets half-overridden: in the dark scheme `--paper`/`--ink` flip while
+  the page's own `--card`/`--accent` stay light, so cards render light text on
+  cream. With `data-exhibit` the whole block (and the `h1` font rule) is
+  skipped while `.tk-bar` still mounts and themes — the bar reads `--tk-*`
+  tokens only. This applies to tool pages too, not just showcase artifacts.
+- **The page's own sticky header must stop sticking.** `.tk-bar` is
+  `position:sticky; top:0; z-index:90`; a page mast at `sticky top:0` with a
+  lower z-index scrolls under it and disappears. In the hosted build set
+  `.mast{position:relative;top:auto;z-index:1}` so the toolkit bar is the only
+  sticky bar. Verify by scrolling: bar `top` stays 0, the page mast goes
+  negative.
+- **Generate the hosted variant from the same source as the standalone/LAN
+  file.** Keep one `template.html` + `build.py` for the standalone artifact and
+  a small `build_site.py` that inlines the same data and adds the chrome block
+  (meta description, canonical, OG, `WebApplication` JSON-LD, toolkit css/js
+  with `data-tool`, the `tk-fallback` link, `data-exhibit`, the non-sticky mast
+  override). Do not hand-fork the HTML: a later fix to the app then has to be
+  applied twice. The standalone artifact stays untouched; the hosted file is
+  copied into the `origin/main` worktree as `static/<slug>/index.html`.
+
+Verification for the hosted variant of a self-styled app: on both localhost and
+the live URL assert `.tk-bar` exists, the page's computed body background is
+its own palette colour (not the workshop's), the app's primary flow still logs
+state, the viewport has no horizontal overflow at 390 px, and the resource list
+has no third-party hosts. The toolkit breadcrumb reads `The BlackCat / Tools /
+<Category>` — it does not print the tool title, so an empty `.tk-crumbs__current`
+is normal, not a missing registry row.
 
 ## Moving a page between hubs (tools ⇄ showcase)
 

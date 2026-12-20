@@ -1,7 +1,7 @@
 ---
 name: theblackcat-site
 description: "Operate Nik's TheBlackCat site: save bookmarks, write blog posts (draft-flag flow), weekly triage, and maintain the Hugo repo safely."
-version: 1.14.3
+version: 1.14.4
 author: Hermes Agent
 license: MIT
 platforms: [linux]
@@ -139,10 +139,14 @@ includes personal/private context, confirm before writing it into the repo.
    Safe move when it is not `main`: commit anyway, push with
    `git push origin HEAD:main` (a fast-forward when your commit's parent is
    `origin/main`), then restore their ref with `git reset --keep <their-old-tip>`
-   — `--keep` moves the branch back to their tip while preserving their
+   —   `--keep` moves the branch back to their tip while preserving their
    uncommitted edits. **Never `rebase origin/main` with their branch checked
    out**: the rebase replays only YOUR commits and silently drops their unpushed
-   tip commit.
+   tip commit. A detached-worktree `git push origin HEAD:main` can print a
+   `remote: - Cannot update this protected ref.` warning in the same output as
+   a successful `old..new  HEAD -> main` ref update; confirm the ref moved with
+   `git ls-remote origin refs/heads/main` and gate on the CI run whose `headSha`
+   is yours before reporting success.
 12. **Long verification loops need a visible pulse.** After several minutes of
    tool calls with nothing said (hugo builds, lychee sweeps, CI waits), send one
    line: what is verified, what is left. Silence reads as a stall and Nik will
@@ -311,7 +315,11 @@ includes personal/private context, confirm before writing it into the repo.
   with `data-tool="<slug>"`, carry meta description + canonical + `og:image` + JSON-LD,
   keep a `<a class="back" href="../tools/">` fallback, avoid
   `@media (prefers-color-scheme)` (use `light-dark()` / `--tk-*` tokens) and avoid a second
-  theme toggle; then the registry row (id/url/writeup/category/kind/short/desc/tags/added),
+  theme toggle. A page that brings its **own** fixed palette needs `data-exhibit` on
+  `<html>` (the workshop token block re-declares `--paper`, `--ink`, `--muted`, `--line`
+  and would half-override it) and its own sticky header made non-sticky under
+  the toolkit bar — see `references/static-tool-pages.md` § Hosting an app that keeps its
+  own art direction. Then the registry row (id/url/writeup/category/kind/short/desc/tags/added),
   the write-up with `tool: <slug>` in its front matter, and BOTH 640x400 thumbnails
   (`static/toolkit/thumbs/<slug>-{light,dark}.webp`) land in the same commit.
   `scripts/shoot_tools.py` needs a local Hugo build, which a small host may not have —

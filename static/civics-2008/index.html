@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en" data-exhibit>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Civics 2008 · The 100 Questions</title>
+<meta name="theme-color" content="#1a2334">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a2334'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23d9b25e'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f1e9da; --card:#fbf7ed; --card2:#f5eee0;
+  --ink:#1a2334; --ink2:#3b4558; --muted:#756e5f;
+  --line:#d6cbb5; --line2:#bcb098;
+  --red:#ae3624; --blue:#1f3b66; --green:#2e6a48; --amber:#a9761d; --gold:#c9a24a;
+  --shadow:3px 3px 0 rgba(26,35,52,.16);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;
+  background-image:radial-gradient(rgba(26,35,52,.06) 1px, transparent 1.2px);background-size:20px 20px}
+button,input,select,textarea{font-family:inherit}
+button{touch-action:manipulation}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+
+/* ---------- masthead ---------- */
+.mast{background:var(--ink);color:#f4eee1;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--red)}
+.mast-in{max-width:var(--maxw);margin:0 auto;padding:12px 20px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:#d9b25e;font-size:18px;flex:none;font-family:var(--serif)}
+.kicker{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#b3ab97}
+.mast h1{font-size:25px;margin:0;line-height:1.1;color:#f7f1e3}
+.tabs{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;background:none;border:0;color:#a8a291;font:600 11.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;padding:11px 14px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:#e6dfcf}
+.tabs button.on{color:#f7f1e3;border-color:#d9b25e}
+@media(min-width:760px){
+  .mast-in{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:14px}
+  .tabs{margin-top:0}
+  .tabs button{padding:12px 16px 13px}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:22px 20px 90px}
+.kicker2{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow);padding:24px}
+.btn{font:600 13px/1 var(--sans);letter-spacing:.03em;padding:13px 18px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:2px 2px 0 var(--ink);transition:transform .05s ease;text-decoration:none;min-height:44px}
+.btn:hover{background:#fffdf6}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff8ec;box-shadow:2px 2px 0 var(--ink)}
+.btn.primary:hover{background:#bd3e2b}
+.btn.green{background:var(--green);border-color:var(--green);color:#f5f1e4}
+.btn.green:hover{background:#357a53}
+.btn.ghost{box-shadow:none;border-color:var(--line2);background:transparent}
+.btn.ghost:hover{background:var(--card2)}
+.btn.sm{padding:8px 12px;font-size:12px;min-height:36px;box-shadow:1px 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px}
+.chip{appearance:none;border:1px solid var(--line2);background:var(--card);color:var(--ink2);font:600 12px/1 var(--sans);padding:8px 12px;cursor:pointer;border-radius:999px;min-height:36px}
+.chip.on{background:var(--ink);color:#f4eee1;border-color:var(--ink)}
+.fine{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:1.35fr .95fr;gap:28px;padding:30px;border:1px solid var(--line2);background:var(--card);box-shadow:var(--shadow);align-items:start}
+.hero-t{font-size:40px;line-height:1.06;margin:8px 0 12px;letter-spacing:-.005em}
+.hero-p{font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--ink2);margin:0 0 20px;max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.prog-blk{border-left:1px dashed var(--line2);padding-left:26px}
+.prog-h{font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.prog-num{font-family:var(--serif);font-size:58px;line-height:1;margin:8px 0 10px}
+.prog-num small{font-size:19px;color:var(--muted);font-family:var(--sans);margin-left:4px}
+.bar{height:9px;background:#e4dac5;border:1px solid var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s ease}
+.prog-sub{font-size:12.5px;color:var(--muted);margin-top:7px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.stats-row b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.1}
+.stats-row span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.sec{margin-top:34px}
+.sec-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec-title{font-family:var(--serif);font-size:23px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--line2);vertical-align:-2px;margin-right:5px}
+.lg0{background:#efe7d7}.lg1{background:#dc9f8b}.lg2{background:#e4c17c}.lg3{background:#376a4a}
+.grid100{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:560px}
+.cell{position:relative;aspect-ratio:1;border:1px solid var(--line2);display:grid;place-items:center;font:600 11px/1 var(--mono);cursor:pointer;background:#efe7d7;color:#8b8270;padding:0;border-radius:2px}
+.cell:hover{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.cell.b1{background:#dc9f8b;color:#3a1d14;border-color:#b97b66}
+.cell.b2{background:#e4c17c;color:#3d2c0c;border-color:#bd9950}
+.cell.b3{background:#376a4a;color:#f2eddc;border-color:#2a523a}
+.cell.star::before{content:'';position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.glance{display:grid;grid-template-columns:minmax(0,560px) minmax(220px,280px);gap:30px;align-items:stretch}
+.glance-side{border-left:1px dashed var(--line2);padding-left:24px}
+.glance-side h4{font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.legend-v{display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--ink2)}
+.legend-v span{display:flex;align-items:center;gap:9px}
+.legend-v i{width:14px;height:14px;border:1px solid var(--line2);flex:none}
+.legend-v i.dotgold{border-radius:50%;border-color:var(--gold);background:var(--gold);width:8px;height:8px;margin:0 3px}
+.glance-side .btn{margin-top:16px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.list li:last-child{border-bottom:0}
+.list .ln{font:600 11px var(--mono);color:var(--muted);flex:none;width:26px}
+.list .lt{flex:1;font-family:var(--serif);font-size:16px;line-height:1.3}
+.list .lp{font:600 11px var(--mono);color:var(--red);flex:none}
+.empty{font-family:var(--serif);font-size:15px;color:var(--muted);font-style:italic}
+.sess{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sess:last-child{border-bottom:0}
+.sess .sd{font:600 11.5px var(--mono);color:var(--muted);width:78px;flex:none}
+.sess .sm{flex:1;color:var(--ink2)}
+.sess .sc{font:700 12px var(--mono)}
+.sess .ok{color:var(--green)}.sess .no{color:var(--red)}
+
+/* ---------- study ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);padding:0 12px;min-height:44px}
+.search input{border:0;outline:0;background:transparent;flex:1;font-size:14.5px;color:var(--ink);padding:10px 0;min-width:0}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.sec-h .sk{font-family:var(--serif);font-size:19px}
+.sec-h .ss{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sec-h .sc{margin-left:auto;font:600 11px var(--mono);color:var(--muted)}
+details.qrow{border-bottom:1px solid var(--line);background:transparent}
+details.qrow[open]{background:var(--card)}
+details.qrow summary{list-style:none;display:flex;align-items:baseline;gap:12px;padding:11px 6px;cursor:pointer}
+details.qrow summary::-webkit-details-marker{display:none}
+.qrow .num{font:600 11px var(--mono);color:var(--muted);width:26px;flex:none}
+.qrow .qt{flex:1;font-family:var(--serif);font-size:17px;line-height:1.3}
+.qrow .stat{font:600 11px var(--mono);color:var(--muted);flex:none;white-space:nowrap}
+.qrow .stat.ok{color:var(--green)}
+.qrow .stat.bad{color:var(--red)}
+.qrow .st{color:var(--gold);font-size:12px;flex:none}
+.qbody{padding:2px 6px 18px 38px}
+@media(max-width:719px){.qbody{padding-left:6px}}
+
+.ans-lbl{font:700 10.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.ans{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.ans li{position:relative;padding:9px 14px 9px 32px;border:1px dashed var(--line2);background:var(--card2);font-family:var(--serif);font-size:18px;line-height:1.3}
+.ans li::before{content:'▸';position:absolute;left:12px;top:8px;color:var(--red);font-size:15px}
+.ans li.mine{border-style:solid;border-color:var(--green);background:#e8efe6}
+.ans li.mine::before{content:'✓';color:var(--green);font-weight:700}
+.callout{border-left:3px solid var(--amber);background:#f6ead0;padding:10px 14px;font-size:13.5px;color:#4b3a14;margin-top:14px}
+.qstats{font:500 11.5px var(--mono);color:var(--muted);margin-top:14px;letter-spacing:.02em}
+
+/* ---------- quiz card ---------- */
+.quizhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qcount{font:700 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;background:#e4dac5;border:1px solid var(--line2)}
+.dot.ok{background:var(--green);border-color:var(--green)}
+.dot.bad{background:var(--red);border-color:var(--red)}
+.dot.cur{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.qcard{background:var(--card);border:1px solid var(--line2);box-shadow:6px 6px 0 rgba(26,35,52,.14);padding:30px 32px;position:relative}
+.qmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:700 10.5px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.qmeta .qn{color:var(--red)}
+.qmeta .badge{border:1px solid var(--gold);color:#7c5c12;background:#f6e7c2;padding:4px 7px;border-radius:2px;letter-spacing:.08em}
+.qmeta .badge.you{border-color:var(--green);color:var(--green);background:#e6efe5}
+.qtext{font-family:var(--serif);font-size:clamp(24px,3.3vw,34px);line-height:1.16;margin:14px 0 22px;letter-spacing:-.003em}
+.typed{width:100%;border:0;border-bottom:1px dashed var(--line2);background:transparent;font-family:var(--serif);font-size:18px;padding:10px 2px;color:var(--ink);outline:0}
+.typed:focus{border-bottom-color:var(--ink)}
+.typed::placeholder{color:#a39a86;font-style:italic}
+.qactions{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.grade .btn{min-height:56px;font-size:14.5px}
+.kbd{font:500 11px var(--mono);color:var(--muted)}
+.reveal-ans{margin-top:4px}
+.qfoot{margin-top:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.progressline{font:600 12px var(--mono);color:var(--muted)}
+
+/* ---------- result / stamp ---------- */
+.result{position:relative;padding:34px;overflow:hidden}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.res-score{font-family:var(--serif);font-size:64px;line-height:1;margin:10px 0 4px}
+.res-score small{font-size:22px;color:var(--muted);font-family:var(--sans)}
+.res-line{font-family:var(--serif);font-size:18px;color:var(--ink2);margin:0;max-width:38ch}
+.stamp{display:inline-block;border:4px double var(--red);color:var(--red);font:800 32px/1 var(--serif);letter-spacing:.18em;padding:12px 20px 10px 26px;transform:rotate(-5deg);text-transform:uppercase;border-radius:4px;opacity:.92;background:rgba(174,54,36,.04);flex:none}
+.stamp.fail{border-color:var(--muted);color:var(--muted);background:rgba(117,110,95,.05)}
+.missed{margin-top:26px}
+.missed h3{font-size:18px;margin:0 0 4px}
+.missed .mi{padding:14px 0;border-top:1px solid var(--line)}
+.missed .mi .mq{font-family:var(--serif);font-size:17px;line-height:1.3}
+.missed .mi .ma{font-size:13.5px;color:var(--ink2);margin-top:5px}
+.missed .mi .ma b{color:var(--green)}
+
+/* ---------- practice ---------- */
+.pstart{max-width:640px}
+.pstart h2{font-size:28px;margin:6px 0 8px}
+.opt-row{margin-top:18px}
+.opt-row .lbl{font:700 10.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pside{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.pcount{display:flex;gap:14px;font:600 12px var(--mono);color:var(--muted)}
+.pcount .r{color:var(--green)}.pcount .w{color:var(--red)}
+
+/* ---------- log ---------- */
+.log-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel h2{font-size:21px;margin:0 0 4px}
+.panel .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font:700 10px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.field input{width:100%;border:1px solid var(--line2);background:#fffdf6;padding:10px 11px;font-size:14px;color:var(--ink);min-height:42px;border-radius:2px}
+.field input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.field .def{font-size:11px;color:var(--muted);margin-top:4px}
+.fgroup-h{font:700 10.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin:18px 0 10px}
+.fgroup-h:first-of-type{margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font:700 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 8px 8px 0;border-bottom:1px solid var(--line2)}
+.tbl td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl .mono{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.tbl .r{color:var(--green);font-weight:700}
+.tbl .w{color:var(--red);font-weight:700}
+.evrow{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.evrow .et{font:500 11px var(--mono);color:var(--muted);width:112px;flex:none}
+.evrow .en{font:600 11px var(--mono);width:30px;flex:none;color:var(--muted)}
+.evrow .eq{flex:1;font-family:var(--serif);font-size:15px;line-height:1.3}
+.evrow .eo{font-weight:700;flex:none}
+.evrow .eo.r{color:var(--green)}.evrow .eo.w{color:var(--red)}
+.evrow .em{font:500 10.5px var(--mono);color:var(--muted);flex:none;letter-spacing:.06em;text-transform:uppercase}
+.more{width:100%;margin-top:12px}
+.note-line{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;font:600 11px var(--mono);color:var(--muted)}
+.kv span{border:1px solid var(--line2);padding:4px 7px;border-radius:2px;background:var(--card2)}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;background:rgba(18,24,36,.58);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.sheet-card{background:var(--card);border:1px solid var(--line2);max-width:660px;width:100%;max-height:90vh;overflow:auto;padding:26px 26px 30px;box-shadow:0 18px 50px rgba(0,0,0,.35);position:relative}
+.sheet-close{position:absolute;top:12px;right:12px;appearance:none;border:1px solid var(--line2);background:var(--card2);width:38px;height:38px;font-size:18px;cursor:pointer;color:var(--ink);border-radius:2px}
+.sheet-q{font-family:var(--serif);font-size:26px;line-height:1.2;margin:12px 26px 4px 0}
+@media(min-width:720px){.sheet{align-items:center;padding:24px}}
+
+/* ---------- toasts ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#f6f0e2;font:600 12.5px var(--sans);padding:11px 16px;z-index:200;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:88vw;text-align:center}
+.toast.on{opacity:1}
+
+/* ---------- mobile ---------- */
+@media(max-width:719px){
+  .mast-in{padding:10px 14px 0}
+  .mast h1{font-size:21px}
+  .seal{width:32px;height:32px;font-size:15px}
+  .kicker{font-size:9.5px}
+  .tabs button{flex:1;padding:10px 4px 11px;font-size:10px;letter-spacing:.09em;text-align:center}
+  .wrap{padding:14px 14px 84px}
+  .hero{grid-template-columns:1fr;padding:20px;gap:18px}
+  .hero-t{font-size:31px}
+  .hero-p{font-size:16.5px}
+  .prog-blk{border-left:0;border-top:1px dashed var(--line2);padding-left:0;padding-top:16px}
+  .prog-num{font-size:48px}
+  .panel{padding:18px}
+  .two-col,.log-grid{grid-template-columns:1fr;gap:18px}
+  .glance{grid-template-columns:1fr;gap:16px}
+  .glance-side{border-left:0;padding-left:0;border-top:1px dashed var(--line2);padding-top:16px}
+  .grid100{gap:3px;max-width:none}
+  .cell{font-size:9.5px}
+  .qcard{padding:22px 18px;box-shadow:4px 4px 0 rgba(26,35,52,.14)}
+  .result{padding:22px 18px}
+  .stamp{font-size:24px;letter-spacing:.14em;padding:10px 14px 8px 18px}
+  .res-score{font-size:52px}
+  .fields{grid-template-columns:1fr}
+  .evrow .et{width:66px}
+  .evrow .em{display:none}
+  .grade{grid-template-columns:1fr}
+  .toolbar{gap:8px}
+  .search{flex:1 1 100%}
+  .grade .btn{min-height:52px}
+  .ans li{font-size:17px}
+}
+@media(max-width:380px){
+  .cell{font-size:8.5px}
+}
+</style>
+
+<meta name="description" content="Study app for the 2008 U.S. naturalization civics test: all 100 official questions with every accepted answer, a 10-question random test, smart practice weighted toward what you keep missing, and a right/wrong log saved in your browser.">
+<link rel="canonical" href="https://theblackcat98.github.io/TheBlackCat/civics-2008/">
+<meta property="og:title" content="Civics 2008 · The 100 Questions">
+<meta property="og:description" content="Study app for the 2008 U.S. naturalization civics test: all 100 official questions with every accepted answer, a 10-question random test, smart practice weighted toward what you keep missing, and a right/wrong log saved in your browser.">
+<meta property="og:url" content="https://theblackcat98.github.io/TheBlackCat/civics-2008/">
+<meta property="og:image" content="https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/civics-2008-light.webp">
+<script type="application/ld+json" data-tk-ld>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Civics 2008 · The 100 Questions", "description": "Study app for the 2008 U.S. naturalization civics test: all 100 official questions with every accepted answer, a 10-question random test, smart practice weighted toward what you keep missing, and a right/wrong log saved in your browser.", "url": "https://theblackcat98.github.io/TheBlackCat/civics-2008/", "image": "https://theblackcat98.github.io/TheBlackCat/toolkit/thumbs/civics-2008-light.webp", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="../toolkit/toolkit.css?v=1">
+<script src="../toolkit/toolkit.js?v=1" defer data-tool="civics-2008"></script>
+<style>/* workshop chrome: the toolkit bar owns the sticky top edge */
+.mast{position:relative;top:auto;z-index:1}
+</style>
+</head>
+<body>
+<a class="back tk-fallback" href="../tools/">&larr; All tools</a>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">★</div>
+      <div>
+        <div class="kicker">U.S. Naturalization Test · 2008 version</div>
+        <h1>The 100 Questions</h1>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button data-tab="home" onclick="go('home')">Home</button>
+      <button data-tab="study" onclick="go('study')">Questions</button>
+      <button data-tab="test" onclick="go('test')">Test</button>
+      <button data-tab="practice" onclick="go('practice')">Practice</button>
+      <button data-tab="log" onclick="go('log')">Log</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section id="v-home" class="view" hidden></section>
+  <section id="v-study" class="view" hidden></section>
+  <section id="v-test" class="view" hidden></section>
+  <section id="v-practice" class="view" hidden></section>
+  <section id="v-log" class="view" hidden></section>
+</main>
+
+<div id="sheet" class="sheet" hidden onclick="if(event.target===this)closeSheet()">
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <button class="sheet-close" onclick="closeSheet()" aria-label="Close">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+const DATA = {"meta":{"title":"2008 Civics Test (U.S. naturalization) — 100 questions","source":"USCIS, Civics Questions and Answers (2008 version), M-1778 / OoC_100_Questions_2008_Civics_Test_V1.pdf (rev. 08/21)","retrieved":"2026-12-20","testFormat":"Oral test: USCIS asks up to 10 of the 100 questions; answer 6 correctly to pass. Applicants 65+ who have been LPRs for 20+ years study only the 20 asterisked questions (10 asked, 6 to pass).","officialUpdates":"https://www.uscis.gov/citizenship/testupdates","officials":{"28":{"label":"President","value":"Donald J. Trump","officially":["Donald J. Trump","Donald Trump","Trump"]},"29":{"label":"Vice President","value":"JD Vance","officially":["JD Vance","Vance"]},"39":{"label":"Justices on the Supreme Court","value":"nine (9)","officially":["nine (9)"]},"40":{"label":"Chief Justice","value":"John Roberts","officially":["John Roberts","John G. Roberts, Jr."]},"46":{"label":"Party of the President","value":"Republican (Party)","officially":["Republican (Party)"]},"47":{"label":"Speaker of the House","value":"Mike Johnson","officially":["Mike Johnson","Johnson","James Michael Johnson (birth name)"]}}},"sections":[{"id":"gov-a","name":"American Government","sub":"A · Principles of American Democracy"},{"id":"gov-b","name":"American Government","sub":"B · System of Government"},{"id":"gov-c","name":"American Government","sub":"C · Rights and Responsibilities"},{"id":"hist-a","name":"American History","sub":"A · Colonial Period and Independence"},{"id":"hist-b","name":"American History","sub":"B · 1800s"},{"id":"hist-c","name":"American History","sub":"C · Recent American History"},{"id":"civ-a","name":"Integrated Civics","sub":"A · Geography"},{"id":"civ-b","name":"Integrated Civics","sub":"B · Symbols"},{"id":"civ-c","name":"Integrated Civics","sub":"C · Holidays"}],"questions":[{"id":1,"sec":"gov-a","q":"What is the supreme law of the land?","a":["the Constitution"],"star":false,"kind":null},{"id":2,"sec":"gov-a","q":"What does the Constitution do?","a":["sets up the government","defines the government","protects basic rights of Americans"],"star":false,"kind":null},{"id":3,"sec":"gov-a","q":"The idea of self-government is in the first three words of the Constitution. What are these words?","a":["We the People"],"star":false,"kind":null},{"id":4,"sec":"gov-a","q":"What is an amendment?","a":["a change (to the Constitution)","an addition (to the Constitution)"],"star":false,"kind":null},{"id":5,"sec":"gov-a","q":"What do we call the first ten amendments to the Constitution?","a":["the Bill of Rights"],"star":false,"kind":null},{"id":6,"sec":"gov-a","q":"What is one right or freedom from the First Amendment?","a":["speech","religion","assembly","press","petition the government"],"star":true,"kind":null},{"id":7,"sec":"gov-a","q":"How many amendments does the Constitution have?","a":["twenty-seven (27)"],"star":false,"kind":null},{"id":8,"sec":"gov-a","q":"What did the Declaration of Independence do?","a":["announced our independence (from Great Britain)","declared our independence (from Great Britain)","said that the United States is free (from Great Britain)"],"star":false,"kind":null},{"id":9,"sec":"gov-a","q":"What are two rights in the Declaration of Independence?","a":["life","liberty","pursuit of happiness"],"star":false,"kind":null,"need":2,"note":"Give two of these."},{"id":10,"sec":"gov-a","q":"What is freedom of religion?","a":["You can practice any religion, or not practice a religion."],"star":false,"kind":null},{"id":11,"sec":"gov-a","q":"What is the economic system in the United States?","a":["capitalist economy","market economy"],"star":true,"kind":null},{"id":12,"sec":"gov-a","q":"What is the “rule of law”?","a":["Everyone must follow the law.","Leaders must obey the law.","Government must obey the law.","No one is above the law."],"star":false,"kind":null},{"id":13,"sec":"gov-b","q":"Name one branch or part of the government.","a":["Congress","legislative","President","executive","the courts","judicial"],"star":true,"kind":null},{"id":14,"sec":"gov-b","q":"What stops one branch of government from becoming too powerful?","a":["checks and balances","separation of powers"],"star":false,"kind":null},{"id":15,"sec":"gov-b","q":"Who is in charge of the executive branch?","a":["the President"],"star":false,"kind":null},{"id":16,"sec":"gov-b","q":"Who makes federal laws?","a":["Congress","Senate and House (of Representatives)","(U.S. or national) legislature"],"star":false,"kind":null},{"id":17,"sec":"gov-b","q":"What are the two parts of the U.S. Congress?","a":["the Senate and House (of Representatives)"],"star":true,"kind":null},{"id":18,"sec":"gov-b","q":"How many U.S. Senators are there?","a":["one hundred (100)"],"star":false,"kind":null},{"id":19,"sec":"gov-b","q":"We elect a U.S. Senator for how many years?","a":["six (6)"],"star":false,"kind":null},{"id":20,"sec":"gov-b","q":"Who is one of your state’s U.S. Senators now?","a":[],"star":true,"kind":"varies","note":"Answers will vary. District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. Senators."},{"id":21,"sec":"gov-b","q":"The House of Representatives has how many voting members?","a":["four hundred thirty-five (435)"],"star":false,"kind":null},{"id":22,"sec":"gov-b","q":"We elect a U.S. Representative for how many years?","a":["two (2)"],"star":false,"kind":null},{"id":23,"sec":"gov-b","q":"Name your U.S. Representative.","a":[],"star":false,"kind":"varies","note":"Answers will vary. Residents of territories with nonvoting Delegates or Resident Commissioners may give that Delegate or Commissioner. Also acceptable: that the territory has no (voting) Representatives in Congress."},{"id":24,"sec":"gov-b","q":"Who does a U.S. Senator represent?","a":["all people of the state"],"star":false,"kind":null},{"id":25,"sec":"gov-b","q":"Why do some states have more Representatives than other states?","a":["(because of) the state’s population","(because) they have more people","(because) some states have more people"],"star":false,"kind":null},{"id":26,"sec":"gov-b","q":"We elect a President for how many years?","a":["four (4)"],"star":false,"kind":null},{"id":27,"sec":"gov-b","q":"In what month do we vote for President?","a":["November"],"star":true,"kind":null},{"id":28,"sec":"gov-b","q":"What is the name of the President of the United States now?","a":["Donald J. Trump","Donald Trump","Trump"],"star":true,"kind":"dynamic"},{"id":29,"sec":"gov-b","q":"What is the name of the Vice President of the United States now?","a":["JD Vance","Vance"],"star":false,"kind":"dynamic"},{"id":30,"sec":"gov-b","q":"If the President can no longer serve, who becomes President?","a":["the Vice President"],"star":false,"kind":null},{"id":31,"sec":"gov-b","q":"If both the President and the Vice President can no longer serve, who becomes President?","a":["the Speaker of the House"],"star":false,"kind":null},{"id":32,"sec":"gov-b","q":"Who is the Commander in Chief of the military?","a":["the President"],"star":false,"kind":null},{"id":33,"sec":"gov-b","q":"Who signs bills to become laws?","a":["the President"],"star":false,"kind":null},{"id":34,"sec":"gov-b","q":"Who vetoes bills?","a":["the President"],"star":false,"kind":null},{"id":35,"sec":"gov-b","q":"What does the President’s Cabinet do?","a":["advises the President"],"star":false,"kind":null},{"id":36,"sec":"gov-b","q":"What are two Cabinet-level positions?","a":["Secretary of Agriculture","Secretary of Commerce","Secretary of Defense","Secretary of Education","Secretary of Energy","Secretary of Health and Human Services","Secretary of Homeland Security","Secretary of Housing and Urban Development","Secretary of the Interior","Secretary of Labor","Secretary of State","Secretary of Transportation","Secretary of the Treasury","Secretary of Veterans Affairs","Attorney General","Vice President"],"star":false,"kind":null,"need":2,"note":"Give two Cabinet-level positions from the list."},{"id":37,"sec":"gov-b","q":"What does the judicial branch do?","a":["reviews laws","explains laws","resolves disputes (disagreements)","decides if a law goes against the Constitution"],"star":false,"kind":null},{"id":38,"sec":"gov-b","q":"What is the highest court in the United States?","a":["the Supreme Court"],"star":false,"kind":null},{"id":39,"sec":"gov-b","q":"How many justices are on the Supreme Court?","a":["nine (9)"],"star":false,"kind":"dynamic"},{"id":40,"sec":"gov-b","q":"Who is the Chief Justice of the United States now?","a":["John Roberts","John G. Roberts, Jr."],"star":false,"kind":"dynamic"},{"id":41,"sec":"gov-b","q":"Under our Constitution, some powers belong to the federal government. What is one power of the federal government?","a":["to print money","to declare war","to create an army","to make treaties"],"star":false,"kind":null},{"id":42,"sec":"gov-b","q":"Under our Constitution, some powers belong to the states. What is one power of the states?","a":["provide schooling and education","provide protection (police)","provide safety (fire departments)","give a driver’s license","approve zoning and land use"],"star":false,"kind":null},{"id":43,"sec":"gov-b","q":"Who is the Governor of your state now?","a":[],"star":false,"kind":"varies","note":"Answers will vary. District of Columbia residents should answer that D.C. does not have a Governor."},{"id":44,"sec":"gov-b","q":"What is the capital of your state?","a":[],"star":true,"kind":"varies","note":"Answers will vary. District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory."},{"id":45,"sec":"gov-b","q":"What are the two major political parties in the United States?","a":["Democratic and Republican"],"star":true,"kind":null},{"id":46,"sec":"gov-b","q":"What is the political party of the President now?","a":["Republican (Party)"],"star":false,"kind":"dynamic"},{"id":47,"sec":"gov-b","q":"What is the name of the Speaker of the House of Representatives now?","a":["Mike Johnson","Johnson","James Michael Johnson (birth name)"],"star":false,"kind":"dynamic"},{"id":48,"sec":"gov-c","q":"There are four amendments to the Constitution about who can vote. Describe one of them.","a":["Citizens eighteen (18) and older (can vote).","You don’t have to pay (a poll tax) to vote.","Any citizen can vote. (Women and men can vote.)","A male citizen of any race (can vote)."],"star":false,"kind":null},{"id":49,"sec":"gov-c","q":"What is one responsibility that is only for United States citizens?","a":["serve on a jury","vote in a federal election"],"star":true,"kind":null},{"id":50,"sec":"gov-c","q":"Name one right only for United States citizens.","a":["vote in a federal election","run for federal office"],"star":false,"kind":null},{"id":51,"sec":"gov-c","q":"What are two rights of everyone living in the United States?","a":["freedom of expression","freedom of speech","freedom of assembly","freedom to petition the government","freedom of religion","the right to bear arms"],"star":false,"kind":null,"need":2,"note":"Give two of these."},{"id":52,"sec":"gov-c","q":"What do we show loyalty to when we say the Pledge of Allegiance?","a":["the United States","the flag"],"star":false,"kind":null},{"id":53,"sec":"gov-c","q":"What is one promise you make when you become a United States citizen?","a":["give up loyalty to other countries","defend the Constitution and laws of the United States","obey the laws of the United States","serve in the U.S. military (if needed)","serve (do important work for) the nation (if needed)","be loyal to the United States"],"star":false,"kind":null},{"id":54,"sec":"gov-c","q":"How old do citizens have to be to vote for President?","a":["eighteen (18) and older"],"star":true,"kind":null},{"id":55,"sec":"gov-c","q":"What are two ways that Americans can participate in their democracy?","a":["vote","join a political party","help with a campaign","join a civic group","join a community group","give an elected official your opinion on an issue","call Senators and Representatives","publicly support or oppose an issue or policy","run for office","write to a newspaper"],"star":false,"kind":null,"need":2,"note":"Give two of these."},{"id":56,"sec":"gov-c","q":"When is the last day you can send in federal income tax forms?","a":["April 15"],"star":true,"kind":null},{"id":57,"sec":"gov-c","q":"When must all men register for the Selective Service?","a":["at age eighteen (18)","between eighteen (18) and twenty-six (26)"],"star":false,"kind":null},{"id":58,"sec":"hist-a","q":"What is one reason colonists came to America?","a":["freedom","political liberty","religious freedom","economic opportunity","practice their religion","escape persecution"],"star":false,"kind":null},{"id":59,"sec":"hist-a","q":"Who lived in America before the Europeans arrived?","a":["American Indians","Native Americans"],"star":false,"kind":null},{"id":60,"sec":"hist-a","q":"What group of people was taken to America and sold as slaves?","a":["Africans","people from Africa"],"star":false,"kind":null},{"id":61,"sec":"hist-a","q":"Why did the colonists fight the British?","a":["because of high taxes (taxation without representation)","because the British army stayed in their houses (boarding, quartering)","because they didn’t have self-government"],"star":false,"kind":null},{"id":62,"sec":"hist-a","q":"Who wrote the Declaration of Independence?","a":["(Thomas) Jefferson"],"star":false,"kind":null},{"id":63,"sec":"hist-a","q":"When was the Declaration of Independence adopted?","a":["July 4, 1776"],"star":false,"kind":null},{"id":64,"sec":"hist-a","q":"There were 13 original states. Name three.","a":["New Hampshire","Massachusetts","Rhode Island","Connecticut","New York","New Jersey","Pennsylvania","Delaware","Maryland","Virginia","North Carolina","South Carolina","Georgia"],"star":false,"kind":null,"need":3,"note":"Name three of the 13 original states."},{"id":65,"sec":"hist-a","q":"What happened at the Constitutional Convention?","a":["The Constitution was written.","The Founding Fathers wrote the Constitution."],"star":false,"kind":null},{"id":66,"sec":"hist-a","q":"When was the Constitution written?","a":["1787"],"star":false,"kind":null},{"id":67,"sec":"hist-a","q":"The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.","a":["(James) Madison","(Alexander) Hamilton","(John) Jay","Publius"],"star":false,"kind":null},{"id":68,"sec":"hist-a","q":"What is one thing Benjamin Franklin is famous for?","a":["U.S. diplomat","oldest member of the Constitutional Convention","first Postmaster General of the United States","writer of “Poor Richard’s Almanac”","started the first free libraries"],"star":false,"kind":null},{"id":69,"sec":"hist-a","q":"Who is the “Father of Our Country”?","a":["(George) Washington"],"star":false,"kind":null},{"id":70,"sec":"hist-a","q":"Who was the first President?","a":["(George) Washington"],"star":true,"kind":null},{"id":71,"sec":"hist-b","q":"What territory did the United States buy from France in 1803?","a":["the Louisiana Territory","Louisiana"],"star":false,"kind":null},{"id":72,"sec":"hist-b","q":"Name one war fought by the United States in the 1800s.","a":["War of 1812","Mexican-American War","Civil War","Spanish-American War"],"star":false,"kind":null},{"id":73,"sec":"hist-b","q":"Name the U.S. war between the North and the South.","a":["the Civil War","the War between the States"],"star":false,"kind":null},{"id":74,"sec":"hist-b","q":"Name one problem that led to the Civil War.","a":["slavery","economic reasons","states’ rights"],"star":false,"kind":null},{"id":75,"sec":"hist-b","q":"What was one important thing that Abraham Lincoln did?","a":["freed the slaves (Emancipation Proclamation)","saved (or preserved) the Union","led the United States during the Civil War"],"star":true,"kind":null},{"id":76,"sec":"hist-b","q":"What did the Emancipation Proclamation do?","a":["freed the slaves","freed slaves in the Confederacy","freed slaves in the Confederate states","freed slaves in most Southern states"],"star":false,"kind":null},{"id":77,"sec":"hist-b","q":"What did Susan B. Anthony do?","a":["fought for women’s rights","fought for civil rights"],"star":false,"kind":null},{"id":78,"sec":"hist-c","q":"Name one war fought by the United States in the 1900s.","a":["World War I","World War II","Korean War","Vietnam War","(Persian) Gulf War"],"star":true,"kind":null},{"id":79,"sec":"hist-c","q":"Who was President during World War I?","a":["(Woodrow) Wilson"],"star":false,"kind":null},{"id":80,"sec":"hist-c","q":"Who was President during the Great Depression and World War II?","a":["(Franklin) Roosevelt"],"star":false,"kind":null},{"id":81,"sec":"hist-c","q":"Who did the United States fight in World War II?","a":["Japan, Germany, and Italy"],"star":false,"kind":null},{"id":82,"sec":"hist-c","q":"Before he was President, Eisenhower was a general. What war was he in?","a":["World War II"],"star":false,"kind":null},{"id":83,"sec":"hist-c","q":"During the Cold War, what was the main concern of the United States?","a":["Communism"],"star":false,"kind":null},{"id":84,"sec":"hist-c","q":"What movement tried to end racial discrimination?","a":["civil rights (movement)"],"star":false,"kind":null},{"id":85,"sec":"hist-c","q":"What did Martin Luther King, Jr. do?","a":["fought for civil rights","worked for equality for all Americans"],"star":true,"kind":null},{"id":86,"sec":"hist-c","q":"What major event happened on September 11, 2001, in the United States?","a":["Terrorists attacked the United States."],"star":false,"kind":null},{"id":87,"sec":"hist-c","q":"Name one American Indian tribe in the United States.","a":["Cherokee","Navajo","Sioux","Chippewa","Choctaw","Pueblo","Apache","Iroquois","Creek","Blackfeet","Seminole","Cheyenne","Arawak","Shawnee","Mohegan","Huron","Oneida","Lakota","Crow","Teton","Hopi","Inuit"],"star":false,"kind":null,"note":"USCIS Officers are supplied with a list of federally recognized American Indian tribes. Any federally recognized tribe is acceptable."},{"id":88,"sec":"civ-a","q":"Name one of the two longest rivers in the United States.","a":["Missouri (River)","Mississippi (River)"],"star":false,"kind":null},{"id":89,"sec":"civ-a","q":"What ocean is on the West Coast of the United States?","a":["Pacific (Ocean)"],"star":false,"kind":null},{"id":90,"sec":"civ-a","q":"What ocean is on the East Coast of the United States?","a":["Atlantic (Ocean)"],"star":false,"kind":null},{"id":91,"sec":"civ-a","q":"Name one U.S. territory.","a":["Puerto Rico","U.S. Virgin Islands","American Samoa","Northern Mariana Islands","Guam"],"star":false,"kind":null},{"id":92,"sec":"civ-a","q":"Name one state that borders Canada.","a":["Maine","New Hampshire","Vermont","New York","Pennsylvania","Ohio","Michigan","Minnesota","North Dakota","Montana","Idaho","Washington","Alaska"],"star":false,"kind":null},{"id":93,"sec":"civ-a","q":"Name one state that borders Mexico.","a":["California","Arizona","New Mexico","Texas"],"star":false,"kind":null},{"id":94,"sec":"civ-a","q":"What is the capital of the United States?","a":["Washington, D.C."],"star":true,"kind":null},{"id":95,"sec":"civ-a","q":"Where is the Statue of Liberty?","a":["New York (Harbor)","Liberty Island","New Jersey","near New York City","on the Hudson (River)"],"star":true,"kind":null,"note":"Also acceptable: New Jersey, near New York City, and on the Hudson (River)."},{"id":96,"sec":"civ-b","q":"Why does the flag have 13 stripes?","a":["because there were 13 original colonies","because the stripes represent the original colonies"],"star":false,"kind":null},{"id":97,"sec":"civ-b","q":"Why does the flag have 50 stars?","a":["because there is one star for each state","because each star represents a state","because there are 50 states"],"star":true,"kind":null},{"id":98,"sec":"civ-b","q":"What is the name of the national anthem?","a":["The Star-Spangled Banner"],"star":false,"kind":null},{"id":99,"sec":"civ-c","q":"When do we celebrate Independence Day?","a":["July 4"],"star":true,"kind":null},{"id":100,"sec":"civ-c","q":"Name two national U.S. holidays.","a":["New Year’s Day","Martin Luther King, Jr. Day","Presidents’ Day","Memorial Day","Juneteenth","Independence Day","Labor Day","Columbus Day","Veterans Day","Thanksgiving","Christmas"],"star":false,"kind":null,"need":2,"note":"Name two national holidays from the list."}]};
+const Q = DATA.questions;
+const BY = {}; Q.forEach(q => BY[q.id] = q);
+const SEC = {}; DATA.sections.forEach(s => SEC[s.id] = s);
+const KEY = 'civics2008.v1';
+const BOX_NAMES = ['New', 'Learning', 'Review', 'Mastered'];
+const VIEWS = ['home', 'study', 'test', 'practice', 'log'];
+
+let test = null;
+let practice = null;
+let practiceOpts = { scope: 'all', senior: false };
+let studyFilter = { q: '', f: 'all' };
+let logFilter = 'all';
+let logLimit = 50;
+let studyOpen = new Set();
+
+/* ---------------- storage ---------------- */
+function blankState() {
+  return { v: 1, progress: {}, events: [], sessions: [], custom: {}, settings: { senior: false, dayStreak: 0, lastDay: null } };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return blankState();
+    const s = JSON.parse(raw);
+    if (!s || s.v !== 1) return blankState();
+    const b = blankState();
+    return {
+      v: 1,
+      progress: s.progress || {},
+      events: Array.isArray(s.events) ? s.events : [],
+      sessions: Array.isArray(s.sessions) ? s.sessions : [],
+      custom: s.custom || {},
+      settings: Object.assign(b.settings, s.settings || {})
+    };
+  } catch (e) { return blankState(); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast('Could not save to this browser\'s storage'); }
+}
+let state = loadState();
+
+/* ---------------- helpers ---------------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmtDate(iso, withTime) {
+  const d = new Date(iso);
+  const date = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  if (!withTime) return date;
+  return date + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+function dayKey(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function currentDayStreak() {
+  const s = state.settings;
+  if (!s.lastDay) return 0;
+  const today = new Date();
+  const t = dayKey(today);
+  const y = dayKey(new Date(today.getTime() - 864e5));
+  if (s.lastDay === t || s.lastDay === y) return s.dayStreak || 0;
+  return 0;
+}
+function touchDay() {
+  const now = new Date();
+  const t = dayKey(now);
+  const y = dayKey(new Date(now.getTime() - 864e5));
+  const s = state.settings;
+  if (s.lastDay === t) return;
+  s.dayStreak = (s.lastDay === y) ? (s.dayStreak || 0) + 1 : 1;
+  s.lastDay = t;
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+}
+
+/* ---------------- answers ---------------- */
+function officialList(q) {
+  if (q.a && q.a.length) return q.a;
+  const o = DATA.meta.officials[String(q.id)];
+  return o ? o.officially.slice() : [];
+}
+function allAnswers(q) {
+  const c = (state.custom[q.id] || '').trim();
+  const off = officialList(q);
+  if (!c) return { primary: null, list: off };
+  return { primary: c, list: off.filter(x => x.toLowerCase() !== c.toLowerCase()) };
+}
+function answersBlock(q) {
+  const { primary, list } = allAnswers(q);
+  let h = '';
+  if (primary) {
+    h += '<div class="ans-lbl">Your answer</div><ul class="ans"><li class="mine">' + esc(primary) + '</li></ul>';
+  }
+  if (list.length) {
+    let lbl = 'Accepted answers';
+    if (q.need) lbl += ' · give ' + q.need;
+    if (primary) lbl = 'Also accepted · USCIS';
+    h += '<div class="ans-lbl">' + lbl + '</div><ul class="ans">' + list.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul>';
+  }
+  if (q.kind === 'varies' && !primary) {
+    h += '<div class="callout">Answers will vary — this one depends on where you live. Add your answer under <b>Log → Your answers</b> and it will show up here.</div>';
+  }
+  if (q.kind === 'dynamic') {
+    h += '<div class="fine">USCIS answer checked ' + esc(DATA.meta.retrieved) + '. Verify at uscis.gov/citizenship/testupdates before your interview.</div>';
+  }
+  if (q.note) h += '<div class="fine">' + esc(q.note) + '</div>';
+  return h;
+}
+
+function answerSummary(q) {
+  const a = allAnswers(q);
+  const all = [a.primary].concat(a.list).filter(Boolean);
+  return all.length ? all.join(' · ') : (q.kind === 'varies' ? 'Answers vary — add yours under Log → Your answers.' : '');
+}
+
+/* ---------------- grading ---------------- */
+function grade(qid, ok, mode, sid) {
+  const now = new Date().toISOString();
+  const p = state.progress[qid] || (state.progress[qid] = { seen: 0, right: 0, wrong: 0, streak: 0, box: 0, last: null });
+  p.seen++;
+  if (ok) {
+    p.right++;
+    p.streak++;
+    p.box = p.streak >= 2 ? 3 : 2;
+  } else {
+    p.wrong++;
+    p.streak = 0;
+    p.box = 1;
+  }
+  p.last = now;
+  state.events.push({ t: now, q: qid, ok: !!ok, m: mode, sid: sid || null });
+  touchDay();
+  save();
+}
+function stats() {
+  const p = state.progress;
+  let mastered = 0, learning = 0, review = 0, unseen = 0, seen = 0, right = 0, wrong = 0, weak = 0;
+  Q.forEach(q => {
+    const x = p[q.id];
+    if (!x || !x.seen) { unseen++; return; }
+    seen++; right += x.right; wrong += x.wrong;
+    if (x.box >= 3) mastered++;
+    else if (x.box === 2) review++;
+    else { learning++; if (x.wrong > 0) weak++; }
+  });
+  const total = right + wrong;
+  return { mastered, learning, review, unseen, seen, right, wrong, weak, acc: total ? Math.round(100 * right / total) : 0, total };
+}
+function boxOf(id) {
+  const p = state.progress[id];
+  return (p && p.seen) ? p.box : 0;
+}
+function weakList() {
+  return Q.filter(q => {
+    const p = state.progress[q.id];
+    return p && p.seen && p.box < 3 && p.wrong > 0;
+  }).sort((a, b) => {
+    const pa = state.progress[a.id], pb = state.progress[b.id];
+    const aa = pa.right / (pa.right + pa.wrong), ab = pb.right / (pb.right + pb.wrong);
+    return aa - ab || pb.wrong - pa.wrong;
+  });
+}
+
+/* ---------------- routing ---------------- */
+function currentView() {
+  const h = location.hash.replace(/^#\/?/, '');
+  return VIEWS.includes(h) ? h : 'home';
+}
+function go(v) {
+  if (!VIEWS.includes(v)) v = 'home';
+  if (location.hash !== '#/' + v) { location.hash = '#/' + v; }
+  else { render(); }
+}
+window.addEventListener('hashchange', () => {
+  render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+function render() {
+  const v = currentView();
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === v));
+  VIEWS.forEach(x => {
+    const el = document.getElementById('v-' + x);
+    el.hidden = x !== v;
+  });
+  if (v === 'home') renderHome();
+  else if (v === 'study') renderStudy();
+  else if (v === 'test') renderTest();
+  else if (v === 'practice') renderPractice();
+  else if (v === 'log') renderLog();
+}
+
+/* ---------------- home ---------------- */
+function renderHome() {
+  const s = stats();
+  const passed = state.sessions.filter(x => x.mode === 'test' && x.passed).length;
+  const tests = state.sessions.filter(x => x.mode === 'test').length;
+  const recent = state.sessions.slice(0, 3);
+  const weak = weakList().slice(0, 6);
+  const el = document.getElementById('v-home');
+
+  let grid = '';
+  for (let i = 1; i <= 100; i++) {
+    const b = boxOf(i);
+    const star = BY[i].star ? ' star' : '';
+    grid += '<button class="cell b' + b + star + '" data-id="' + i + '" onclick="openSheet(' + i + ')" title="No. ' + i + ' · ' + BOX_NAMES[b] + '">' + i + '</button>';
+  }
+  let weakHtml = weak.length
+    ? '<ul class="list">' + weak.map(q => {
+        const p = state.progress[q.id];
+        const acc = Math.round(100 * p.right / (p.right + p.wrong));
+        return '<li onclick="openSheet(' + q.id + ')"><span class="ln">' + String(q.id).padStart(2, '0') + '</span><span class="lt">' + esc(q.q) + '</span><span class="lp">' + acc + '%</span></li>';
+      }).join('') + '</ul>'
+    : '<p class="empty">Nothing flagged yet. Miss a question in a test or drill and it lands here.</p>';
+  let recentHtml = recent.length
+    ? recent.map(x => '<div class="sess"><span class="sd">' + esc(fmtDate(x.t, false)) + '</span><span class="sm">' + (x.mode === 'test' ? '10-question test' : 'Smart drill') + '</span><span class="sc ' + (x.mode === 'test' ? (x.passed ? 'ok' : 'no') : '') + '">' + x.right + '/' + x.n + '</span></div>').join('')
+    : '<p class="empty">No sessions yet.</p>';
+
+  el.innerHTML =
+  '<div class="hero">' +
+    '<div>' +
+      '<div class="kicker2">The test</div>' +
+      '<h2 class="hero-t">Ten questions.<br>Six right answers.</h2>' +
+      '<p class="hero-p">USCIS asks up to ten of the 100 civics questions at your interview. Answer six correctly and you pass. Study them, drill the ones you keep missing, and check yourself against the real format.</p>' +
+      '<div class="hero-cta">' +
+        '<button class="btn primary" onclick="startTest()">Start a 10-question test →</button>' +
+        '<button class="btn" onclick="go(\'practice\')">Smart practice</button>' +
+      '</div>' +
+      '<div class="kv"><span>100 questions</span><span>10 asked</span><span>6 to pass</span>' + (state.settings.senior ? '<span style="border-color:var(--gold);color:#7c5c12">65/20 mode on</span>' : '') + '</div>' +
+    '</div>' +
+    '<div class="prog-blk">' +
+      '<div class="prog-h">Mastery</div>' +
+      '<div class="prog-num"><span id="hMast">' + s.mastered + '</span><small>/ 100</small></div>' +
+      '<div class="bar"><i style="width:' + s.mastered + '%"></i></div>' +
+      '<div class="prog-sub">' + s.seen + ' of 100 seen · ' + s.learning + ' learning · ' + s.review + ' in review</div>' +
+      '<div class="stats-row">' +
+        '<div><b>' + (s.total ? s.acc + '%' : '—') + '</b><span>accuracy</span></div>' +
+        '<div><b>' + s.total + '</b><span>answers logged</span></div>' +
+        '<div><b>' + passed + '/' + tests + '</b><span>tests passed</span></div>' +
+      '</div>' +
+      '<div class="prog-sub" style="margin-top:10px">' + (currentDayStreak() > 0 ? '🔥 ' + currentDayStreak() + '-day streak' : 'No active streak') + '</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="sec">' +
+    '<div class="sec-top"><h3 class="sec-title">The 100, at a glance</h3></div>' +
+    '<div class="glance">' +
+      '<div class="grid100">' + grid + '</div>' +
+      '<div class="glance-side">' +
+        '<h4>Mastery key</h4>' +
+        '<div class="legend-v">' +
+          '<span><i class="lg0"></i>New — not asked yet</span>' +
+          '<span><i class="lg1"></i>Learning — missed or just seen</span>' +
+          '<span><i class="lg2"></i>Review — one right answer</span>' +
+          '<span><i class="lg3"></i>Mastered — two right in a row</span>' +
+          '<span><i class="dotgold"></i>65/20 question (the 20 asterisked)</span>' +
+        '</div>' +
+        '<p class="fine">Tap a number to see the question, the accepted answers and your record. A miss knocks a question back to Learning.</p>' +
+        '<button class="btn sm" onclick="go(\'study\')">Open all 100 →</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="two-col">' +
+    '<div class="panel"><h2>Needs work</h2><div class="sub">Lowest accuracy first — tap one to review it.</div>' + weakHtml + '</div>' +
+    '<div class="panel"><h2>Recent sessions</h2><div class="sub">Tests and drills, newest first.</div>' + recentHtml + '</div>' +
+  '</div>' +
+
+  '<p class="fine" style="margin-top:26px">Questions and answers: USCIS, <i>Civics Questions and Answers (2008 version)</i> (Form M-1778, rev. 08/21). Current-officeholder answers checked against USCIS test updates on ' + esc(DATA.meta.retrieved) + '. The 2008 test applies to applicants who filed Form N-400 before Oct 20, 2025.</p>';
+}
+
+/* ---------------- sheet ---------------- */
+function openSheet(id) {
+  const q = BY[id];
+  if (!q) return;
+  const p = state.progress[id];
+  const sec = SEC[q.sec];
+  let statsLine;
+  if (!p || !p.seen) statsLine = '<span class="kv"><span>not asked yet</span></span>';
+  else {
+    const acc = Math.round(100 * p.right / (p.right + p.wrong));
+    statsLine = '<div class="qstats">Asked ' + p.seen + ' · right ' + p.right + ' · missed ' + p.wrong + ' · accuracy ' + acc + '% · ' + BOX_NAMES[p.box] + ' · last ' + esc(fmtDate(p.last, true)) + '</div>';
+  }
+  const lastEv = [];
+  for (let i = state.events.length - 1; i >= 0 && lastEv.length < 5; i--) {
+    if (state.events[i].q === id) lastEv.push(state.events[i]);
+  }
+  const hist = lastEv.length
+    ? '<div class="fine"><b>Last attempts:</b> ' + lastEv.map(e => (e.ok ? '✓' : '✗') + ' ' + esc(fmtDate(e.t, false))).join(' · ') + '</div>'
+    : '';
+  document.getElementById('sheetBody').innerHTML =
+    '<div class="qmeta"><span class="qn">Question ' + q.id + '</span><span>' + esc(sec.name) + ' · ' + esc(sec.sub) + '</span>' + (q.star ? '<span class="badge">65/20</span>' : '') + '</div>' +
+    '<div class="sheet-q">' + esc(q.q) + '</div>' +
+    answersBlock(q) +
+    statsLine + hist +
+    '<div class="row-btns" style="margin-top:18px"><button class="btn sm" onclick="closeSheet()">Close</button></div>';
+  document.getElementById('sheet').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+  document.getElementById('sheet').hidden = true;
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeSheet(); return; }
+  const v = currentView();
+  if (v === 'test' && test && !test.done) {
+    if (!test.revealed && e.key === 'Enter' && document.activeElement && document.activeElement.id !== 'typedAns') { e.preventDefault(); testReveal(); }
+    else if (test.revealed && (e.key === '1' || e.key === '2')) { e.preventDefault(); testGrade(e.key === '1'); }
+  } else if (v === 'practice' && practice && !practice.done) {
+    if (!practice.revealed && e.key === 'Enter' && document.activeElement && document.activeElement.id !== 'typedAns') { e.preventDefault(); practiceReveal(); }
+    else if (practice.revealed && (e.key === '1' || e.key === '2')) { e.preventDefault(); practiceGrade(e.key === '1'); }
+  }
+});
+
+/* ---------------- study ---------------- */
+function renderStudy() {
+  const el = document.getElementById('v-study');
+  const filters = [['all', 'All 100'], ['weak', 'Needs work'], ['unseen', 'Unseen'], ['star', '65/20 · 20'], ['mastered', 'Mastered']];
+  el.innerHTML =
+    '<div class="toolbar">' +
+      '<label class="search"><span style="color:var(--muted)">⌕</span><input id="studySearch" type="search" placeholder="Search questions and answers" value="' + esc(studyFilter.q) + '" oninput="studyFilter.q=this.value;paintStudyList()"></label>' +
+      '<div class="fchips">' + filters.map(f => '<button class="chip' + (studyFilter.f === f[0] ? ' on' : '') + '" onclick="studyFilter.f=\'' + f[0] + '\';renderStudy()">' + f[1] + '</button>').join('') + '</div>' +
+    '</div>' +
+    '<div id="studyList"></div>';
+  paintStudyList();
+}
+function studyMatch(q) {
+  const f = studyFilter.f;
+  const p = state.progress[q.id];
+  const seen = p && p.seen;
+  if (f === 'weak') { if (!(seen && p.box < 3 && p.wrong > 0)) return false; }
+  else if (f === 'unseen') { if (seen) return false; }
+  else if (f === 'star') { if (!q.star) return false; }
+  else if (f === 'mastered') { if (boxOf(q.id) !== 3) return false; }
+  const s = studyFilter.q.trim().toLowerCase();
+  if (!s) return true;
+  const hay = (q.id + ' ' + q.q + ' ' + (q.a || []).join(' ') + ' ' + officialList(q).join(' ') + ' ' + (state.custom[q.id] || '')).toLowerCase();
+  return s.split(/\s+/).every(tok => hay.includes(tok));
+}
+function paintStudyList() {
+  const box = document.getElementById('studyList');
+  if (!box) return;
+  let html = '';
+  let total = 0;
+  DATA.sections.forEach(sec => {
+    const list = Q.filter(q => q.sec === sec.id && studyMatch(q));
+    if (!list.length) return;
+    total += list.length;
+    html += '<div class="sec-h"><span class="sk">' + esc(sec.name) + '</span><span class="ss">' + esc(sec.sub) + '</span><span class="sc">' + list.length + '</span></div>';
+    html += list.map(q => {
+      const p = state.progress[q.id];
+      let stat = 'new', cls = '';
+      if (p && p.seen) {
+        const acc = Math.round(100 * p.right / (p.right + p.wrong));
+        stat = p.right + '/' + (p.right + p.wrong) + ' · ' + acc + '%';
+        cls = p.box === 3 ? 'ok' : (p.wrong > 0 && p.box < 3 ? 'bad' : '');
+      }
+      const open = studyOpen.has(q.id) ? ' open' : '';
+      return '<details class="qrow"' + open + ' ontoggle="studyToggle(' + q.id + ',this.open)">' +
+        '<summary><span class="num">' + String(q.id).padStart(2, '0') + '</span>' +
+        (q.star ? '<span class="st">✱</span>' : '') +
+        '<span class="qt">' + esc(q.q) + '</span>' +
+        '<span class="stat ' + cls + '">' + stat + '</span></summary>' +
+        '<div class="qbody">' + answersBlock(q) +
+        (p && p.seen ? '<div class="qstats">Asked ' + p.seen + ' · right ' + p.right + ' · missed ' + p.wrong + ' · ' + BOX_NAMES[p.box] + '</div>' : '<div class="qstats">Not asked yet</div>') +
+        '</div></details>';
+    }).join('');
+  });
+  if (!total) html = '<p class="empty" style="padding:30px 0">No questions match that filter.</p>';
+  box.innerHTML = html;
+}
+function studyToggle(id, open) {
+  if (open) studyOpen.add(id); else studyOpen.delete(id);
+}
+
+/* ---------------- test ---------------- */
+function poolAll(senior) {
+  return senior ? Q.filter(q => q.star) : Q.slice();
+}
+function startTest() {
+  const pool = shuffle(poolAll(state.settings.senior));
+  test = {
+    pool: pool.slice(0, Math.min(10, pool.length)),
+    i: 0, right: 0, wrong: 0,
+    revealed: false, typed: '', log: [],
+    done: false, passed: false,
+    sid: 't' + Date.now()
+  };
+  go('test');
+  renderTest();
+}
+function testReveal() {
+  const ta = document.getElementById('typedAns');
+  if (ta) test.typed = ta.value;
+  test.revealed = true;
+  renderTest();
+}
+function testGrade(ok) {
+  if (!test || test.done || !test.revealed) return;
+  const q = test.pool[test.i];
+  grade(q.id, ok, 'test', test.sid);
+  test.log.push({ id: q.id, ok: !!ok });
+  if (ok) test.right++; else test.wrong++;
+  test.i++;
+  test.revealed = false; test.typed = '';
+  if (test.right >= 6 || test.i >= test.pool.length) {
+    test.done = true;
+    test.passed = test.right >= 6;
+    state.sessions.unshift({ id: test.sid, t: new Date().toISOString(), mode: 'test', n: test.i, right: test.right, passed: test.passed });
+    state.sessions = state.sessions.slice(0, 200);
+    save();
+  }
+  renderTest();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+function renderTest() {
+  const el = document.getElementById('v-test');
+  if (!test) {
+    const st = stats();
+    const passed = state.sessions.filter(x => x.mode === 'test' && x.passed).length;
+    const tests = state.sessions.filter(x => x.mode === 'test').length;
+    el.innerHTML =
+      '<div class="panel pstart">' +
+        '<div class="kicker2">Test mode</div>' +
+        '<h2>The real format, practiced.</h2>' +
+        '<p class="hero-p" style="font-size:17px">Ten questions drawn at random from the 100. The run stops the moment you reach six correct, just like the interview. You say the answer out loud, reveal the official answers, and grade yourself honestly.</p>' +
+        '<div class="opt-row"><div class="lbl">Question pool</div>' +
+          '<label style="display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer">' +
+            '<input type="checkbox" ' + (state.settings.senior ? 'checked' : '') + ' onchange="state.settings.senior=this.checked;save();renderTest()">' +
+            '<span>65/20 mode — only the 20 asterisked questions</span>' +
+          '</label>' +
+          '<div class="fine">For applicants 65+ who have been permanent residents for 20+ years. Off by default: all 100.</div>' +
+        '</div>' +
+        '<div class="kv"><span>' + (st.mastered) + ' mastered</span><span>' + (tests ? passed + ' of ' + tests + ' tests passed' : 'no tests yet') + '</span></div>' +
+        '<div class="row-btns" style="margin-top:22px"><button class="btn primary" onclick="startTest()">Draw 10 questions →</button></div>' +
+      '</div>';
+    return;
+  }
+  if (test.done) {
+    const missed = test.log.filter(x => !x.ok).map(x => BY[x.id]);
+    el.innerHTML =
+      '<div class="panel result">' +
+        '<div class="res-top">' +
+          '<div>' +
+            '<div class="kicker2">Test complete</div>' +
+            '<div class="res-score">' + test.right + ' <small>of ' + test.i + ' asked</small></div>' +
+            '<p class="res-line">' + (test.passed ? 'Six correct answers passes. You cleared it.' : 'Six correct was the bar. Keep drilling the ones below.') + '</p>' +
+          '</div>' +
+          '<div class="stamp' + (test.passed ? '' : ' fail') + '">' + (test.passed ? 'Pass' : 'Fail') + '</div>' +
+        '</div>' +
+        (missed.length
+          ? '<div class="missed"><h3>What you missed</h3>' + missed.map(q =>
+              '<div class="mi"><div class="mq"><b>No. ' + q.id + '.</b> ' + esc(q.q) + '</div><div class="ma"><b>Answer:</b> ' + esc(answerSummary(q)) + '</div></div>'
+            ).join('') + '</div>'
+          : '<div class="missed"><h3>Clean sheet.</h3><p class="fine" style="margin-top:6px">Every question you were asked, right.</p></div>') +
+        '<div class="row-btns" style="margin-top:26px">' +
+          '<button class="btn primary" onclick="startTest()">Draw another 10</button>' +
+          '<button class="btn" onclick="test=null;renderTest()">Back to test home</button>' +
+          '<button class="btn ghost" onclick="go(\'log\')">See the log</button>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
+  const q = test.pool[test.i];
+  const sec = SEC[q.sec];
+  const n = test.pool.length;
+  let dots = '';
+  for (let i = 0; i < n; i++) {
+    let c = 'dot';
+    if (i < test.log.length) c += test.log[i].ok ? ' ok' : ' bad';
+    else if (i === test.i) c += ' cur';
+    dots += '<span class="' + c + '"></span>';
+  }
+  el.innerHTML =
+    '<div class="quizhead">' +
+      '<div class="qcount">Question ' + (test.i + 1) + ' of ' + n + ' · 6 right to pass</div>' +
+      '<div class="dots">' + dots + '</div>' +
+    '</div>' +
+    '<div class="qcard">' +
+      '<div class="qmeta"><span class="qn">No. ' + q.id + '</span><span>' + esc(sec.name) + ' · ' + esc(sec.sub) + '</span>' + (q.star ? '<span class="badge">65/20</span>' : '') + '</div>' +
+      '<div class="qtext">' + esc(q.q) + '</div>' +
+      (!test.revealed
+        ? '<input class="typed" id="typedAns" type="text" autocomplete="off" placeholder="Type what you would say — or say it aloud" value="' + esc(test.typed) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();testReveal()}">' +
+          '<div class="qactions"><button class="btn primary" onclick="testReveal()">Reveal answer</button><span class="kbd">press Enter</span></div>'
+        : '<div class="reveal-ans">' +
+            (test.typed ? '<div class="ans-lbl">You said</div><div class="qstats" style="margin-top:0;font-size:14px;color:var(--ink2);font-style:italic">“' + esc(test.typed) + '”</div>' : '') +
+            answersBlock(q) +
+          '</div>' +
+          '<div class="grade">' +
+            '<button class="btn green" onclick="testGrade(true)">✓ I got it right <span class="kbd" style="color:#cfe0d2">(1)</span></button>' +
+            '<button class="btn" onclick="testGrade(false)" style="border-color:var(--red);color:var(--red)">✗ I missed it <span class="kbd">(2)</span></button>' +
+          '</div>') +
+    '</div>' +
+    '<div class="qfoot"><span class="progressline">' + test.right + ' right · ' + test.wrong + ' missed</span>' +
+      '<button class="btn ghost sm" onclick="if(confirm(\'Abandon this test? Answers already logged stay logged.\')){test=null;renderTest()}">Abandon test</button></div>';
+  const ta = document.getElementById('typedAns');
+  if (ta) { ta.addEventListener('input', () => { test.typed = ta.value; }); }
+}
+
+/* ---------------- practice ---------------- */
+function practicePool() {
+  let pool = Q.slice();
+  if (practiceOpts.senior) pool = pool.filter(q => q.star);
+  if (practiceOpts.scope === 'gov') pool = pool.filter(q => q.sec.startsWith('gov-'));
+  if (practiceOpts.scope === 'hist') pool = pool.filter(q => q.sec.startsWith('hist-'));
+  if (practiceOpts.scope === 'civ') pool = pool.filter(q => q.sec.startsWith('civ-'));
+  return pool;
+}
+function pickWeighted(pool, avoidId) {
+  const W = [3, 6, 2, 0.7]; // new, learning, review, mastered
+  const cand = pool.filter(q => q.id !== avoidId);
+  const src = cand.length ? cand : pool;
+  let total = 0;
+  const ws = src.map(q => { const w = W[boxOf(q.id)] || 1; total += w; return w; });
+  let r = Math.random() * total;
+  for (let i = 0; i < src.length; i++) { r -= ws[i]; if (r <= 0) return src[i]; }
+  return src[src.length - 1];
+}
+function startPractice() {
+  const pool = practicePool();
+  if (!pool.length) { toast('No questions in that pool'); return; }
+  practice = {
+    pool: pool, cur: null, right: 0, wrong: 0, n: 0,
+    revealed: false, typed: '', log: [],
+    done: false, sid: 'p' + Date.now()
+  };
+  practice.cur = pickWeighted(pool, null);
+  go('practice');
+  renderPractice();
+}
+function practiceReveal() {
+  const ta = document.getElementById('typedAns');
+  if (ta) practice.typed = ta.value;
+  practice.revealed = true;
+  renderPractice();
+}
+function practiceGrade(ok) {
+  if (!practice || practice.done || !practice.revealed) return;
+  const q = practice.cur;
+  grade(q.id, ok, 'drill', practice.sid);
+  practice.log.push({ id: q.id, ok: !!ok });
+  practice.n++;
+  if (ok) practice.right++; else practice.wrong++;
+  practice.revealed = false; practice.typed = '';
+  practice.cur = pickWeighted(practice.pool, q.id);
+  renderPractice();
+}
+function endPractice() {
+  if (!practice) return;
+  if (practice.n > 0) {
+    state.sessions.unshift({ id: practice.sid, t: new Date().toISOString(), mode: 'drill', n: practice.n, right: practice.right, passed: null });
+    state.sessions = state.sessions.slice(0, 200);
+    save();
+  }
+  practice.done = true;
+  renderPractice();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+function renderPractice() {
+  const el = document.getElementById('v-practice');
+  if (!practice) {
+    const scopes = [['all', 'All 100'], ['gov', 'American Government'], ['hist', 'American History'], ['civ', 'Integrated Civics']];
+    el.innerHTML =
+      '<div class="panel pstart">' +
+        '<div class="kicker2">Smart practice</div>' +
+        '<h2>Drill what you keep missing.</h2>' +
+        '<p class="hero-p" style="font-size:17px">No fixed length. Questions you have missed come up most often, then ones you are still learning, then a light sprinkle of mastered ones to keep them fresh. Stop whenever you like — the session gets logged.</p>' +
+        '<div class="opt-row"><div class="lbl">Question pool</div><div class="fchips">' +
+          scopes.map(s => '<button class="chip' + (practiceOpts.scope === s[0] ? ' on' : '') + '" onclick="practiceOpts.scope=\'' + s[0] + '\';renderPractice()">' + s[1] + '</button>').join('') +
+        '</div></div>' +
+        '<div class="opt-row"><div class="lbl">65/20</div>' +
+          '<div class="fchips"><button class="chip' + (!practiceOpts.senior ? ' on' : '') + '" onclick="practiceOpts.senior=false;renderPractice()">All questions</button>' +
+          '<button class="chip' + (practiceOpts.senior ? ' on' : '') + '" onclick="practiceOpts.senior=true;renderPractice()">Only the 20 starred</button></div>' +
+        '</div>' +
+        '<div class="kv"><span>' + practicePool().length + ' questions in pool</span></div>' +
+        '<div class="row-btns" style="margin-top:22px"><button class="btn primary" onclick="startPractice()">Start drilling →</button></div>' +
+      '</div>';
+    return;
+  }
+  if (practice.done) {
+    const pct = practice.n ? Math.round(100 * practice.right / practice.n) : 0;
+    const missed = practice.log.filter(x => !x.ok).map(x => BY[x.id]);
+    el.innerHTML =
+      '<div class="panel result">' +
+        '<div class="kicker2">Drill complete</div>' +
+        '<div class="res-score">' + practice.right + ' <small>of ' + practice.n + ' · ' + pct + '%</small></div>' +
+        '<p class="res-line">' + (practice.n === 0 ? 'Nothing answered this round.' : (pct >= 80 ? 'Strong round.' : 'Keep going — the weak ones will keep coming back.')) + '</p>' +
+        (missed.length
+          ? '<div class="missed"><h3>Missed this round</h3>' + missed.map(q =>
+              '<div class="mi"><div class="mq"><b>No. ' + q.id + '.</b> ' + esc(q.q) + '</div><div class="ma"><b>Answer:</b> ' + esc(answerSummary(q)) + '</div></div>').join('') + '</div>'
+          : '') +
+        '<div class="row-btns" style="margin-top:26px">' +
+          '<button class="btn primary" onclick="startPractice()">Another round</button>' +
+          '<button class="btn" onclick="practice=null;renderPractice()">Practice home</button>' +
+          '<button class="btn ghost" onclick="go(\'log\')">See the log</button>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
+  const q = practice.cur;
+  const sec = SEC[q.sec];
+  el.innerHTML =
+    '<div class="quizhead">' +
+      '<div class="qcount">Smart drill · ' + practiceOptsLabel() + '</div>' +
+      '<div class="pcount"><span class="r">✓ ' + practice.right + '</span><span class="w">✗ ' + practice.wrong + '</span><span>' + practice.n + ' answered</span></div>' +
+    '</div>' +
+    '<div class="qcard">' +
+      '<div class="qmeta"><span class="qn">No. ' + q.id + '</span><span>' + esc(sec.name) + ' · ' + esc(sec.sub) + '</span>' + (q.star ? '<span class="badge">65/20</span>' : '') + '<span class="badge' + (boxOf(q.id) === 1 ? '' : '') + '">' + BOX_NAMES[boxOf(q.id)] + '</span></div>' +
+      '<div class="qtext">' + esc(q.q) + '</div>' +
+      (!practice.revealed
+        ? '<input class="typed" id="typedAns" type="text" autocomplete="off" placeholder="Type what you would say — or say it aloud" value="' + esc(practice.typed) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();practiceReveal()}">' +
+          '<div class="qactions"><button class="btn primary" onclick="practiceReveal()">Reveal answer</button><span class="kbd">press Enter</span></div>'
+        : '<div class="reveal-ans">' +
+            (practice.typed ? '<div class="ans-lbl">You said</div><div class="qstats" style="margin-top:0;font-size:14px;color:var(--ink2);font-style:italic">“' + esc(practice.typed) + '”</div>' : '') +
+            answersBlock(q) +
+          '</div>' +
+          '<div class="grade">' +
+            '<button class="btn green" onclick="practiceGrade(true)">✓ I got it right <span class="kbd" style="color:#cfe0d2">(1)</span></button>' +
+            '<button class="btn" onclick="practiceGrade(false)" style="border-color:var(--red);color:var(--red)">✗ I missed it <span class="kbd">(2)</span></button>' +
+          '</div>') +
+    '</div>' +
+    '<div class="pside"><span class="progressline">Session: ' + practice.n + ' answered</span>' +
+      '<button class="btn ghost sm" onclick="endPractice()">End session</button></div>';
+  const ta = document.getElementById('typedAns');
+  if (ta) { ta.addEventListener('input', () => { practice.typed = ta.value; }); }
+}
+function practiceOptsLabel() {
+  const sc = { all: 'all 100', gov: 'government', hist: 'history', civ: 'integrated civics' }[practiceOpts.scope];
+  return sc + (practiceOpts.senior ? ' · 65/20' : '');
+}
+
+/* ---------------- log ---------------- */
+function renderLog() {
+  const s = stats();
+  const el = document.getElementById('v-log');
+  const offs = DATA.meta.officials;
+  const stateQs = [20, 23, 43, 44];
+  const stateLabels = { 20: 'One of your state\u2019s U.S. Senators', 23: 'Your U.S. Representative', 43: 'Your state\u2019s Governor', 44: 'Your state\u2019s capital' };
+
+  let dynFields = Object.keys(offs).map(id => {
+    const o = offs[id];
+    const val = state.custom[id] || o.value;
+    return '<div class="field"><label for="cf' + id + '">Q' + id + ' · ' + esc(o.label) + '</label>' +
+      '<input id="cf' + id + '" data-cid="' + id + '" value="' + esc(val) + '">' +
+      '<div class="def">USCIS default: ' + esc(o.value) + '</div></div>';
+  }).join('');
+  let stateFields = stateQs.map(id => {
+    const q = BY[id];
+    return '<div class="field"><label for="cf' + id + '">Q' + id + ' · ' + esc(stateLabels[id]) + '</label>' +
+      '<input id="cf' + id + '" data-cid="' + id + '" value="' + esc(state.custom[id] || '') + '" placeholder="Type your answer">' +
+      '<div class="def">' + esc(q.q) + '</div></div>';
+  }).join('');
+
+  const sessions = state.sessions.slice(0, 40);
+  const sessHtml = sessions.length
+    ? '<table class="tbl"><thead><tr><th>When</th><th>Mode</th><th>Score</th><th>Result</th></tr></thead><tbody>' +
+      sessions.map(x => '<tr><td class="mono">' + esc(fmtDate(x.t, true)) + '</td><td>' + (x.mode === 'test' ? 'Test · 10' : 'Smart drill') + '</td><td class="mono">' + x.right + '/' + x.n + '</td><td>' +
+        (x.mode === 'test' ? (x.passed ? '<span class="r">Pass</span>' : '<span class="w">Fail</span>') : Math.round(100 * x.right / x.n) + '%') + '</td></tr>').join('') +
+      '</tbody></table>'
+    : '<p class="empty">No sessions logged yet.</p>';
+
+  const evAll = state.events.slice().reverse().filter(e => logFilter === 'all' || (logFilter === 'right' ? e.ok : !e.ok));
+  const evShow = evAll.slice(0, logLimit);
+  const evHtml = evShow.length
+    ? evShow.map(e => {
+        const q = BY[e.q];
+        return '<div class="evrow"><span class="et">' + esc(fmtDate(e.t, true)) + '</span><span class="en">' + String(e.q).padStart(2, '0') + '</span><span class="eq">' + esc(q ? q.q : 'Question ' + e.q) + '</span><span class="eo ' + (e.ok ? 'r' : 'w') + '">' + (e.ok ? '✓' : '✗') + '</span><span class="em">' + (e.m === 'test' ? 'test' : 'drill') + '</span></div>';
+      }).join('')
+    : '<p class="empty">No answers logged yet. Take a test or start a drill.</p>';
+
+  el.innerHTML =
+    '<div class="log-grid" style="margin-bottom:22px">' +
+      '<div class="panel">' +
+        '<h2>Your answers</h2>' +
+        '<div class="sub">These fill in the questions whose answers depend on who is in office or where you live. Stored only in this browser.</div>' +
+        '<div class="fgroup-h">Current officials · USCIS checked ' + esc(DATA.meta.retrieved) + '</div>' +
+        '<div class="fields">' + dynFields + '</div>' +
+        '<div class="fgroup-h">Your state</div>' +
+        '<div class="fields">' + stateFields + '</div>' +
+        '<div class="row-btns" style="margin-top:18px"><button class="btn primary" onclick="saveCustom()">Save my answers</button>' +
+        '<button class="btn ghost" onclick="renderLog()">Reset fields</button></div>' +
+        '<div class="note-line">Officials change with elections and appointments. Before your interview, check uscis.gov/citizenship/testupdates and update these.</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="panel" style="margin-bottom:22px">' +
+          '<h2>Progress</h2><div class="sub">Everything lives in this browser only — no account, no server.</div>' +
+          '<div class="kv"><span>' + s.mastered + ' mastered</span><span>' + s.review + ' review</span><span>' + s.learning + ' learning</span><span>' + s.unseen + ' unseen</span><span>' + s.total + ' answers</span><span>' + s.acc + '% accuracy</span></div>' +
+          '<div class="row-btns" style="margin-top:16px">' +
+            '<button class="btn sm" onclick="exportJSON()">Export progress</button>' +
+            '<button class="btn sm" onclick="exportCSV()">Export log CSV</button>' +
+            '<button class="btn sm" onclick="document.getElementById(\'importFile\').click()">Import</button>' +
+            '<button class="btn sm" onclick="resetProgress()" style="border-color:var(--red);color:var(--red)">Reset all</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<h2>Sessions</h2><div class="sub">Tests and drills, newest first.</div>' + sessHtml +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="panel">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>Answer log</h2><div class="sub" style="margin-bottom:6px">' + state.events.length + ' answers logged · newest first</div></div>' +
+      '<div class="fchips">' +
+        ['all', 'right', 'wrong'].map(f => '<button class="chip' + (logFilter === f ? ' on' : '') + '" onclick="logFilter=\'' + f + '\';logLimit=50;renderLog()">' + (f === 'all' ? 'All' : f === 'right' ? 'Right' : 'Missed') + '</button>').join('') +
+      '</div></div>' +
+      '<div style="margin-top:14px">' + evHtml + '</div>' +
+      (evAll.length > logLimit ? '<button class="btn ghost more" onclick="logLimit+=100;renderLog()">Show more (' + (evAll.length - logLimit) + ' left)</button>' : '') +
+    '</div>';
+}
+function saveCustom() {
+  document.querySelectorAll('#v-log [data-cid]').forEach(inp => {
+    const id = inp.dataset.cid;
+    const v = inp.value.trim();
+    const o = DATA.meta.officials[id];
+    if (o && v === o.value) delete state.custom[id];
+    else if (v) state.custom[id] = v;
+    else delete state.custom[id];
+  });
+  save();
+  toast('Saved your answers');
+  renderLog();
+}
+document.getElementById('importFile').addEventListener('change', function () {
+  const f = this.files && this.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (!d || d.v !== 1 || typeof d.progress !== 'object') throw new Error('bad file');
+      if (!confirm('Replace current progress and log with this file?')) return;
+      state = {
+        v: 1,
+        progress: d.progress || {},
+        events: Array.isArray(d.events) ? d.events : [],
+        sessions: Array.isArray(d.sessions) ? d.sessions : [],
+        custom: d.custom || {},
+        settings: Object.assign(blankState().settings, d.settings || {})
+      };
+      save();
+      toast('Progress imported');
+      render();
+    } catch (e) { toast('That file did not look like a progress export'); }
+    this.value = '';
+  };
+  rd.readAsText(f);
+});
+function download(name, text, type) {
+  const blob = new Blob([text], { type: type || 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+}
+function exportJSON() {
+  download('civics-2008-progress-' + dayKey(new Date()) + '.json', JSON.stringify(state, null, 1), 'application/json');
+}
+function exportCSV() {
+  const rows = [['timestamp', 'question_no', 'question', 'result', 'mode']];
+  state.events.forEach(e => {
+    const q = BY[e.q];
+    rows.push([e.t, e.q, '"' + String(q ? q.q : '').replace(/"/g, '""') + '"', e.ok ? 'right' : 'wrong', e.m]);
+  });
+  download('civics-2008-log-' + dayKey(new Date()) + '.csv', rows.map(r => r.join(',')).join('\n') + '\n', 'text/csv');
+}
+function resetProgress() {
+  if (!confirm('Erase all progress, the answer log, and your saved answers? This cannot be undone.')) return;
+  state = blankState();
+  save();
+  test = null; practice = null;
+  toast('Progress cleared');
+  render();
+}
+
+/* ---------------- boot ---------------- */
+render();
+</script>
+</body>
+</html>

@@ -14,6 +14,9 @@ categories:
   - id: images-media
     name: Images & media
     blurb: Compression, format conversion, cropping, SVG optimization and QR codes.
+  - id: learning
+    name: Learning & study
+    blurb: Exam practice, study trackers and memorisation aids.
   - id: exhibits
     name: Exhibits
     blurb: Interactive visual essays, mathematical ateliers, diagram galleries and cutaways.
@@ -388,6 +391,18 @@ tools:
     tags: [svg, design, javascript, color, image-generation]
     related: [palette-studio, qr-code-studio]
     added: "2026-11-01"
+
+  # ── Learning & study (1) ───────────────────────────────────────────────────
+  - id: civics-2008
+    name: Civics 2008 · The 100 Questions
+    url: civics-2008/
+    writeup: library/tools/civics-2008/
+    category: learning
+    kind: app
+    short: Drill all 100 questions of the 2008 U.S. civics test and log every right and wrong answer.
+    desc: "Study app for the 2008 version of the U.S. naturalization civics test: the 100 official USCIS questions with every accepted answer, a 10-question random test that stops at six correct, smart practice weighted toward missed questions, a 100-cell mastery grid, editable current officials and state answers, and a full answer log with JSON and CSV export, saved in the browser."
+    tags: [study, civics, quiz, uscis]
+    added: "2026-12-20"
 
   # ── Exhibits (5) ───────────────────────────────────────────────────────────
   - id: aether-atelier

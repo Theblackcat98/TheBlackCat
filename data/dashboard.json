@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "scope": "public, non-fork, non-archived owner repositories; todos = open GitHub Issues",
  "private_skipped": 0,
  "summary": {
-  "repos": 33,
+  "repos": 34,
   "open_issues": 166,
-  "open_prs": 65,
-  "avg_health": 83,
+  "open_prs": 64,
+  "avg_health": 82,
   "missing_description": 1,
-  "missing_license": 24,
+  "missing_license": 25,
   "missing_readme": 1
  },
  "repos": [
@@ -812,7 +812,7 @@
    "language": "TypeScript",
    "license": "MIT",
    "stars": 0,
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-21",
    "health": 100,
    "missing": [],
    "issues": [
@@ -851,14 +851,19 @@
    ],
    "prs": [
     {
-     "number": 65,
-     "title": "chore: bump @opentui/core from 0.6.0 to 0.9.17",
-     "url": "https://github.com/Theblackcat98/SyncWeave/pull/65"
+     "number": 68,
+     "title": "chore: bump @biomejs/biome from 2.6.6 to 2.6.11",
+     "url": "https://github.com/Theblackcat98/SyncWeave/pull/68"
     },
     {
-     "number": 64,
-     "title": "chore: bump @biomejs/biome from 2.6.6 to 2.6.10",
-     "url": "https://github.com/Theblackcat98/SyncWeave/pull/64"
+     "number": 67,
+     "title": "chore: bump typescript from 5.8.3 to 7.1.2",
+     "url": "https://github.com/Theblackcat98/SyncWeave/pull/67"
+    },
+    {
+     "number": 66,
+     "title": "chore: bump @opentui/core from 0.6.0 to 0.9.18",
+     "url": "https://github.com/Theblackcat98/SyncWeave/pull/66"
     },
     {
      "number": 60,
@@ -904,11 +909,6 @@
      "number": 39,
      "title": "Fix: Refuse to send symlinks",
      "url": "https://github.com/Theblackcat98/SyncWeave/pull/39"
-    },
-    {
-     "number": 30,
-     "title": "chore: bump typescript from 5.8.3 to 7.0.2",
-     "url": "https://github.com/Theblackcat98/SyncWeave/pull/30"
     }
    ]
   },
@@ -1102,7 +1102,7 @@
    "language": "HTML",
    "license": null,
    "stars": 1,
-   "pushed_at": "2026-12-19",
+   "pushed_at": "2026-12-21",
    "health": 83,
    "missing": [
     "license"
@@ -1297,59 +1297,6 @@
      "number": 1,
      "title": "docs: ideas \u2014 GGUF fixture coverage & strict shell-command import",
      "url": "https://github.com/Theblackcat98/llamacpp-runner/pull/1"
-    }
-   ]
-  },
-  {
-   "name": "design-labs",
-   "url": "https://github.com/Theblackcat98/design-labs",
-   "description": "UI kits, desktop skins, and generative wallpaper studies.",
-   "topics": [],
-   "language": "HTML",
-   "license": null,
-   "stars": 0,
-   "pushed_at": "2026-12-20",
-   "health": 67,
-   "missing": [
-    "topics>=3",
-    "license"
-   ],
-   "issues": [
-    {
-     "number": 5,
-     "title": "Add a LICENSE before this repo is shared",
-     "url": "https://github.com/Theblackcat98/design-labs/issues/5",
-     "labels": []
-    },
-    {
-     "number": 4,
-     "title": "Publish the ui-kit with GitHub Pages",
-     "url": "https://github.com/Theblackcat98/design-labs/issues/4",
-     "labels": []
-    },
-    {
-     "number": 3,
-     "title": "Idea: a CLI or small GUI for generating wallpapers",
-     "url": "https://github.com/Theblackcat98/design-labs/issues/3",
-     "labels": []
-    },
-    {
-     "number": 2,
-     "title": "Add requirements.txt",
-     "url": "https://github.com/Theblackcat98/design-labs/issues/2",
-     "labels": []
-    }
-   ],
-   "prs": [
-    {
-     "number": 8,
-     "title": "Add MIT license",
-     "url": "https://github.com/Theblackcat98/design-labs/pull/8"
-    },
-    {
-     "number": 7,
-     "title": "Import the LiquidScribe UI into design-labs",
-     "url": "https://github.com/Theblackcat98/design-labs/pull/7"
     }
    ]
   },
@@ -1581,6 +1528,54 @@
    "prs": []
   },
   {
+   "name": "design-labs",
+   "url": "https://github.com/Theblackcat98/design-labs",
+   "description": "UI kits, desktop skins, and generative wallpaper studies.",
+   "topics": [],
+   "language": "HTML",
+   "license": null,
+   "stars": 0,
+   "pushed_at": "2026-12-20",
+   "health": 67,
+   "missing": [
+    "topics>=3",
+    "license"
+   ],
+   "issues": [
+    {
+     "number": 5,
+     "title": "Add a LICENSE before this repo is shared",
+     "url": "https://github.com/Theblackcat98/design-labs/issues/5",
+     "labels": []
+    },
+    {
+     "number": 4,
+     "title": "Publish the ui-kit with GitHub Pages",
+     "url": "https://github.com/Theblackcat98/design-labs/issues/4",
+     "labels": []
+    },
+    {
+     "number": 3,
+     "title": "Idea: a CLI or small GUI for generating wallpapers",
+     "url": "https://github.com/Theblackcat98/design-labs/issues/3",
+     "labels": []
+    },
+    {
+     "number": 2,
+     "title": "Add requirements.txt",
+     "url": "https://github.com/Theblackcat98/design-labs/issues/2",
+     "labels": []
+    }
+   ],
+   "prs": [
+    {
+     "number": 8,
+     "title": "Add MIT license",
+     "url": "https://github.com/Theblackcat98/design-labs/pull/8"
+    }
+   ]
+  },
+  {
    "name": "Online-Tools",
    "url": "https://github.com/Theblackcat98/Online-Tools",
    "description": "Small collection of browser-based utilities hosted on GitHub Pages.",
@@ -1736,7 +1731,7 @@
    "topics": [],
    "language": "HIP",
    "license": null,
-   "stars": 12,
+   "stars": 14,
    "pushed_at": "2026-12-08",
    "health": 67,
    "missing": [
@@ -1791,7 +1786,7 @@
    "language": "HTML",
    "license": null,
    "stars": 1,
-   "pushed_at": "2026-12-19",
+   "pushed_at": "2026-12-20",
    "health": 83,
    "missing": [
     "license"
@@ -1898,6 +1893,23 @@
    "missing": [
     "license",
     "pushed<90d"
+   ],
+   "issues": [],
+   "prs": []
+  },
+  {
+   "name": "muse-glimmer-7900xt",
+   "url": "https://github.com/Theblackcat98/muse-glimmer-7900xt",
+   "description": "Optimized llama.cpp HIP/ROCm patches & benchmarks for Muse Glimmer 1.5 30B (UD-Q3_K_XL + DFlash2, 256K ctx) on RX 7900 XT 20GB",
+   "topics": [],
+   "language": "Python",
+   "license": null,
+   "stars": 0,
+   "pushed_at": "2026-12-20",
+   "health": 67,
+   "missing": [
+    "topics>=3",
+    "license"
    ],
    "issues": [],
    "prs": []

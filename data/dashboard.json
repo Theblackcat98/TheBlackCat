@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "scope": "public, non-fork, non-archived owner repositories; todos = open GitHub Issues",
  "private_skipped": 0,
  "summary": {
-  "repos": 34,
+  "repos": 33,
   "open_issues": 166,
-  "open_prs": 64,
+  "open_prs": 63,
   "avg_health": 82,
   "missing_description": 1,
   "missing_license": 25,
@@ -1102,7 +1102,7 @@
    "language": "HTML",
    "license": null,
    "stars": 1,
-   "pushed_at": "2026-12-21",
+   "pushed_at": "2026-12-22",
    "health": 83,
    "missing": [
     "license"
@@ -1588,7 +1588,7 @@
    "language": "HTML",
    "license": null,
    "stars": 1,
-   "pushed_at": "2026-11-30",
+   "pushed_at": "2026-12-21",
    "health": 83,
    "missing": [
     "license"
@@ -1786,7 +1786,7 @@
    "language": "HTML",
    "license": null,
    "stars": 1,
-   "pushed_at": "2026-12-20",
+   "pushed_at": "2026-12-21",
    "health": 83,
    "missing": [
     "license"
@@ -1823,31 +1823,6 @@
      "number": 1,
      "title": "Add recent projects to the profile README, fix moved-tool links",
      "url": "https://github.com/Theblackcat98/Theblackcat98/pull/1"
-    }
-   ]
-  },
-  {
-   "name": "skillman",
-   "url": "https://github.com/Theblackcat98/skillman",
-   "description": "Terminal skill manager for opencode: browse, preview, validate, edit and install skills",
-   "topics": [
-    "agent",
-    "cli",
-    "go",
-    "tui"
-   ],
-   "language": "Go",
-   "license": "MIT",
-   "stars": 0,
-   "pushed_at": "2026-09-29",
-   "health": 100,
-   "missing": [],
-   "issues": [],
-   "prs": [
-    {
-     "number": 1,
-     "title": "fix: clear lint and vulnerability findings",
-     "url": "https://github.com/Theblackcat98/skillman/pull/1"
     }
    ]
   },
